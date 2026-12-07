@@ -1,0 +1,13 @@
+# Troubleshooting Guide — CIF Slides (`v0.2.0-rc.5`)
+
+| Symptom | Root Cause | Verified Fix |
+| :--- | :--- | :--- |
+| `BrowserType.launch: Executable doesn't exist` when running custom Playwright scripts | Local Python Playwright points to an uninstalled `chromium_headless_shell` cache | Pass system Chrome/Edge `executable_path` (same helper used by `harness/browser_qa.py`) or run `python -m playwright install chromium`. |
+| Playwright `page.goto(..., wait_until="networkidle")` hangs on Studio or showcase pages | `<video preload="metadata">` keeps an open HTTP `206 Partial Content` range socket | Always use `wait_until="domcontentloaded"` followed by `document.fonts.ready`. |
+| `offline_bundle_self_contained: false` or WebGL2 CORS taint over `file:///` | Scene used raw `assets/*.jpg` path instead of `window.CIFAssets.get(key)` | Declare assets in `<script type="application/json" class="cif-scene-assets">` and call `window.CIFAssets.get(key)`; rebuild with `node tools/cif.mjs build <dir>`. |
+| `TMP-GPU-001` (`STILLNESS_HOLD_RAF_SPIN`) or `INT-STATE-001` (`NON_IDEMPOTENT_OR_STUCK_RESET`) | Scene `requestAnimationFrame` still spinning after `mandatoryMs` or `interaction.reset()` forgot `cancelAnim()` | Ensure `mandatoryMs >= transitionTotalMs` on moving cues, `mandatoryMs: 0` on initially-settled Cue 0, and call `cancelAnim()` inside `interaction.reset()` and `onExit()`. |
+| `TYP-ROLE-001` on footer `<p>` elements | `browser_qa.py` classifies `<p>` as body copy (`>= 24px`) | Use `<span>` / `<div>` with `data-cif-role="metadata"` (`>= 13.5px`) for quiet disclosures, or set `<p>` body text `>= 24px`. |
+| `DATA-GROUND-001` (`Ungrounded primary_metric`) | `canonical-data.json` token missing from `brief.json` `source_constraints.verified_facts` | Lock every source metric verbatim inside `brief.json` and `canonical-data.json` (`cif-canonical-data/v0.1` `"tokens"`). |
+| `CRIT-002` in `qa/creative-review.json` | Uncalibrated superlative/hype word (e.g., `"masterpiece"`, `"flawless"`) inside critic JSON | Keep critic JSON strictly clinical (`AI_ESTIMATED_REVIEW`, `CANDIDATE_PROFESSIONAL`, `AWAITING_OWNER_ACCEPTANCE`). |
+| `git status` shows modified legacy `qa/*.json` after `npm test` | Regression tests touch timestamps on fixture decks | Run `git diff --stat` and restore unmodified fixture QA reports before committing. |
+| Multi-cue intermediate beat (`cue_index >= 1`) fails `cif qa` or `cif forensics` while Beat 0 passes | `v0.2.0-rc.5` inspects every semantic cue (`0 .. maxStep`), exposing latent overflow, contrast, dock collision, or sibling overlap on hidden beats | Inspect `cue_inspections` and `cue_index` in `qa/technical-report.json` or `qa/forensics-report.json` and fix the beat-specific layout or styling. |

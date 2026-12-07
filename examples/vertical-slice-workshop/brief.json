@@ -1,0 +1,36 @@
+{
+  "project_id": "cif-vs-library-247",
+  "topic": "Đề xuất mở cửa Phòng Tự học Tầng 1 Thư viện 24/7 trong 21 ngày cao điểm thi học kỳ",
+  "audience": "Ban Giám hiệu, Phòng Quản trị Thiết bị và Giám đốc Thư viện",
+  "decision_goal": "Phê duyệt vận hành thí điểm 21 đêm kỳ thi Học kỳ I tại sảnh tầng 1 với ngân sách 14,7 triệu ₫",
+  "duration_minutes": 5,
+  "profile": "FAST",
+  "language": "vi",
+  "environment": "Máy chiếu phòng họp giao ban (1366x768, mở đèn sáng)",
+  "discovery_questions_asked": [
+    "Q1 (Mục tiêu): Xác nhận xin duyệt thí điểm 21 đêm kỳ thi sắp tới thay vì mở quanh năm? -> Đúng, thí điểm 21 đêm.",
+    "Q2 (Môi trường): Trình bày trên máy chiếu phòng họp sáng đèn hay gửi file? -> Máy chiếu phòng họp + gửi file offline.",
+    "Q3 (Phong cách): Chọn giữa 3 hướng AI đề xuất -> Chọn Hướng A (Warm Library Daylight Editorial).",
+    "Q4 (Ràng buộc dữ liệu): Con số 14,7 triệu ₫ là dự toán sơ bộ hay báo giá chính thức? -> Dự toán làm việc cùng chuyên viên Phòng Quản trị Thiết bị (gắn nhãn rõ)."
+  ],
+  "facts_inventory": [
+    {
+      "id": "vs-f01",
+      "claim": "81% sinh viên khảo sát (n = 680) phải ra quán cà phê 24h ngoài trường mùa thi, chi trung bình 55.000 ₫/đêm.",
+      "provenance": "USER_PROVIDED",
+      "source": "Khảo sát Hội Sinh viên trước kỳ thi (n = 680 phản hồi)"
+    },
+    {
+      "id": "vs-f02",
+      "claim": "Chỉ mở riêng Sảnh Tự học Tầng 1 (140 chỗ, có vách kính khóa lối lên tầng 2–5), tận dụng đầu đọc thẻ sinh viên hiện hữu.",
+      "provenance": "VERIFIED_SOURCE",
+      "source": "Hiện trạng mặt bằng Tầng 1 Thư viện Trung tâm"
+    },
+    {
+      "id": "vs-f03",
+      "claim": "Tổng chi phí điện làm mát cục bộ và phụ cấp trực đêm cho 21 ngày là 14,7 triệu ₫ (~3.500 ₫/lượt học đêm ở mức 200 lượt/đêm).",
+      "provenance": "EXPLICIT_ASSUMPTION",
+      "source": "Dự toán sơ bộ với Phòng Quản trị Thiết bị (giả định 200 lượt/đêm)"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "cif-experience-blueprint/v0.1",
+  "project_id": "cif-starter-001",
+  "profile": "FAST",
+  "central_creative_idea": "Thay đổi thiết kế vật lý 2 ngăn + hình thật biến phản xạ 1,8 giây từ phân loại sai thành đúng 71%.",
+  "emotional_arc": "Nghịch lý 1,8 giây -> Can thiệp 2 ngăn tương tác -> Lộ trình thí điểm 18,0 triệu ₫",
+  "narrative_map": {
+    "opening_hook": "Sinh viên chỉ dừng 1,8 giây trước thùng rác 5 ngăn.",
+    "core_tension": "Đổ lỗi cho ý thức bỏ qua nguyên nhân nhận thức trực quan.",
+    "climax": "Tương tác so sánh mô hình 5 ngăn chữ vs 2 ngăn hình thật nâng tỷ lệ đúng lên 71%.",
+    "resolution": "Phê duyệt 18,0 triệu ₫ nâng cấp 12 trạm trong 8 tuần với trạng thái chọn lưu qua CIFState."
+  },
+  "visual_continuity_map": [
+    {
+      "motif_id": "bin-motif",
+      "meaning": "Thẻ mô phỏng trạm rác nối từ cảnh mở sang cảnh so sánh và chốt thí điểm.",
+      "scenes": ["scn-01-opening", "scn-02-evidence", "scn-03-decision"],
+      "transformation_arc": "Điểm nghẽn 22% -> Thẻ tương tác 2 ngăn -> Ngưỡng nghiệm thu 65%"
+    }
+  ],
+  "state_persistence": { "shared_keys": ["pilot_mode", "pilot_rate"], "reset_on_deck_restart": true },
+  "scenes": [
+    { "scene_id": "scn-01-opening", "dramatic_role": "Behavioral Paradox", "header_grammar": "full_bleed_overlay", "composition_pattern": "editorial-split-metric", "temporal_contract": { "motion_mode": "25d_cinematic", "transition_in": "crossfade", "reduced_motion_fallback": "Hiện số 1,8 giây đầy đủ" } },
+    { "scene_id": "scn-02-evidence", "dramatic_role": "Interactive 5-vs-2 Proof", "header_grammar": "top_left_minimal", "composition_pattern": "interactive-bin-toggle", "temporal_contract": { "motion_mode": "interactive_simulation", "transition_in": "chapter-wipe", "reduced_motion_fallback": "Hiện đủ hai ngăn và biểu đồ 71%" } },
+    { "scene_id": "scn-03-decision", "dramatic_role": "Approval Schedule", "header_grammar": "bottom_plinth", "composition_pattern": "table-and-state-pill", "temporal_contract": { "motion_mode": "continuous_morph", "transition_in": "depth-zoom", "reduced_motion_fallback": "Hiện bảng 18,0 triệu ₫ tĩnh" } }
+  ]
+}

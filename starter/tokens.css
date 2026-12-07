@@ -1,0 +1,24 @@
+/* Starter Semantic Design Tokens — Daylight Civic Editorial */
+:root {
+  --cif-canvas: #F6F5F0;
+  --cif-surface: #FFFFFF;
+  --cif-surface-elevated: #ECEAE1;
+  --cif-text-primary: #14201B;
+  --cif-text-secondary: #33423B;
+  --cif-text-muted: #5C6B64;
+  --cif-accent: #146346;
+  --cif-accent-secondary: #C05621;
+  --cif-border: #D2CFC3;
+  --cif-positive: #146346;
+  --cif-negative: #A62626;
+  --cif-warning: #9C5700;
+  --cif-data-1: #146346;
+  --cif-data-2: #C05621;
+  --cif-data-3: #255C7D;
+  --cif-focus: #146346;
+
+  --cif-font-display: "Be Vietnam Pro", system-ui, sans-serif;
+  --cif-font-body: "Be Vietnam Pro", system-ui, sans-serif;
+  --cif-font-serif: "Lora", Georgia, serif;
+  --cif-font-mono: "JetBrains Mono", monospace;
+}

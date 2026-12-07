@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cif-slides.org/schemas/feedback-packet.v0.1.json",
+  "title": "CIF Slide Studio Structured Feedback Packet (v0.1)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "packet_id",
+    "created_at",
+    "project_id",
+    "scene_id",
+    "issue_description",
+    "expected_change",
+    "priority",
+    "preserve_constraints",
+    "approval_status"
+  ],
+  "properties": {
+    "schema_version": { "const": "cif-feedback/v0.1" },
+    "packet_id": { "type": "string" },
+    "created_at": { "type": "string" },
+    "project_id": { "type": "string" },
+    "scene_id": { "type": "string" },
+    "element_id": { "type": "string" },
+    "screenshot_reference": { "type": "string" },
+    "issue_description": { "type": "string", "minLength": 5 },
+    "expected_change": { "type": "string", "minLength": 5 },
+    "priority": { "type": "string", "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW"] },
+    "preserve_constraints": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "locked_scenes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "approval_status": {
+      "type": "string",
+      "enum": ["REVISION_REQUESTED", "APPROVED_WITH_LOCK", "DIRECTION_CHANGE_REQUESTED"]
+    }
+  }
+}

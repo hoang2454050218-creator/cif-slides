@@ -1,0 +1,1321 @@
+{
+  "$schema": "../schemas/capability-registry.schema.json",
+  "schema_version": "1.0.0",
+  "framework_version": "0.2.0-rc.5",
+  "quality_contract": "rc14",
+  "generated_at": "2026-12-07T08:30:00+07:00",
+  "maturity_definitions": {
+    "STABLE_CORE": "Shipped in canonical CIF Slides core runtime/CLI/harness/skills, covered by automated regression tests, zero external install required.",
+    "OPTIONAL_PRODUCTION_MODULE": "Opt-in runtime addon or optional offline production tool/module carrying 0 KB cost when unused by FAST/STANDARD decks.",
+    "EXPERIMENTAL_CAPABILITY": "Proven in isolated laboratory programmes with measurable trade-offs (e.g., iGPU limits or high authoring cost); requires explicit justification.",
+    "RESEARCH_ONLY": "Isolated laboratory frontier technology (native C++/UE5, WebGPU compute, heavy SimCore) excluded from canonical CIF Slides Core.",
+    "PROJECT_SPECIFIC_IMPLEMENTATION": "Domain- or brand-specific visual identity, narrative facts, or bespoke scene assets belonging strictly inside a project folder (never CIF Core).",
+    "REJECTED_OR_SUPERSEDED": "Empirically falsified hypotheses, broken architectural approaches, or anti-patterns preserved in Negative Knowledge to block regression."
+  },
+  "capabilities": [
+    {
+      "capability_id": "CAP-FUS-001",
+      "name": "RC12.1 Source-Grounded Newcomer Pipeline (DATA-GROUND-001)",
+      "domain": "FOUNDATION_NEWCOMER",
+      "intelligence_type": "PRODUCTION_TOOLING",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "rc12.1-newcomer-loop@872b46f",
+        "v0.1.0-rc.12.1-framework-freeze@057d011"
+      ],
+      "implementation_paths": [
+        "tools/cif.mjs",
+        "studio/index.html"
+      ],
+      "applicable_profiles": [
+        "FAST",
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Always active during cif init and cif qa/lint.",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "Node.js >= 20"
+      ],
+      "known_limitations": "Automated numeric grounding verifies figures against source text/manifest; subtle qualitative framing still needs critic review.",
+      "verification_method": "tests/cif-slides.test.mjs (Test A..AE)",
+      "evidence_refs": [
+        "tests/cif-slides.test.mjs",
+        "research/rc12-1-newcomer-loop/"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-002",
+      "name": "Vietnamese Typography & Projection Safety Guardrails (VI-TYP)",
+      "domain": "FOUNDATION_NEWCOMER",
+      "intelligence_type": "EXECUTABLE_SOFTWARE",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "rc12.1-newcomer-loop@872b46f",
+        "AGENTS.md"
+      ],
+      "implementation_paths": [
+        "runtime/fonts/",
+        "runtime/cif-runtime.css",
+        "tools/cif.mjs"
+      ],
+      "applicable_profiles": [
+        "FAST",
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Active for all Vietnamese and bilingual presentations.",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "Local SIL OFL-1.1 fonts in runtime/fonts/"
+      ],
+      "known_limitations": "Physical 5m projector legibility remains UNVALIDATED_PHYSICAL_5M until viewed on real hall hardware.",
+      "verification_method": "cif lint + cif qa 1024x576 readability check + Test B/C",
+      "evidence_refs": [
+        "runtime/fonts/",
+        "tools/cif.mjs"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-003",
+      "name": "Cross-Scene Reactive Persistence (CIFState & CIFState.subscribe)",
+      "domain": "RUNTIME_ARCHITECTURE",
+      "intelligence_type": "EXECUTABLE_SOFTWARE",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "rc12.1-newcomer-loop@872b46f"
+      ],
+      "implementation_paths": [
+        "runtime/cif-runtime.js"
+      ],
+      "applicable_profiles": [
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Available globally on window.CIFState for any scene.",
+      "zero_cost_when_unused": true,
+      "dependencies": [],
+      "known_limitations": "Session-scoped in-memory state; does not persist across fresh cold browser restarts unless explicitly serialized.",
+      "verification_method": "tests/cif-slides.test.mjs (Sông Dinh 4.8m cross-scene persistence test)",
+      "evidence_refs": [
+        "runtime/cif-runtime.js",
+        "tests/cif-slides.test.mjs"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-004",
+      "name": "Scene Lock & Scoped Repair Preservation Protocol",
+      "domain": "FOUNDATION_NEWCOMER",
+      "intelligence_type": "PRODUCTION_TOOLING",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "rc12.1-newcomer-loop@872b46f",
+        "ROLE_B@e5fc08d (WF-FP-03)"
+      ],
+      "implementation_paths": [
+        "tools/cif.mjs",
+        "deck.manifest.json"
+      ],
+      "applicable_profiles": [
+        "FAST",
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Invoked via node tools/cif.mjs lock / unlock and checked before scoped scene edits.",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "Node.js >= 20"
+      ],
+      "known_limitations": "Agents must inspect deck.manifest.json locks before editing scene files directly.",
+      "verification_method": "tests/cif-slides.test.mjs lock test + Clean-Agent Usability Proof",
+      "evidence_refs": [
+        "tools/cif.mjs",
+        "research/framework-consolidation/handoffs/final-production/06-PRODUCTION_WORKFLOWS.md"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-005",
+      "name": "Air-Gap Self-Contained Offline Bundle Packaging (cif build + CIFAssets)",
+      "domain": "RUNTIME_ARCHITECTURE",
+      "intelligence_type": "PRODUCTION_TOOLING",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "rc12.1-newcomer-loop@872b46f",
+        "ROLE_A@684f0aa (EC-TEC-011)"
+      ],
+      "implementation_paths": [
+        "tools/cif.mjs"
+      ],
+      "applicable_profiles": [
+        "FAST",
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Executed via node tools/cif.mjs build <project-dir>.",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "Node.js >= 20"
+      ],
+      "known_limitations": "Very large video/GLB assets increase single-HTML size; WebGPU compute is unsupported over file://.",
+      "verification_method": "Playwright route-blocked file:// verification in empty temp folder",
+      "evidence_refs": [
+        "tools/cif.mjs",
+        "tests/cif-slides.test.mjs"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-006",
+      "name": "Option B+ Layered Interaction Runtime (runtime/cif-interact.js v0.9.2-fusion)",
+      "domain": "INTERACTION_SPATIAL",
+      "intelligence_type": "EXECUTABLE_SOFTWARE",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "LAB-01@1de6b4e",
+        "LAB-02@bc48796",
+        "ROLE_C@a04a78e (DEC-C01)"
+      ],
+      "implementation_paths": [
+        "runtime/cif-interact.js",
+        "runtime/cif-runtime.js",
+        "tools/cif.mjs"
+      ],
+      "applicable_profiles": [
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Opt-in when deck manifest sets profile='INTERACTIVE' or interactive=true (0 KB injected on FAST/STANDARD).",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "Zero external dependencies"
+      ],
+      "known_limitations": "Scenes must cleanly register adapter.interaction and release listeners/timers in dispose().",
+      "verification_method": "tests/cif-interactive-intelligence.test.mjs + Grid Frequency Transfer Proof + post-freeze B2B transfer benchmark",
+      "evidence_refs": [
+        "runtime/cif-interact.js",
+        "research/framework-consolidation/handoffs/interaction/04-REUSABLE_TECHNICAL_CAPABILITIES.md"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-007",
+      "name": "Unified Dual-Depth Hybrid Ownership Driver (CIFInteract.createHybridDriver)",
+      "domain": "INTERACTION_SPATIAL",
+      "intelligence_type": "EXECUTABLE_SOFTWARE",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "LAB-02@bc48796",
+        "ROLE_C@a04a78e (CAP-C07)"
+      ],
+      "implementation_paths": [
+        "runtime/cif-interact.js"
+      ],
+      "applicable_profiles": [
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Called by interactive operational scenes requiring both hands-off automatic playback (Path A) and instant manual takeover (Path B).",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "runtime/cif-interact.js"
+      ],
+      "known_limitations": "Requires single authoritative createStateController backing both auto and manual modes.",
+      "verification_method": "tests/cif-interactive-intelligence.test.mjs + Grid Frequency Dispatch + post-freeze interactive B2B transfer",
+      "evidence_refs": [
+        "runtime/cif-interact.js",
+        "research/framework-consolidation/handoffs/interaction/09-PROPOSED_FRAMEWORK_UPDATES.md"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-008",
+      "name": "Authoritative Statechart with Guarded Preconditions & Canonical Exit",
+      "domain": "INTERACTION_SPATIAL",
+      "intelligence_type": "EXECUTABLE_SOFTWARE",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "LAB-01@1de6b4e",
+        "LAB-06@bea4a56",
+        "ROLE_C@a04a78e (CAP-C02, PRIN-C03)"
+      ],
+      "implementation_paths": [
+        "runtime/cif-interact.js",
+        "runtime/cif-runtime.js"
+      ],
+      "applicable_profiles": [
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Invoked via CIFInteract.createStateController() and runtime Smart Next Canonical Exit hook.",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "runtime/cif-interact.js"
+      ],
+      "known_limitations": "Domain-specific transition guards must be authored truthfully from verified domain rules.",
+      "verification_method": "Unit tests for precondition refusal + Canonical Exit + Dual-Screen Console forwarding",
+      "evidence_refs": [
+        "runtime/cif-interact.js",
+        "tests/cif-interactive-intelligence.test.mjs"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-009",
+      "name": "Fullscreen Auto-Hide Presenter UX & Bilingual Cockpit Chrome (vi/en)",
+      "domain": "RUNTIME_ARCHITECTURE",
+      "intelligence_type": "EXECUTABLE_SOFTWARE",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "LAB-02@bc48796",
+        "ROLE_C@a04a78e (CAP-C08)"
+      ],
+      "implementation_paths": [
+        "runtime/cif-runtime.js",
+        "runtime/cif-runtime.css"
+      ],
+      "applicable_profiles": [
+        "FAST",
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Automatically active in browser HTTP/HTTPS mode; localized via document.documentElement.lang ('vi' vs 'en').",
+      "zero_cost_when_unused": true,
+      "dependencies": [],
+      "known_limitations": "F11 OS fullscreen heuristic relies on viewport matching screen dimensions (wasScreenMatch transition).",
+      "verification_method": "Playwright fullscreen toggle + bilingual DOM inspection + Test Q/AF",
+      "evidence_refs": [
+        "runtime/cif-runtime.js",
+        "research/framework-consolidation/handoffs/interaction/04-REUSABLE_TECHNICAL_CAPABILITIES.md"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-010",
+      "name": "Boot-Order ?interactive=0 Passive Parity Kill-Switch",
+      "domain": "INTERACTION_SPATIAL",
+      "intelligence_type": "EXECUTABLE_SOFTWARE",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "LAB-01@1de6b4e",
+        "ROLE_C@a04a78e (CAP-C01)"
+      ],
+      "implementation_paths": [
+        "runtime/cif-interact.js",
+        "runtime/cif-runtime.js",
+        "harness/temporal_qa.py"
+      ],
+      "applicable_profiles": [
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Triggered when URL contains ?interactive=0 or reduced-motion safe fallback is requested.",
+      "zero_cost_when_unused": true,
+      "dependencies": [],
+      "known_limitations": "Scenes must still render a complete, legible explanatory state when CIFInteract.isEnabled() is false.",
+      "verification_method": "harness/temporal_qa.py ?interactive=0 parity check + interaction transfer proofs",
+      "evidence_refs": [
+        "runtime/cif-interact.js",
+        "harness/temporal_qa.py"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-011",
+      "name": "Spatial Accessibility Focus Proxy Layer (.cif-spatial-focus-proxy)",
+      "domain": "INTERACTION_SPATIAL",
+      "intelligence_type": "EXECUTABLE_SOFTWARE",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "LAB-02@bc48796",
+        "ROLE_C@a04a78e"
+      ],
+      "implementation_paths": [
+        "runtime/cif-interact.js",
+        "runtime/cif-runtime.css",
+        "harness/browser_qa.py",
+        "tools/cif.mjs"
+      ],
+      "applicable_profiles": [
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Created via CIFInteract.createFocusProxyLayer() for keyboard-accessible canvas/SVG spatial targets.",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "runtime/cif-interact.js"
+      ],
+      "known_limitations": "Authors must synchronize proxy coordinates when spatial regions move dynamically.",
+      "verification_method": "tests/cif-interactive-intelligence.test.mjs + browser_qa.py INT-001 whitelist",
+      "evidence_refs": [
+        "runtime/cif-interact.js",
+        "harness/browser_qa.py"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-012",
+      "name": "WebGL Lifecycle Guard & Clean Canvas Reset (CIFDeck.createGlGuard)",
+      "domain": "RUNTIME_ARCHITECTURE",
+      "intelligence_type": "EXECUTABLE_SOFTWARE",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "ROLE_A@684f0aa (EC-TEC-008)",
+        "ROLE_B@e5fc08d (KB-FP-TC-07)",
+        "LAB-05@4ffc82f"
+      ],
+      "implementation_paths": [
+        "runtime/cif-runtime.js"
+      ],
+      "applicable_profiles": [
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Opt-in call by WebGL/Canvas scenes to bind onExit WEBGL_lose_context disposal, node clone reset, and STILL_AT 0% GPU telemetry.",
+      "zero_cost_when_unused": true,
+      "dependencies": [],
+      "known_limitations": "Does not automatically rebuild custom Three.js PMREM environments unless scene supplies restore callback.",
+      "verification_method": "Multi-revisit lifecycle test + runtime unit checks",
+      "evidence_refs": [
+        "runtime/cif-runtime.js",
+        "research/framework-consolidation/handoffs/early-cinematic/09-PROPOSED_FRAMEWORK_UPDATES.md"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-013",
+      "name": "Token-Derived Cold-Start Canvas Background (Zero Dark-Flash Coupling)",
+      "domain": "RUNTIME_ARCHITECTURE",
+      "intelligence_type": "PRODUCTION_TOOLING",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "ROLE_C@a04a78e (09-PROPOSED_FRAMEWORK_UPDATES §1.1)"
+      ],
+      "implementation_paths": [
+        "tools/cif.mjs"
+      ],
+      "applicable_profiles": [
+        "FAST",
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Always active in buildDeck() when emitting compiled index.html and offline HTML.",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "Node.js >= 20"
+      ],
+      "known_limitations": "Falls back to neutral surface polarity if tokens.css omits --cif-canvas / --cif-bg-canvas.",
+      "verification_method": "Light-surface B2B deck build + Test AF cold-start background assertion",
+      "evidence_refs": [
+        "tools/cif.mjs",
+        "research/framework-consolidation/handoffs/interaction/09-PROPOSED_FRAMEWORK_UPDATES.md"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-014",
+      "name": "Visual Forensics Harness (5 Defect Families, Lineage SHA-256, GPU Tagging)",
+      "domain": "PRODUCTION_VISUAL_FORENSICS",
+      "intelligence_type": "PRODUCTION_TOOLING",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "ROLE_A@684f0aa (EC-QA-001..007)",
+        "ROLE_B@e5fc08d (QA-FP-01..06)",
+        "ROLE_C@a04a78e (WF-C05)"
+      ],
+      "implementation_paths": [
+        "harness/visual_forensics.py",
+        "tools/cif.mjs"
+      ],
+      "applicable_profiles": [
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Invoked via node tools/cif.mjs forensics <project-dir> [--micro-strip] [--crops] [--ownership-map].",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "Python 3.11+",
+        "Playwright",
+        "Pillow"
+      ],
+      "known_limitations": "Automated probes catch structural/geometry/performance/clipping defects reliably; aesthetic judgment remains requires_visual_review.",
+      "verification_method": "tests/cif-visual-forensics.test.mjs against 7 seeded defects + honest aesthetic case",
+      "evidence_refs": [
+        "harness/visual_forensics.py",
+        "tests/cif-visual-forensics.test.mjs"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-015",
+      "name": "Safe-Finish-Aware Playback Recorder (Fixing Silent Scene-Skip Bug KB-FP-NK-10)",
+      "domain": "PRODUCTION_VISUAL_FORENSICS",
+      "intelligence_type": "PRODUCTION_TOOLING",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "ROLE_B@e5fc08d (KB-FP-NK-10)",
+        "ROLE_A@684f0aa (EC-WFL-005)"
+      ],
+      "implementation_paths": [
+        "harness/record_playback.py"
+      ],
+      "applicable_profiles": [
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Executed whenever recording automated deck walkthrough videos.",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "Python 3.11+",
+        "Playwright",
+        "FFmpeg"
+      ],
+      "known_limitations": "Requires local FFmpeg for VP9/WebM encoding and final-frame spot-check extraction.",
+      "verification_method": "tests/cif-visual-forensics.test.mjs + 1080p multi-scene walkthrough recording",
+      "evidence_refs": [
+        "harness/record_playback.py",
+        "research/framework-consolidation/handoffs/final-production/09-PROPOSED_FRAMEWORK_UPDATES.md"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-016",
+      "name": "Forensics Static Lint Rules (FOR-CANVAS-001, FOR-PERF-001, FOR-BLEED-001, FOR-CLIP-001)",
+      "domain": "PRODUCTION_VISUAL_FORENSICS",
+      "intelligence_type": "PRODUCTION_TOOLING",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "ROLE_C@a04a78e (NEG-C08, NEG-C10, NEG-C12)",
+        "ROLE_A@684f0aa (EC-NEG-008..010)"
+      ],
+      "implementation_paths": [
+        "tools/cif.mjs"
+      ],
+      "applicable_profiles": [
+        "FAST",
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Runs automatically during node tools/cif.mjs lint <project-dir> and cif qa.",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "Node.js >= 20"
+      ],
+      "known_limitations": "Static regex/AST lint catches known anti-patterns (sub-1600x900 canvas, rAF blur, unscoped visibility, tight clipped headings); runtime forensics verifies pixels.",
+      "verification_method": "tests/cif-visual-forensics.test.mjs + tests/cif-slides.test.mjs",
+      "evidence_refs": [
+        "tools/cif.mjs",
+        "tests/fixtures/rc13-seeded-defects/"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-017",
+      "name": "Machine-Readable Capability Registry & CLI Discovery (cif registry)",
+      "domain": "GOVERNANCE_HONESTY",
+      "intelligence_type": "PRODUCTION_TOOLING",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "Grand Fusion Directive §07, §09, §10"
+      ],
+      "implementation_paths": [
+        "intelligence/capability-registry.json",
+        "schemas/capability-registry.schema.json",
+        "tools/cif.mjs",
+        "studio/index.html"
+      ],
+      "applicable_profiles": [
+        "FAST",
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION",
+        "RESEARCH"
+      ],
+      "activation_condition": "Query via node tools/cif.mjs registry [--maturity ...] [--profile ...] [--json] or Studio /api/registry.",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "Node.js >= 20"
+      ],
+      "known_limitations": "Must be kept synchronized with newly promoted modules through the Knowledge Flywheel.",
+      "verification_method": "Clean-Agent Usability Proof + Test AF schema & CLI validation",
+      "evidence_refs": [
+        "intelligence/capability-registry.json",
+        "tools/cif.mjs"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-018",
+      "name": "Knowledge Flywheel CLI Proposal & Verification Loop (cif flywheel)",
+      "domain": "GOVERNANCE_HONESTY",
+      "intelligence_type": "PRODUCTION_TOOLING",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "Grand Fusion Directive §59, §60"
+      ],
+      "implementation_paths": [
+        "tools/cif.mjs"
+      ],
+      "applicable_profiles": [
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Run node tools/cif.mjs flywheel --propose / --verify after cross-domain benchmarks or major deck deliveries.",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "Node.js >= 20"
+      ],
+      "known_limitations": "Proposals never auto-mutate frozen framework core; promotion requires explicit Architecture Lead & Owner review.",
+      "verification_method": "Post-benchmark flywheel proposal & verification proof + Test AF",
+      "evidence_refs": [
+        "tools/cif.mjs"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-019",
+      "name": "Capability Selection & Modality Decision Tree (Zero Unjustified 3D/Interaction)",
+      "domain": "CREATIVE_CINEMATIC",
+      "intelligence_type": "AGENT_SKILL_PROCEDURE",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "ROLE_A@684f0aa (EC-OWN-006)",
+        "ROLE_B@e5fc08d (KB-FP-NK-01)",
+        "ROLE_C@a04a78e (WF-C01)",
+        "LAB-05@4ffc82f"
+      ],
+      "implementation_paths": [
+        "design-knowledge/creative-cinematic/CREATIVE_STRATEGY_AND_MODALITY_SELECTION.md",
+        "skills/cif-slides-director/references/fusion-director-playbook.md"
+      ],
+      "applicable_profiles": [
+        "FAST",
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Applied at Gate 1-2 Experience Direction before authoring scenes.",
+      "zero_cost_when_unused": true,
+      "dependencies": [],
+      "known_limitations": "Advisory decision procedure; requires critic verification to prevent reflexive 3D/card regression.",
+      "verification_method": "Creative Transfer Proofs A & B + post-freeze B2B transfer (0 KB Three.js modality decision)",
+      "evidence_refs": [
+        "design-knowledge/creative-cinematic/CREATIVE_STRATEGY_AND_MODALITY_SELECTION.md"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-020",
+      "name": "12-Dimension Component-Level Creative Synthesis (Anti-Winner-Takes-All)",
+      "domain": "CREATIVE_CINEMATIC",
+      "intelligence_type": "AGENT_SKILL_PROCEDURE",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "ROLE_A@684f0aa (EC-OWN-003, EC-WFL-002)",
+        "ROLE_B@e5fc08d (OD-FP-04, WF-FP-02)"
+      ],
+      "implementation_paths": [
+        "design-knowledge/creative-cinematic/COMPONENT_LEVEL_SYNTHESIS_PROTOCOL.md",
+        "skills/cif-slides-director/references/fusion-director-playbook.md"
+      ],
+      "applicable_profiles": [
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Triggered selectively on opening thesis or signature high-uncertainty scenes (never trivial slides).",
+      "zero_cost_when_unused": true,
+      "dependencies": [],
+      "known_limitations": "Must enforce Coordinated Attention Transfer so synthesized strengths never fire simultaneously.",
+      "verification_method": "3-direction synthesis in directions/candidates.html + Creative Transfer Proofs",
+      "evidence_refs": [
+        "design-knowledge/creative-cinematic/COMPONENT_LEVEL_SYNTHESIS_PROTOCOL.md"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-021",
+      "name": "Intentional 0% GPU Stillness & Motion-Register Rhythm Map",
+      "domain": "CREATIVE_CINEMATIC",
+      "intelligence_type": "AGENT_SKILL_PROCEDURE",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "ROLE_A@684f0aa (EC-OWN-004, EC-CRP-004)",
+        "LAB-01@1de6b4e (Control 07)"
+      ],
+      "implementation_paths": [
+        "design-knowledge/creative-cinematic/CREATIVE_STRATEGY_AND_MODALITY_SELECTION.md",
+        "skills/cif-slides-director/references/fusion-director-playbook.md"
+      ],
+      "applicable_profiles": [
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Mandatory on every deck >= 5 scenes (assigns Active Choreography, Restrained Ambient, or 0% GPU Stillness per beat).",
+      "zero_cost_when_unused": true,
+      "dependencies": [],
+      "known_limitations": "Requires visual_forensics stillness probe verification to prove rAF actually halts on quiet beats.",
+      "verification_method": "Creative Transfer Proof B (Son Mai) + post-freeze B2B stillness beat (0% GPU stillness)",
+      "evidence_refs": [
+        "design-knowledge/creative-cinematic/CREATIVE_STRATEGY_AND_MODALITY_SELECTION.md"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-022",
+      "name": "Zero-Motion Beauty Gate, Anti-Ambition-Retreat & 3-Second Causality Laws",
+      "domain": "CREATIVE_CINEMATIC",
+      "intelligence_type": "AGENT_SKILL_PROCEDURE",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "ROLE_A@684f0aa (EC-OWN-002, EC-CRP-001, EC-CRP-006)",
+        "LAB-04@19b0703 (Gate A)"
+      ],
+      "implementation_paths": [
+        "skills/cif-slides-craft/SKILL.md",
+        "skills/cif-slides-critic/SKILL.md",
+        "skills/cif-slides-critic/references/visual-forensics-checklist.md"
+      ],
+      "applicable_profiles": [
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Enforced at Gate 4 craft self-check and Gate 5-7 critic audit.",
+      "zero_cost_when_unused": true,
+      "dependencies": [],
+      "known_limitations": "Requires human or independent critic visual inspection of static keyframes and intermediate frames.",
+      "verification_method": "Independent 12-axis + 6-dimension cross-domain transfer critique",
+      "evidence_refs": [
+        "skills/cif-slides-critic/references/visual-forensics-checklist.md"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-023",
+      "name": "Consolidated Negative Knowledge Library (Creative + Forensics + Interaction)",
+      "domain": "GOVERNANCE_HONESTY",
+      "intelligence_type": "CREATIVE_KNOWLEDGE_EVIDENCE",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "ROLE_A@684f0aa",
+        "ROLE_B@e5fc08d",
+        "ROLE_C@a04a78e",
+        "LAB-01..LAB-07"
+      ],
+      "implementation_paths": [
+        "design-knowledge/negative-knowledge/INDEX.json",
+        "design-knowledge/negative-knowledge/creative-negatives.json",
+        "design-knowledge/negative-knowledge/forensics-negatives.json",
+        "design-knowledge/negative-knowledge/interaction-negatives.json"
+      ],
+      "applicable_profiles": [
+        "FAST",
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION",
+        "RESEARCH"
+      ],
+      "activation_condition": "Consulted by Director, Craft, and Critic skills to block known regression classes.",
+      "zero_cost_when_unused": true,
+      "dependencies": [],
+      "known_limitations": "Must be pruned or amended when runtime/browser capabilities genuinely evolve.",
+      "verification_method": "Test AF Negative Knowledge index integrity & cross-reference checks",
+      "evidence_refs": [
+        "design-knowledge/negative-knowledge/INDEX.json"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-024",
+      "name": "Explicit Representation Taxonomy & Epistemic Honesty Stamping",
+      "domain": "GOVERNANCE_HONESTY",
+      "intelligence_type": "AGENT_SKILL_PROCEDURE",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "ROLE_B@e5fc08d (QA-FP-04)",
+        "LAB-07@400d3e1 (§90)",
+        "Grand Fusion Directive §65"
+      ],
+      "implementation_paths": [
+        "skills/cif-slides-critic/references/visual-forensics-checklist.md",
+        "design-knowledge/visual-forensics/VISUAL_FORENSICS_AND_CONVERGENCE.md"
+      ],
+      "applicable_profiles": [
+        "FAST",
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION",
+        "RESEARCH"
+      ],
+      "activation_condition": "Mandatory on every product, technical, operational, or review artifact.",
+      "zero_cost_when_unused": true,
+      "dependencies": [],
+      "known_limitations": "AI agents still require automated linting + critic spot checks to guarantee zero invented commercial claims.",
+      "verification_method": "Post-freeze zero-invented-metrics audit + Test AF epistemic markers check",
+      "evidence_refs": [
+        "design-knowledge/visual-forensics/VISUAL_FORENSICS_AND_CONVERGENCE.md"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-025",
+      "name": "Compact Byte-Identical Progressive-Disclosure Skill Architecture (<= 60 lines)",
+      "domain": "GOVERNANCE_HONESTY",
+      "intelligence_type": "AGENT_SKILL_PROCEDURE",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "rc12.1-newcomer-loop@872b46f (Test AD)",
+        "Grand Fusion Directive §12"
+      ],
+      "implementation_paths": [
+        "skills/cif-slides/SKILL.md",
+        "skills/cif-slides-director/SKILL.md",
+        "skills/cif-slides-craft/SKILL.md",
+        "skills/cif-slides-critic/SKILL.md",
+        ".agents/skills/"
+      ],
+      "applicable_profiles": [
+        "FAST",
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Always loaded by agents; deep playbooks reside in references/*.md and design-knowledge/.",
+      "zero_cost_when_unused": true,
+      "dependencies": [],
+      "known_limitations": "Requires maintaining strict parity between skills/*/SKILL.md and .agents/skills/*/SKILL.md.",
+      "verification_method": "tests/cif-slides.test.mjs (Test AD + Test AF byte-identical & <=60-line assertions)",
+      "evidence_refs": [
+        "tests/cif-slides.test.mjs"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-026",
+      "name": "Opt-In Canvas2D & Deterministic Clock Helper Addon (cif-canvas-helpers.js)",
+      "domain": "INTERACTION_SPATIAL",
+      "intelligence_type": "EXECUTABLE_SOFTWARE",
+      "maturity_class": "OPTIONAL_PRODUCTION_MODULE",
+      "origin_sources": [
+        "ROLE_A@684f0aa (EC-TEC-004..006)",
+        "ROLE_B@e5fc08d (KB-FP-TC-01, KB-FP-TC-07)"
+      ],
+      "implementation_paths": [
+        "runtime/addons/cif-canvas-helpers.js"
+      ],
+      "applicable_profiles": [
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Explicitly imported by Canvas2D/WebGL scenes needing bakeStaticLayer, drawFeatheredLabelMist, disposeWebGLCanvas, or createDeterministicClock.",
+      "zero_cost_when_unused": true,
+      "dependencies": [],
+      "known_limitations": "Optional addon; not auto-injected into FAST/STANDARD builds.",
+      "verification_method": "tests/cif-interactive-intelligence.test.mjs addon contract tests",
+      "evidence_refs": [
+        "runtime/addons/cif-canvas-helpers.js",
+        "tests/cif-interactive-intelligence.test.mjs"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-027",
+      "name": "Optical Bézier Glyph Path Extractor (tools/optional/extract_glyphs.py)",
+      "domain": "CREATIVE_CINEMATIC",
+      "intelligence_type": "PRODUCTION_TOOLING",
+      "maturity_class": "OPTIONAL_PRODUCTION_MODULE",
+      "origin_sources": [
+        "ROLE_A@684f0aa (EC-TEC-003)",
+        "ROLE_B@e5fc08d (KB-FP-TC-02)",
+        "LAB-05@4ffc82f"
+      ],
+      "implementation_paths": [
+        "tools/optional/extract_glyphs.py",
+        "design-knowledge/creative-cinematic/COMPUTATIONAL_TYPOGRAPHY_PATTERNS.md"
+      ],
+      "applicable_profiles": [
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Run offline on local SIL OFL-1.1 fonts when authoring signature vector/Canvas2D kinetic numerals or masks.",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "Python 3.11+",
+        "Optional fontTools (falls back cleanly with actionable message if absent)"
+      ],
+      "known_limitations": "Optional offline authoring utility; never required for standard CSS/DOM typography or npm test.",
+      "verification_method": "Creative Transfer Proof A (Quantum Photonics SVG glyph aperture) + CLI self-check",
+      "evidence_refs": [
+        "tools/optional/extract_glyphs.py",
+        "design-knowledge/creative-cinematic/COMPUTATIONAL_TYPOGRAPHY_PATTERNS.md"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-028",
+      "name": "Multi-Branch Ownership Convergence & Seam Matrix Verifier",
+      "domain": "PRODUCTION_VISUAL_FORENSICS",
+      "intelligence_type": "PRODUCTION_TOOLING",
+      "maturity_class": "OPTIONAL_PRODUCTION_MODULE",
+      "origin_sources": [
+        "ROLE_B@e5fc08d (KB-FP-TC-09, WF-FP-04)"
+      ],
+      "implementation_paths": [
+        "harness/visual_forensics.py",
+        "design-knowledge/visual-forensics/VISUAL_FORENSICS_AND_CONVERGENCE.md"
+      ],
+      "applicable_profiles": [
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Invoked via --ownership-map <json> when converging multi-agent or multi-branch decks.",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "Python 3.11+",
+        "Git"
+      ],
+      "known_limitations": "Requires explicit JSON scene/asset ownership map authored by the Integration Lead.",
+      "verification_method": "tests/cif-visual-forensics.test.mjs ownership-map verification test",
+      "evidence_refs": [
+        "harness/visual_forensics.py",
+        "design-knowledge/visual-forensics/VISUAL_FORENSICS_AND_CONVERGENCE.md"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-029",
+      "name": "Optional Owner Creative Profile (Advisory Taste Separation)",
+      "domain": "GOVERNANCE_HONESTY",
+      "intelligence_type": "CREATIVE_KNOWLEDGE_EVIDENCE",
+      "maturity_class": "OPTIONAL_PRODUCTION_MODULE",
+      "origin_sources": [
+        "ROLE_A@684f0aa (EC-OWN §1B)",
+        "ROLE_B@e5fc08d (§2B)",
+        "Grand Fusion Directive §44"
+      ],
+      "implementation_paths": [
+        "design-knowledge/owner-profile/OWNER_CREATIVE_PROFILE.md",
+        "design-knowledge/owner-profile/owner-creative-profile.json"
+      ],
+      "applicable_profiles": [
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION"
+      ],
+      "activation_condition": "Opt-in advisory profile when authoring for this Owner; never forced on third-party/external users.",
+      "zero_cost_when_unused": true,
+      "dependencies": [],
+      "known_limitations": "Reflects observed Owner preferences; must never override factual honesty or domain authenticity.",
+      "verification_method": "Test AF schema/separation verification ensuring Maersk brand assets are excluded",
+      "evidence_refs": [
+        "design-knowledge/owner-profile/OWNER_CREATIVE_PROFILE.md"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-030",
+      "name": "Method C Offline-Baked Blender/Cycles + Real-Time WebGL2 GLB Hybrid Pipeline",
+      "domain": "ADVANCED_RESEARCH_LABS",
+      "intelligence_type": "PRODUCTION_TOOLING",
+      "maturity_class": "OPTIONAL_PRODUCTION_MODULE",
+      "origin_sources": [
+        "LAB-03@2803979",
+        "LAB-04@19b0703"
+      ],
+      "implementation_paths": [
+        "design-knowledge/research-recovery/LABORATORY_HARVEST_REGISTRY.json"
+      ],
+      "applicable_profiles": [
+        "ADVANCED_VISUALISATION",
+        "RESEARCH"
+      ],
+      "activation_condition": "Only when spatial 3D mechanics cannot be explained cleanly in 2D/editorial/DOM and Blender 4.5+ is installed.",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "Blender 4.5+ LTS",
+        "Cycles OptiX/GPU",
+        "Three.js opt-in"
+      ],
+      "known_limitations": "Produces 16-24 MB offline bundles and can drop integrated Intel UHD GPUs below 30 fps if shadow casters are unbudgeted.",
+      "verification_method": "LAB-03 SSIM 0.7432 + LAB-04 Gate A/B/C reports (retained in lab branches)",
+      "evidence_refs": [
+        "design-knowledge/research-recovery/LABORATORY_HARVEST_REGISTRY.json"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-031",
+      "name": "Computational Art & Sculptural Metamorphosis Pattern (Project AETHER)",
+      "domain": "ADVANCED_RESEARCH_LABS",
+      "intelligence_type": "CREATIVE_KNOWLEDGE_EVIDENCE",
+      "maturity_class": "EXPERIMENTAL_CAPABILITY",
+      "origin_sources": [
+        "LAB-05@4ffc82f"
+      ],
+      "implementation_paths": [
+        "design-knowledge/research-recovery/LABORATORY_HARVEST_REGISTRY.json",
+        "design-knowledge/creative-cinematic/CREATIVE_STRATEGY_AND_MODALITY_SELECTION.md"
+      ],
+      "applicable_profiles": [
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "ADVANCED_VISUALISATION",
+        "RESEARCH"
+      ],
+      "activation_condition": "When explanatory sculptural/architectural metaphor outperforms heavy photorealistic PBR (1.281 MB vs 23.22 MB).",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "WebGL2 (optional)"
+      ],
+      "known_limitations": "Excels at Creative Identity & Explanatory Clarity (#1 blind), while raytraced Cycles still leads on documentary polish.",
+      "verification_method": "LAB-05 blind 4-way comparison + dual-GPU telemetry (53.2 fps Intel UHD / 120.5 fps RTX 5060)",
+      "evidence_refs": [
+        "design-knowledge/research-recovery/LABORATORY_HARVEST_REGISTRY.json"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-032",
+      "name": "Dual-GPU Tiering & PMREM Context-Loss Recovery (Track R / TITAN)",
+      "domain": "ADVANCED_RESEARCH_LABS",
+      "intelligence_type": "CREATIVE_KNOWLEDGE_EVIDENCE",
+      "maturity_class": "EXPERIMENTAL_CAPABILITY",
+      "origin_sources": [
+        "LAB-05@4ffc82f",
+        "LAB-06@bea4a56"
+      ],
+      "implementation_paths": [
+        "design-knowledge/research-recovery/LABORATORY_HARVEST_REGISTRY.json",
+        "design-knowledge/interaction-spatial/INTERACTION_AND_SPATIAL_CONTRACTS.md"
+      ],
+      "applicable_profiles": [
+        "ADVANCED_VISUALISATION",
+        "RESEARCH"
+      ],
+      "activation_condition": "Required whenever shipping WebGL2 HDR/PMREM scenes across both discrete GPUs and Intel UHD integrated GPUs.",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "WebGL2",
+        "Retained float HDR ArrayBuffer"
+      ],
+      "known_limitations": "Intel UHD fillrate limits still require SAFE_FALLBACK (0.78x resolution scale + disabling practical lights) to hit ~60 fps.",
+      "verification_method": "LAB-05 Track R ablation + LAB-06 RTX 5060 Delta Lum = 0.032% recovery proof",
+      "evidence_refs": [
+        "design-knowledge/research-recovery/LABORATORY_HARVEST_REGISTRY.json"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-033",
+      "name": "Multi-Agent Authoritative World Simulation & Headless Invariant Sweeps",
+      "domain": "ADVANCED_RESEARCH_LABS",
+      "intelligence_type": "CREATIVE_KNOWLEDGE_EVIDENCE",
+      "maturity_class": "EXPERIMENTAL_CAPABILITY",
+      "origin_sources": [
+        "LAB-06@bea4a56",
+        "LAB-07@400d3e1"
+      ],
+      "implementation_paths": [
+        "design-knowledge/research-recovery/LABORATORY_HARVEST_REGISTRY.json"
+      ],
+      "applicable_profiles": [
+        "ADVANCED_VISUALISATION",
+        "RESEARCH"
+      ],
+      "activation_condition": "For complex operational systems where headless deterministic ticks must be proven before visual binding.",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "Node.js >= 20"
+      ],
+      "known_limitations": "Overkill for narrative or marketing decks; outputs remain SYNTHETIC_REPRESENTATIVE_SIMULATION.",
+      "verification_method": "LAB-06 20,677 ticks (0 violations) & LAB-07 32,838 ticks (100% per-tick invariants)",
+      "evidence_refs": [
+        "design-knowledge/research-recovery/LABORATORY_HARVEST_REGISTRY.json"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-034",
+      "name": "Provenance-Backed Decision Explainability & Single-Controller Authority (APEX)",
+      "domain": "ADVANCED_RESEARCH_LABS",
+      "intelligence_type": "CREATIVE_KNOWLEDGE_EVIDENCE",
+      "maturity_class": "RESEARCH_ONLY",
+      "origin_sources": [
+        "LAB-07@400d3e1"
+      ],
+      "implementation_paths": [
+        "design-knowledge/research-recovery/LABORATORY_HARVEST_REGISTRY.json"
+      ],
+      "applicable_profiles": [
+        "RESEARCH"
+      ],
+      "activation_condition": "Full SimCore/APEX-WST/1.0 daemon stays isolated on research/cif-titan-ii-apex-native; explainability contract concepts inform B2B decision UI.",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "Isolated LAB-07 branch"
+      ],
+      "known_limitations": "Full TCP/Win32-pipe daemon and C++20/UE5 native renderer are excluded from canonical CIF Slides Core.",
+      "verification_method": "LAB-07 14 adversarial suites + C++20 Strategy A & C compiled probes",
+      "evidence_refs": [
+        "design-knowledge/research-recovery/LABORATORY_HARVEST_REGISTRY.json"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-035",
+      "name": "Native Engine Bridge (UE5 / Win64 MSVC C++20 / WebGPU WGSL Compute)",
+      "domain": "ADVANCED_RESEARCH_LABS",
+      "intelligence_type": "EXECUTABLE_SOFTWARE",
+      "maturity_class": "RESEARCH_ONLY",
+      "origin_sources": [
+        "LAB-05@4ffc82f",
+        "LAB-07@400d3e1"
+      ],
+      "implementation_paths": [
+        "design-knowledge/research-recovery/LABORATORY_HARVEST_REGISTRY.json"
+      ],
+      "applicable_profiles": [
+        "RESEARCH"
+      ],
+      "activation_condition": "Strictly isolated in research branches; requires explicit Owner disk/budget approval (125-175 GB peak disk for UE5 vs 61.62 GB host free).",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "MSVC C++20",
+        "Windows SDK",
+        "External NVMe >= 180 GB for UE5",
+        "WebGPU GPU"
+      ],
+      "known_limitations": "WebGPU lacks file:// offline parity; UE5 blocked by C: disk boundary (61.62 GB free).",
+      "verification_method": "LAB-07 Phase 0 host audit & Strategy A/C Win64 C++20 probes",
+      "evidence_refs": [
+        "design-knowledge/research-recovery/LABORATORY_HARVEST_REGISTRY.json"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-036",
+      "name": "Maersk Star Identity, Palette, 7-Pointed Star Geometry & Historical Narrative",
+      "domain": "CREATIVE_CINEMATIC",
+      "intelligence_type": "CREATIVE_KNOWLEDGE_EVIDENCE",
+      "maturity_class": "PROJECT_SPECIFIC_IMPLEMENTATION",
+      "origin_sources": [
+        "projects/maersk-star@992ee3f",
+        "projects/maersk-star@bc48796"
+      ],
+      "implementation_paths": [
+        "projects/maersk-star/"
+      ],
+      "applicable_profiles": [
+        "NONE"
+      ],
+      "activation_condition": "NEVER activated by default or copied into CIF Core; preserved solely inside Maersk branches as historical reference.",
+      "zero_cost_when_unused": true,
+      "dependencies": [],
+      "known_limitations": "Copying Maersk navy/cyan (#06121F/#42B0D5), Source Serif 4 maritime themes, 7-pointed star, or 18-scene structure into future decks constitutes transfer failure.",
+      "verification_method": "Test AF & cross-domain Zero-Maersk-DNA coupling audit",
+      "evidence_refs": [
+        "research/framework-consolidation/handoffs/early-cinematic/02-OWNER_FEEDBACK_AND_DECISIONS.md"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-037",
+      "name": "Option C Universal Declarative Interaction DSL & Ad-Hoc Option A Listeners",
+      "domain": "INTERACTION_SPATIAL",
+      "intelligence_type": "EXECUTABLE_SOFTWARE",
+      "maturity_class": "REJECTED_OR_SUPERSEDED",
+      "origin_sources": [
+        "LAB-01@1de6b4e",
+        "ROLE_C@a04a78e (DEC-C01)"
+      ],
+      "implementation_paths": [
+        "design-knowledge/negative-knowledge/interaction-negatives.json"
+      ],
+      "applicable_profiles": [
+        "NONE"
+      ],
+      "activation_condition": "Blocked — superseded by Option B+ (CAP-FUS-006).",
+      "zero_cost_when_unused": true,
+      "dependencies": [],
+      "known_limitations": "Option A leaks state and breaks Dual-Screen Console; Option C DSL cannot express rich custom kinematics cleanly.",
+      "verification_method": "LAB-01 comparative architectural audit",
+      "evidence_refs": [
+        "design-knowledge/negative-knowledge/interaction-negatives.json"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-038",
+      "name": "AETHER Hypothesis H1 (Idle-Shadow-Bound Intel UHD Assumption)",
+      "domain": "ADVANCED_RESEARCH_LABS",
+      "intelligence_type": "CREATIVE_KNOWLEDGE_EVIDENCE",
+      "maturity_class": "REJECTED_OR_SUPERSEDED",
+      "origin_sources": [
+        "LAB-05@4ffc82f"
+      ],
+      "implementation_paths": [
+        "design-knowledge/research-recovery/LABORATORY_HARVEST_REGISTRY.json",
+        "design-knowledge/negative-knowledge/forensics-negatives.json"
+      ],
+      "applicable_profiles": [
+        "NONE"
+      ],
+      "activation_condition": "Refuted — recorded to prevent future agents from wasting passes pruning idle shadows instead of scaling fillrate/practical lights on Intel UHD.",
+      "zero_cost_when_unused": true,
+      "dependencies": [],
+      "known_limitations": "Empirical ablation showed -8.9% GPU reduction from 0/45 idle shadows vs -60.3% from 0.78x resolution scale + removing practical lights.",
+      "verification_method": "LAB-05 Track R Intel UHD ablation table",
+      "evidence_refs": [
+        "design-knowledge/research-recovery/LABORATORY_HARVEST_REGISTRY.json"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-039",
+      "name": "APEX Strategy B (Full Native C++20 Simulation Port) & Thin-Wall AO(inside=True)",
+      "domain": "ADVANCED_RESEARCH_LABS",
+      "intelligence_type": "CREATIVE_KNOWLEDGE_EVIDENCE",
+      "maturity_class": "REJECTED_OR_SUPERSEDED",
+      "origin_sources": [
+        "LAB-04@19b0703",
+        "LAB-07@400d3e1"
+      ],
+      "implementation_paths": [
+        "design-knowledge/research-recovery/LABORATORY_HARVEST_REGISTRY.json",
+        "design-knowledge/negative-knowledge/creative-negatives.json"
+      ],
+      "applicable_profiles": [
+        "NONE"
+      ],
+      "activation_condition": "Rejected — Strategy B causes dual-codebase drift (use Strategy A/C); AO(inside=True) causes 6mm thin-wall washout (use Bevel normal delta).",
+      "zero_cost_when_unused": true,
+      "dependencies": [],
+      "known_limitations": "Both approaches are retained only as negative evidence so future R&D avoids repeating them.",
+      "verification_method": "LAB-04 Gate A v1->v2 causal comparison & LAB-07 ADR 02",
+      "evidence_refs": [
+        "design-knowledge/research-recovery/LABORATORY_HARVEST_REGISTRY.json"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-040",
+      "name": "Sub-1600x900 CSS-Scaled Hero Canvases, Full-Frame AI Upscale & Plastic 3D Primitives",
+      "domain": "PRODUCTION_VISUAL_FORENSICS",
+      "intelligence_type": "PRODUCTION_TOOLING",
+      "maturity_class": "REJECTED_OR_SUPERSEDED",
+      "origin_sources": [
+        "LAB-02@bc48796",
+        "ROLE_B@e5fc08d (KB-FP-NK-01)",
+        "ROLE_C@a04a78e (DEFECT 04)"
+      ],
+      "implementation_paths": [
+        "design-knowledge/negative-knowledge/forensics-negatives.json",
+        "tools/cif.mjs"
+      ],
+      "applicable_profiles": [
+        "NONE"
+      ],
+      "activation_condition": "Actively lint-blocked by FOR-CANVAS-001 and visual_forensics.py.",
+      "zero_cost_when_unused": true,
+      "dependencies": [],
+      "known_limitations": "1280x720 canvases discard 36% of pixels and soften >2.1x under CSS scale; primitive BoxGeometry looks like toys.",
+      "verification_method": "FOR-CANVAS-001 static lint + seeded defect benchmark",
+      "evidence_refs": [
+        "design-knowledge/negative-knowledge/forensics-negatives.json"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-041",
+      "name": "3-Specimen Vietnamese Diacritic & Quiet 300/400 Hierarchy System (TYP-MONO-001 / TYP-ORNAMENT-001)",
+      "domain": "TYPOGRAPHY_ART_DIRECTION",
+      "intelligence_type": "METHOD_AND_LINT_GUARD",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "release/cif-v0.2.0-rc.4-final-masterpiece"
+      ],
+      "implementation_paths": [
+        "design-knowledge/typography-vi/vietnamese-typography-rules.md",
+        "tools/cif.mjs",
+        "runtime/fonts/"
+      ],
+      "applicable_profiles": [
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "FLAGSHIP"
+      ],
+      "activation_condition": "Applied during typography specimen selection and checked via non-breaking lint warnings TYP-MONO-001 / TYP-ORNAMENT-001.",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "Local SIL OFL-1.1 woff2 fonts in runtime/fonts/"
+      ],
+      "known_limitations": "Automated lint flags ALL-CAPS mono eyebrows and ornamental strokes; true typographic elegance still requires visual 1:1 inspection.",
+      "verification_method": "tests/cif-final-masterpiece-and-release.test.mjs + 03-TYPOGRAPHY-SYSTEM-STUDIES.png",
+      "evidence_refs": [
+        "research/final-masterpiece-closure/evidence/03-TYPOGRAPHY-SYSTEM-STUDIES.png"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-042",
+      "name": "Pixel-Registered Photographic Twins & Real-Plate WebGL2 Optical Candling",
+      "domain": "VISUAL_MATERIAL_CRAFT",
+      "intelligence_type": "PRODUCTION_PATTERN",
+      "maturity_class": "OPTIONAL_PRODUCTION_MODULE",
+      "origin_sources": [
+        "release/cif-v0.2.0-rc.4-final-masterpiece"
+      ],
+      "implementation_paths": [
+        "design-knowledge/asset-intelligence/ASSET_PRODUCTION_INTELLIGENCE.md",
+        "runtime/addons/cif-canvas-helpers.js"
+      ],
+      "applicable_profiles": [
+        "CINEMATIC",
+        "INTERACTIVE",
+        "FLAGSHIP"
+      ],
+      "activation_condition": "Opt-in for optical/scientific/industrial state transitions requiring realistic material fidelity without flat Canvas2D overlays.",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "WebGL2 browser context (with static img fallback)",
+        "CIFAssets data-URI offline bundling"
+      ],
+      "known_limitations": "Constructed photography remains CONCEPTUAL_RECONSTRUCTION and requires explicit stage disclosure and provenance SHA-256.",
+      "verification_method": "04-FINAL-NATIVE-DETAILS.png + offline file:/// WebGL2 parity test",
+      "evidence_refs": [
+        "research/final-masterpiece-closure/evidence/04-FINAL-NATIVE-DETAILS.png"
+      ]
+    },
+    {
+      "capability_id": "CAP-FUS-043",
+      "name": "Three-Phase Non-Overlapping Temporal Sequencer & Diverging-History Causality",
+      "domain": "STAGE_CHOREOGRAPHY",
+      "intelligence_type": "RUNTIME_PATTERN",
+      "maturity_class": "STABLE_CORE",
+      "origin_sources": [
+        "release/cif-v0.2.0-rc.4-final-masterpiece"
+      ],
+      "implementation_paths": [
+        "design-knowledge/creative-cinematic/STAGE_CHOREOGRAPHY_AND_CUE_CRAFT.md",
+        "skills/cif-slides-craft/SKILL.md"
+      ],
+      "applicable_profiles": [
+        "STANDARD",
+        "CINEMATIC",
+        "INTERACTIVE",
+        "FLAGSHIP"
+      ],
+      "activation_condition": "Applied across multi-beat single-scene stage progressions to guarantee zero dual-headline ghosting and 0% idle GPU stillness.",
+      "zero_cost_when_unused": true,
+      "dependencies": [
+        "runtime/cif-runtime.js"
+      ],
+      "known_limitations": "Requires deterministic JS layer opacity control without competing slow CSS opacity transitions.",
+      "verification_method": "verify_masterpiece_frames.py (visibleLayers.length <= 1) + 01-CIF-FINAL-MASTERPIECE-FULL-EXPERIENCE.webm",
+      "evidence_refs": [
+        "research/final-masterpiece-closure/evidence/01-CIF-FINAL-MASTERPIECE-FULL-EXPERIENCE.webm"
+      ]
+    }
+  ]
+}

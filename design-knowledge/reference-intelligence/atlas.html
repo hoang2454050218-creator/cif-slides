@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>CIF Slides — Visual Reference Atlas (16:9 Compositional Archetypes)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 36px 44px; background: #111317; color: #F1F5F9; font-family: 'Be Vietnam Pro', system-ui, sans-serif; }
+    h1 { margin: 0 0 6px; font-size: 28px; }
+    .sub { color: #94A3B8; font-size: 14px; margin-bottom: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .plate { background: #181C23; border: 1px solid #2A3240; padding: 18px; }
+    .meta { display: flex; justify-content: space-between; font-family: Consolas, monospace; font-size: 11px; color: #38BDF8; margin-bottom: 10px; text-transform: uppercase; }
+    .frame { width: 100%; aspect-ratio: 16/9; position: relative; overflow: hidden; border: 1px solid #334155; }
+    .notes { margin-top: 12px; font-size: 13px; line-height: 1.55; color: #CBD5E1; }
+  </style>
+</head>
+<body>
+  <h1>Visual Reference Atlas — Bản Đồ Tỷ Lệ &amp; Bố Cục Thực Thi</h1>
+  <p class="sub">Chuyển hóa nguyên lý từ Apple Keynote, Financial Times, Pentagram/Ordinary People, Stripe Sessions &amp; Monograph Việt Nam thành tỷ lệ 16:9 cụ thể.</p>
+
+  <div class="grid">
+    <!-- 1. Apple Single Stat -->
+    <article class="plate">
+      <div class="meta"><span>01 · APPLE KEYNOTE</span><span>SINGLE-STAT MONUMENTALISM (SCALE 8:1)</span></div>
+      <div class="frame" style="background:#090B0E; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px;">
+        <div style="font-size:74px; font-weight:800; color:#34D399; letter-spacing:-0.03em; line-height:1;">−14,6%</div>
+        <div style="font-size:16px; color:#E2E8F0; margin-top:10px;">Chi phí điện cao điểm được cắt giảm ngay tháng đầu tiên.</div>
+        <div style="font-size:11px; color:#64748B; margin-top:6px;">72% diện tích là khoảng âm · Không khung viền · Không footer rườm rà</div>
+      </div>
+      <div class="notes"><strong>Áp dụng:</strong> Cảnh <code>Climax</code> hoặc <code>Problem</code> khi 1 con số quyết định toàn bộ luận điểm. Cấm bọc trong thẻ card.</div>
+    </article>
+
+    <!-- 2. FT Boxless Visual Journalism -->
+    <article class="plate">
+      <div class="meta"><span>02 · FINANCIAL TIMES</span><span>BOXLESS DATA STORYTELLING</span></div>
+      <div class="frame" style="background:#F7EFE6; color:#18181B; padding:22px 28px; display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div style="width:42px; height:3px; background:#9E2F50; margin-bottom:8px;"></div>
+          <div style="font-family:Georgia,serif; font-size:19px; font-weight:700; line-height:1.2;">Tán cây liên tục kéo dài vùng làm mát gấp 3,6 lần hàng cây đứt quãng</div>
+          <div style="font-size:11px; color:#52525B; margin-top:3px;">Độ giảm nhiệt không khí (°C) theo khoảng cách từ mép kênh, 14:00 mùa khô</div>
+        </div>
+        <svg viewBox="0 0 500 135" width="100%" height="135">
+          <line x1="30" y1="115" x2="460" y2="115" stroke="#A1A1AA" stroke-width="1"/>
+          <polyline fill="none" stroke="#A1A1AA" stroke-width="2" stroke-dasharray="4 3" points="30,65 110,98 200,112 380,114"/>
+          <text x="208" y="106" font-size="10" fill="#71717A">Cây rời rạc (tắt ở 60m)</text>
+          <polyline fill="none" stroke="#0F766E" stroke-width="3.5" points="30,22 140,52 260,84 350,104 430,112"/>
+          <circle cx="290" cy="92" r="4" fill="#0F766E"/>
+          <text x="298" y="84" font-size="11" font-weight="700" fill="#0F766E">Vòm cây liên tục: 220m</text>
+        </svg>
+        <div style="font-size:10px; color:#71717A;">Nguồn: 36 mặt cắt thực nghiệm · Gắn nhãn trực tiếp vào đầu đường biểu diễn, bỏ hộp chú giải rời.</div>
+      </div>
+      <div class="notes"><strong>Áp dụng:</strong> Cảnh <code>Evidence</code> &amp; <code>Contrast</code>. Biểu đồ nằm trực tiếp trên nền giấy ấm, làm mờ chuỗi phụ để chuỗi chính tự bật lên.</div>
+    </article>
+
+    <!-- 3. Pentagram / Ordinary People Split Bleed -->
+    <article class="plate">
+      <div class="meta"><span>03 · PENTAGRAM / ORDINARY PEOPLE</span><span>EDGE-BLEED ASYMMETRIC SPLIT</span></div>
+      <div class="frame" style="background:#F4F2EC; color:#111315; display:grid; grid-template-columns:5fr 7fr;">
+        <div style="padding:24px; display:flex; flex-direction:column; justify-content:space-between;">
+          <div style="font-family:Consolas,monospace; font-size:10px; color:#184E77;">01 / IMMERSION</div>
+          <div style="font-family:Georgia,serif; font-size:21px; font-weight:700; line-height:1.22;">Hành lang nước giữa rừng bê tông 51 °C</div>
+          <div style="font-size:11px; color:#525866;">Ảnh tràn sát 3 cạnh phải-trên-dưới tạo sức nặng không gian thực.</div>
+        </div>
+        <div style="background:linear-gradient(135deg,#184E77,#196748); display:flex; align-items:flex-end; padding:18px; color:#fff; font-size:11px;">
+          [Full-Bleed Photography Zone · Tràn sát mép khung 16:9]
+        </div>
+      </div>
+      <div class="notes"><strong>Áp dụng:</strong> Cảnh <code>Opening</code>, <code>Immersion</code>, <code>Problem</code>. Thoát hoàn toàn khỏi bố cục đóng khung 4 phía.</div>
+    </article>
+
+    <!-- 4. Vietnamese Cultural Monograph -->
+    <article class="plate">
+      <div class="meta"><span>04 · RICE CREATIVE / MONOGRAPH VN</span><span>POETIC MATERIALITY &amp; PHRASE RHYTHM</span></div>
+      <div class="frame" style="background:#17100D; color:#F5EDE0; padding:28px 34px; display:grid; grid-template-columns:6fr 6fr; gap:20px; align-items:center;">
+        <div style="height:100%; background:radial-gradient(circle at 42% 45%, #D99B43 0%, #9E2B1C 38%, #1F1410 78%); border:1px solid #4A342B;"></div>
+        <div>
+          <div style="font-family:Consolas,monospace; font-size:10px; color:#D99B43; letter-spacing:0.1em;">SƠN MÀI VIỆT NAM</div>
+          <div style="font-family:Georgia,serif; font-style:italic; font-size:22px; line-height:1.3; margin:10px 0;">“Chôn ánh sáng xuống đáy tối,<br/>rồi dùng nước gọi vàng thức dậy.”</div>
+          <div style="font-size:11px; color:#B8A593;">Ngắt dòng theo cụm ý tiếng Việt · Cân bằng giữa bề mặt vật liệu thật và khoảng lặng.</div>
+        </div>
+      </div>
+      <div class="notes"><strong>Áp dụng:</strong> Cảnh <code>Emotional beat</code> &amp; <code>Cultural Storytelling</code>. Tôn vinh chất cảm vật liệu thật và nhịp ngắt câu tiếng Việt.</div>
+    </article>
+  </div>
+</body>
+</html>

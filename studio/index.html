@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIF Slide Studio — Không gian Sáng tạo &amp; Duyệt Trình chiếu</title>
+  <style>
+    @font-face {
+      font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 400; font-display: swap;
+      src: url('/runtime/fonts/be-vietnam-pro/be-vietnam-pro-vietnamese-400-normal.woff2') format('woff2');
+      unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+    }
+    @font-face {
+      font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 400; font-display: swap;
+      src: url('/runtime/fonts/be-vietnam-pro/be-vietnam-pro-latin-400-normal.woff2') format('woff2');
+      unicode-range: U+0000-00FF,U+2000-206F,U+2212;
+    }
+    @font-face {
+      font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 600; font-display: swap;
+      src: url('/runtime/fonts/be-vietnam-pro/be-vietnam-pro-vietnamese-600-normal.woff2') format('woff2');
+      unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+    }
+    @font-face {
+      font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 600; font-display: swap;
+      src: url('/runtime/fonts/be-vietnam-pro/be-vietnam-pro-latin-600-normal.woff2') format('woff2');
+      unicode-range: U+0000-00FF,U+2000-206F,U+2212;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500; font-display: swap;
+      src: url('/runtime/fonts/jetbrains-mono/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+    }
+
+    :root {
+      --studio-bg: #0E1014;
+      --studio-panel: #161A21;
+      --studio-elevated: #1E242E;
+      --studio-border: #2B3340;
+      --studio-ink: #F3F5F8;
+      --studio-muted: #94A0B2;
+      --studio-accent: #38BDF8;
+      --studio-good: #34D399;
+      --studio-warn: #FBBF24;
+      --studio-mono: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--studio-bg);
+      color: var(--studio-ink);
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Minimal Creative Director Header (Studio v0.4 — Zero Button Wrapping) */
+    .studio-header {
+      min-height: 64px;
+      background: #0A0C10;
+      border-bottom: 1px solid var(--studio-border);
+      padding: 8px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: nowrap;
+    }
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--studio-accent);
+      flex-shrink: 0;
+    }
+    .deck-switcher {
+      background: var(--studio-panel);
+      color: var(--studio-ink);
+      border: 1px solid var(--studio-border);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      min-width: 165px;
+      max-width: 235px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* 7 Creative Spaces Segmented Nav (Zero wrap at 1280px+) */
+    .space-nav {
+      display: flex;
+      gap: 3px;
+      background: var(--studio-panel);
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--studio-border);
+      flex-shrink: 0;
+    }
+    .space-nav button {
+      background: transparent;
+      border: none;
+      color: var(--studio-muted);
+      padding: 7px 11px;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .space-nav button.is-active {
+      background: #F3F5F8;
+      color: #0E1014;
+    }
+
+    .action-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .human-pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--studio-warn);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--studio-border);
+      background: var(--studio-elevated);
+      color: var(--studio-ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      line-height: 1.25;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn:hover { border-color: #4A576D; }
+    .btn-primary { background: var(--studio-accent); color: #09111A; border-color: var(--studio-accent); }
+    .btn-good { background: var(--studio-good); color: #061A12; border-color: var(--studio-good); }
+
+    .studio-main {
+      flex: 1;
+      padding: 24px 32px 48px;
+      max-width: 1620px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .space-panel { display: none; }
+    .space-panel.is-active { display: block; }
+
+    .panel-card {
+      background: var(--studio-panel);
+      border: 1px solid var(--studio-border);
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+
+    /* Filmstrip & Storyboard Sequence */
+    .filmstrip {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 14px 4px 6px;
+    }
+    .film-thumb {
+      width: 210px;
+      flex-shrink: 0;
+      background: var(--studio-panel);
+      border: 2px solid var(--studio-border);
+      border-radius: 6px;
+      padding: 8px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--studio-ink);
+    }
+    .film-thumb.is-current { border-color: var(--studio-accent); }
+    .film-thumb img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 3px; display: block; }
+
+    .storyboard-sequence {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 22px;
+    }
+    .scene-card {
+      background: var(--studio-panel);
+      border: 1px solid var(--studio-border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .scene-card img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      border-bottom: 1px solid var(--studio-border);
+      cursor: pointer;
+    }
+    .scene-card-body {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    /* Dominant Canvas Stage */
+    .canvas-stage-shell {
+      background: #06080B;
+      border: 1px solid var(--studio-border);
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: auto;
+    }
+    .canvas-iframe {
+      border: 1px solid #263040;
+      background: #000;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.65);
+      transition: width 180ms ease, height 180ms ease;
+    }
+
+    /* Full-Size Interactive Before / After Curtain */
+    .ba-curtain-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      border: 1px solid var(--studio-border);
+      border-radius: 6px;
+      user-select: none;
+      background: #000;
+    }
+    .ba-curtain-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ba-before-clip {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 50% 0 0);
+    }
+    .ba-divider-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: var(--studio-accent);
+      box-shadow: 0 0 12px rgba(0,0,0,0.8);
+      pointer-events: none;
+    }
+    .ba-tag {
+      position: absolute;
+      top: 14px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 4px;
+      background: rgba(10, 13, 18, 0.84);
+      pointer-events: none;
+    }
+
+    .swatch-strip { display: flex; gap: 8px; margin: 12px 0; }
+    .swatch-chip { width: 34px; height: 34px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); }
+
+    .form-field { margin-bottom: 14px; }
+    .form-field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #CBD5E1; }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%;
+      background: var(--studio-bg);
+      color: var(--studio-ink);
+      border: 1px solid var(--studio-border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    details.tech-drawer {
+      background: #0B0D11;
+      border: 1px solid var(--studio-border);
+      border-radius: 8px;
+      padding: 14px 20px;
+      margin-top: 20px;
+    }
+    details.tech-drawer summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--studio-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-header">
+    <div class="brand-cluster">
+      <span class="brand-dot"></span>
+      <strong style="font-size:15px;letter-spacing:-0.01em;">CIF Slide Studio</strong>
+      <select id="projectSelect" class="deck-switcher" aria-label="Chọn bài trình chiếu"></select>
+      <button type="button" id="refreshProjectsBtn" class="btn" title="Quét lại danh sách bài trình chiếu (bao gồm projects/)" style="padding:6px 10px;">↻</button>
+    </div>
+
+    <nav class="space-nav" role="tablist" aria-label="Không gian làm việc">
+      <button type="button" data-space="start">Bắt đầu</button>
+      <button type="button" data-space="canvas" class="is-active">Canvas</button>
+      <button type="button" data-space="direction">Direction</button>
+      <button type="button" data-space="storyboard">Storyboard</button>
+      <button type="button" data-space="review">Review</button>
+      <button type="button" data-space="project">Project</button>
+      <button type="button" data-space="release">Release</button>
+    </nav>
+
+    <div class="action-cluster">
+      <span id="humanStatusPill" class="human-pill">Chờ bạn duyệt</span>
+      <a id="openPresentationBtn" class="btn btn-primary" target="_blank" rel="noopener">Trình chiếu toàn màn hình ↗</a>
+    </div>
+  </header>
+
+  <main class="studio-main">
+    <!-- 0. BẮT ĐẦU (NEWCOMER START — ZERO JARGON) -->
+    <section id="space-start" class="space-panel">
+      <div class="panel-card" style="border-color:rgba(56,189,248,0.35);">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;">
+          <div style="flex:1 1 520px;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;color:var(--studio-accent);text-transform:uppercase;margin-bottom:6px;">CIF Slides RC.12 · Lối vào cho người lần đầu</div>
+            <h2 style="margin:0 0 8px;font-size:24px;">Đưa tài liệu thô của bạn — nhận bài trình chiếu mở được ngay khi mất mạng</h2>
+            <p style="margin:0;color:var(--studio-muted);font-size:14.5px;line-height:1.6;">
+              Bạn không cần biết code hay thuật ngữ thiết kế. Chỉ cần nói chủ đề, người nghe và thời lượng; hệ thống sẽ đọc ghi chú trước, gợi ý cách kể chuyện, dựng bài để bạn xem ngay, rồi sửa đúng cảnh bạn muốn mà giữ nguyên các cảnh đã khóa.
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <a href="/OWNER_ACCEPTANCE_HUB.html" target="_blank" class="btn btn-primary">Mở trang đánh giá RC.12 ↗</a>
+            <button type="button" class="btn" onclick="switchSpace('canvas')">Xem bài mẫu ngay →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:20px;">
+        <article class="panel-card" style="margin:0;">
+          <div style="font-size:12px;font-weight:700;color:var(--studio-good);margin-bottom:6px;">Cách 1 · Khuyên dùng</div>
+          <h3 style="margin:0 0 8px;font-size:17px;">Dùng cùng AI Agent trên máy</h3>
+          <p style="margin:0;font-size:13.5px;color:var(--studio-muted);line-height:1.6;">Gửi tệp ghi chú (<code>.md</code>, <code>.txt</code>, <code>.csv</code>) và nói một câu bình thường. AI sẽ đọc trước rồi dựng bản đầu để bạn xem trên trình duyệt.</p>
+        </article>
+        <article class="panel-card" style="margin:0;">
+          <div style="font-size:12px;font-weight:700;color:var(--studio-accent);margin-bottom:6px;">Cách 2 · Xem &amp; khóa cảnh</div>
+          <h3 style="margin:0 0 8px;font-size:17px;">Duyệt từng nhịp trong Studio</h3>
+          <p style="margin:0;font-size:13.5px;color:var(--studio-muted);line-height:1.6;">Vào tab <strong>Canvas</strong> để bấm thử từng nhịp, sang tab <strong>Review</strong> để khóa cảnh đã ưng (🔒) rồi ghi đúng 1 câu cần sửa cho cảnh còn lại.</p>
+        </article>
+        <article class="panel-card" style="margin:0;">
+          <div style="font-size:12px;font-weight:700;color:var(--studio-warn);margin-bottom:6px;">Cách 3 · Không cài môi trường</div>
+          <h3 style="margin:0 0 8px;font-size:17px;">Chat-Only Lite (chỉ có ô chat AI)</h3>
+          <p style="margin:0;font-size:13.5px;color:var(--studio-muted);line-height:1.6;">Chưa cài Node hay Playwright? Copy hướng dẫn trong <code>workshop/CHAT_ONLY_LITE_SKILL_VI.md</code> vào khung chat để tạo tệp <code>.html</code> tự chạy.</p>
+        </article>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="panel-card" style="margin:0;">
+          <h3 style="margin:0 0 10px;font-size:18px;">Soạn nhanh lời nhắn hoặc lệnh khởi tạo</h3>
+          <div class="form-field">
+            <label for="startTopicInput">Chủ đề / ghi chú thô của bạn</label>
+            <input id="startTopicInput" type="text" value="Đề xuất mở phòng tự học đêm tại thư viện trường trong 3 tuần thi" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 120px 130px;gap:10px;">
+            <div class="form-field">
+              <label for="startAudienceInput">Người nghe chính</label>
+              <input id="startAudienceInput" type="text" value="Ban giám hiệu và Hội sinh viên" />
+            </div>
+            <div class="form-field">
+              <label for="startDurationInput">Thời lượng</label>
+              <input id="startDurationInput" type="text" value="5 phút" />
+            </div>
+            <div class="form-field">
+              <label for="startProfileSelect">Mức dựng</label>
+              <select id="startProfileSelect">
+                <option value="FAST">FAST (nhẹ, rõ)</option>
+                <option value="STANDARD">STANDARD (đồ thị)</option>
+                <option value="INTERACTIVE">INTERACTIVE (tương tác)</option>
+                <option value="FLAGSHIP">FLAGSHIP (mô phỏng)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="startDocInput">Đường dẫn tệp ghi chú (để trống nếu chưa có tệp)</label>
+            <input id="startDocInput" type="text" placeholder="ví dụ: notes/ghi-chu.md" />
+          </div>
+          <div id="startDurationError" role="alert" style="display:none;margin:-6px 0 10px;padding:8px 10px;border-radius:6px;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);color:#FDE68A;font-size:12.5px;"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="copyStartPromptBtn">Sao chép lời nhắn gửi AI</button>
+            <button type="button" class="btn" id="copyStartCliBtn">Sao chép lệnh CLI</button>
+            <button type="button" class="btn btn-good" id="createAndOpenBtn">Tạo &amp; Mở bài ngay</button>
+            <button type="button" class="btn" id="openCreatedProjectBtn">↻ Mở bài vừa tạo</button>
+            <span id="startCopyFeedback" style="font-size:12.5px;color:var(--studio-good);align-self:center;"></span>
+          </div>
+          <pre id="startPromptPreview" style="margin:12px 0 8px;padding:12px;background:#0A0C10;border:1px solid var(--studio-border);border-radius:6px;white-space:pre-wrap;font-family:inherit;font-size:13px;line-height:1.55;color:#E2E8F0;"></pre>
+          <pre id="startCliPreview" style="margin:0;padding:10px 12px;background:#0A0C10;border:1px solid var(--studio-border);border-radius:6px;white-space:pre-wrap;font-family:var(--studio-mono);font-size:12px;line-height:1.5;color:#93C5FD;"></pre>
+        </div>
+
+        <div class="panel-card" style="margin:0;">
+          <h3 style="margin:0 0 10px;font-size:18px;">Tách rõ: Tạo bài vs. Mang đi trình chiếu</h3>
+          <div style="display:grid;gap:10px;margin-bottom:14px;">
+            <div style="padding:12px;border-radius:6px;background:var(--studio-bg);border:1px solid var(--studio-border);">
+              <div style="font-weight:700;color:var(--studio-accent);font-size:13.5px;margin-bottom:4px;">1. Khi tạo, kiểm lỗi &amp; sửa bài</div>
+              <div style="font-size:13px;color:var(--studio-muted);line-height:1.55;">Cần máy có <strong>Node.js 18+</strong> (tạo bài, khóa cảnh, đóng gói) và <strong>Python + Playwright</strong> nếu muốn tự động chụp ảnh và quay video kiểm lỗi. Không bắt buộc có công cụ sinh ảnh — CIF luôn dựng được bài sắc nét bằng chữ và SVG nhẹ.</div>
+            </div>
+            <div style="padding:12px;border-radius:6px;background:var(--studio-bg);border:1px solid var(--studio-border);">
+              <div style="font-weight:700;color:var(--studio-good);font-size:13.5px;margin-bottom:4px;">2. Khi đứng nói trên máy khác (kể cả mất mạng)</div>
+              <div style="font-size:13px;color:var(--studio-muted);line-height:1.55;">Chỉ cần chép <strong>1 tệp duy nhất</strong> <code>dist/&lt;tên-bài&gt;-offline.html</code> sang USB hoặc máy giảng đường rồi nhấp đúp mở bằng Chrome/Edge. Toàn bộ phông chữ tiếng Việt, hình ảnh và đồ thị đã nằm gọn bên trong.</div>
+            </div>
+          </div>
+          <h4 style="margin:0 0 8px;font-size:14.5px;color:#E2E8F0;">5 phím cần nhớ khi đứng trên bục</h4>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:13px;color:#CBD5E1;">
+            <div style="padding:8px 10px;border-radius:6px;background:#0A0C10;border:1px solid var(--studio-border);"><code>→ / Space</code> · Sang nhịp tiếp</div>
+            <div style="padding:8px 10px;border-radius:6px;background:#0A0C10;border:1px solid var(--studio-border);"><code>←</code> · Lùi nhịp &amp; khôi phục chữ</div>
+            <div style="padding:8px 10px;border-radius:6px;background:#0A0C10;border:1px solid var(--studio-border);"><code>N</code> · Mở ghi chú + nhịp kế tiếp</div>
+            <div style="padding:8px 10px;border-radius:6px;background:#0A0C10;border:1px solid var(--studio-border);"><code>?</code> · Mở bảng trợ giúp offline</div>
+            <div style="padding:8px 10px;border-radius:6px;background:#0A0C10;border:1px solid var(--studio-border);"><code>M</code> · Chuyển sang chế độ tĩnh</div>
+            <div style="padding:8px 10px;border-radius:6px;background:#0A0C10;border:1px solid var(--studio-border);"><code>H</code> · Ẩn thanh điều khiển</div>
+          </div>
+          <p style="margin:12px 0 0;font-size:12.5px;color:var(--studio-muted);">Mẹo sửa nhanh: sau khi chốt cảnh 1, bạn chỉ cần nói <em>“giữ cảnh 1, làm cảnh 2 dễ hiểu hơn”</em> — hệ thống khóa nguyên cảnh 1 (HTML + số liệu + điểm ảnh) và chỉ tinh chỉnh cảnh 2.</p>
+          <details id="registryDrawer" style="margin-top:12px;padding:10px 12px;border-radius:6px;background:#0A0C10;border:1px solid var(--studio-border);">
+            <summary style="cursor:pointer;font-size:13px;font-weight:600;color:#93C5FD;">Danh mục Năng lực &amp; Kiểm định Forensics (v0.2.0-rc.1 · /api/registry)</summary>
+            <div id="registrySummary" style="margin-top:8px;font-size:12.5px;color:#CBD5E1;line-height:1.55;">Đang tải danh mục năng lực...</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. CANVAS (DEFAULT HERO SPACE — PRESENTATION FIRST!) -->
+    <section id="space-canvas" class="space-panel is-active">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:12px;">
+        <div>
+          <strong id="canvasDeckTitle" style="font-size:20px;letter-spacing:-0.01em;"></strong>
+          <span id="canvasArchetype" style="color:var(--studio-muted);font-size:14px;margin-left:10px;"></span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="btn" id="canvasPrevStepBtn">← Lùi nhịp</button>
+          <button type="button" class="btn btn-primary" id="canvasNextStepBtn">Tiếp theo →</button>
+          <button type="button" class="btn" id="canvasSnapBtn" title="Hoàn tất ngay hiệu ứng hiện tại">⏭ Hoàn tất nhịp</button>
+          <button type="button" class="btn" id="canvasReplayBeatBtn" title="Phát lại nhịp đang chọn">↺ Nhịp</button>
+          <button type="button" class="btn" id="canvasReplayBtn">↺ Phát lại cảnh</button>
+          <button type="button" class="btn" id="canvasPauseBtn">⏸ Tạm dừng</button>
+          <button type="button" class="btn" id="canvasResetBtn">⟲ Về đầu</button>
+          <button type="button" class="btn btn-good" id="canvasLockSceneBtn" title="Khóa / Mở khóa cảnh đang xem">🔒 Khóa cảnh đang xem</button>
+          <button type="button" class="btn" id="canvasEditSceneBtn" title="Mở tab Review đúng cảnh đang xem để ghi yêu cầu sửa">✎ Sửa cảnh này</button>
+          <button type="button" class="btn" data-vp="1200x675">16:9 Chuẩn</button>
+          <button type="button" class="btn" data-vp="960x540">Máy chiếu</button>
+          <button type="button" class="btn" data-vp="390x690">Di động</button>
+          <a id="openPresenterConsoleBtn" class="btn" target="_blank" rel="noopener" title="Mở bảng điều khiển diễn giả đồng bộ màn hình riêng">Console Diễn giả ↗</a>
+          <label style="font-size:13.5px;color:var(--studio-muted);margin-left:4px;white-space:nowrap;">
+            <input type="checkbox" id="canvasReducedMotion" /> Giảm chuyển động (M)
+          </label>
+        </div>
+      </div>
+      <div id="canvasExperienceTelemetry" style="margin-bottom:12px;padding:10px 16px;background:var(--studio-panel);border:1px solid var(--studio-border);border-radius:8px;font-size:14px;color:#E2E8F0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <span id="canvasSceneBeatInfo">Đang tải cảnh trình chiếu…</span>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <span id="canvasBeatStateBadge" style="padding:4px 12px;border-radius:999px;background:rgba(52,211,153,0.16);color:#6EE7B7;font-size:13px;font-weight:700;">✓ Sẵn sàng chuyển tiếp</span>
+          <span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--studio-muted);">
+            <span>Tua nhịp:</span>
+            <input type="range" id="canvasScrubSlider" min="0" max="1000" value="0" style="width:150px;accent-color:#38BDF8;" disabled />
+            <span id="canvasScrubStatus">Tĩnh</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="canvas-stage-shell">
+        <iframe id="liveCanvasFrame" class="canvas-iframe" style="width:1200px;height:675px;" title="Presentation Canvas"></iframe>
+      </div>
+
+      <div class="filmstrip" id="canvasFilmstrip" aria-label="Thanh phim chuyển nhanh các cảnh"></div>
+
+      <details class="tech-drawer">
+        <summary>Chi tiết trạng thái xuyên cảnh &amp; điều phối kỹ thuật (Dành cho chuyên gia)</summary>
+        <div id="canvasCifStateInfo" style="margin-top:10px;font-family:var(--studio-mono);font-size:12.5px;color:#94A3B8;">Trạng thái chia sẻ xuyên cảnh: {}</div>
+      </details>
+    </section>
+
+    <!-- 2. DIRECTION (CREATIVE EXPLORATION MODE + REAL 16:9 PROTOTYPE SLIDES + PALETTE & TYPOGRAPHY) -->
+    <section id="space-direction" class="space-panel">
+      <div class="panel-card" style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;">
+        <div style="flex:1 1 420px;">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;color:var(--studio-accent);text-transform:uppercase;margin-bottom:6px;">Bộ nhớ Sáng tạo Cá nhân · Lưu Riêng tư Trên Máy (.cif-local)</div>
+          <h3 style="margin:0 0 6px;font-size:19px;">Chế độ Khám phá &amp; Học Thích nghi</h3>
+          <p style="margin:0 0 10px;font-size:14px;color:var(--studio-muted);line-height:1.55;">
+            CIF học từ các lựa chọn hướng nghệ thuật và slide bạn đã chốt khóa, đồng thời luôn giữ khoảng mở sáng tạo để không lặp lại chính mình.
+          </p>
+          <div id="memorySummaryBox" style="font-size:13.5px;color:#CBD5E1;line-height:1.55;">Đang đọc trạng thái bộ nhớ cục bộ…</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;min-width:320px;">
+          <label for="explorationModeSelect" style="font-size:13px;font-weight:600;color:#CBD5E1;">Chế độ Khám phá Sáng tạo</label>
+          <select id="explorationModeSelect" class="deck-switcher" style="max-width:none;width:100%;">
+            <option value="EXPAND_MY_STYLE">Mở rộng phong cách của tôi (Khuyên dùng)</option>
+            <option value="FOLLOW_MY_STYLE">Bám sát gu thẩm mỹ quen thuộc</option>
+            <option value="SURPRISE_ME">Hãy làm tôi bất ngờ bằng hướng mới</option>
+            <option value="PROJECT_FIRST">Ưu tiên tuyệt đối theo đặc thù chủ đề</option>
+            <option value="START_FRESH">Khởi đầu mới (tạm bỏ qua bộ nhớ cũ)</option>
+          </select>
+          <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+            <label style="font-size:13.5px;color:#E2E8F0;cursor:pointer;">
+              <input type="checkbox" id="learningEnabledToggle" checked /> Bật học thích nghi cục bộ
+            </label>
+            <button type="button" class="btn" id="resetMemoryBtn">Đặt lại bộ nhớ</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel-card" id="realPrototypeSection" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0 0 4px;font-size:22px;">So sánh Slide Mẫu 16:9 Thực tế (Candidate A / B / C)</h2>
+            <p style="margin:0;color:var(--studio-muted);font-size:14px;">Ba hướng nghệ thuật dựng trực tiếp trên cùng một chủ đề, dữ kiện và thông điệp cốt lõi.</p>
+          </div>
+          <a href="/design-knowledge/reference-intelligence/atlas.html" target="_blank" class="btn">Mở Visual Reference Atlas ↗</a>
+        </div>
+        <iframe id="directionProtoFrame" style="width:100%;height:895px;border:1px solid var(--studio-border);border-radius:6px;background:#14171D;" title="16:9 Candidate Prototypes"></iframe>
+      </div>
+
+      <div id="directionCardsGrid" class="grid-3"></div>
+
+      <div class="panel-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h3 style="margin:0;">Bảng Kiểm chứng Kiểu chữ &amp; Dấu Tiếng Việt</h3>
+          <a href="/design-knowledge/typography-vi/specimen.html" target="_blank" class="btn">Mở trang đầy đủ ↗</a>
+        </div>
+        <iframe src="/design-knowledge/typography-vi/specimen.html" style="width:100%;height:560px;border:1px solid var(--studio-border);border-radius:6px;background:#fff;" title="Vietnamese Typography Specimen"></iframe>
+      </div>
+    </section>
+
+    <!-- 3. STORYBOARD (WHOLE-DECK RHYTHM SEQUENCE) -->
+    <section id="space-storyboard" class="space-panel">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:22px;">Nhịp điệu Toàn bài &amp; Dòng chảy Trải nghiệm (Experience Storyboard)</h2>
+          <p id="sbArcSummary" style="margin:0;color:var(--studio-muted);font-size:14px;"></p>
+        </div>
+      </div>
+      <div id="sbExperienceStrip" class="panel-card" style="display:none;padding:14px 18px;font-size:13px;line-height:1.55;"></div>
+      <div class="storyboard-sequence" id="storyboardGrid"></div>
+    </section>
+
+    <!-- 4. REVIEW (FULL-SIZE BEFORE/AFTER CURTAIN + LOCK + FEEDBACK) -->
+    <section id="space-review" class="space-panel">
+      <div class="grid-2" style="grid-template-columns: 7.4fr 4.6fr; align-items:start;">
+        <div class="panel-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+            <select id="reviewSceneSelect" class="deck-switcher" style="min-width:320px;"></select>
+            <button type="button" id="toggleLockBtn" class="btn btn-good">Chốt &amp; Khóa giữ nguyên Slide này</button>
+          </div>
+
+          <!-- Single Slide Full Preview -->
+          <div id="singleReviewWrap">
+            <img id="reviewShotImg" alt="Ảnh slide kích thước đầy đủ" style="width:100%;aspect-ratio:16/9;border-radius:6px;border:1px solid var(--studio-border);display:block;" />
+          </div>
+
+          <!-- Full-Size Interactive Before / After Curtain -->
+          <div id="baCurtainSection" style="display:none;margin-top:22px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong>Kéo thanh trượt để đối chiếu Trước / Sau (Full-Size 16:9)</strong>
+              <input id="baRange" type="range" min="0" max="100" value="50" style="width:220px;accent-color:#38BDF8;cursor:pointer;" />
+            </div>
+            <p id="baSummaryText" style="font-size:13px;color:var(--studio-muted);margin:0 0 10px;"></p>
+            <div class="ba-curtain-wrap" id="baStage">
+              <img id="baAfterImg" alt="Sau khi nâng cấp" />
+              <div class="ba-before-clip" id="baBeforeClip">
+                <img id="baBeforeImg" alt="Trước khi nâng cấp" />
+              </div>
+              <div class="ba-divider-line" id="baDivider"></div>
+              <span class="ba-tag" style="left:14px;color:#FCA5A5;">TRƯỚC (Bản cũ)</span>
+              <span class="ba-tag" style="right:14px;color:#6EE7B7;">SAU (Bản mới)</span>
+            </div>
+          </div>
+
+          <!-- Temporal Playback Video & Proof-Strip Inspection (Studio v0.3) -->
+          <div id="reviewVideoSection" style="display:none;margin-top:22px;padding-top:16px;border-top:1px solid var(--studio-border);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <strong>Xem Video Chuyển động &amp; Đối chiếu Playback (.webm)</strong>
+              <select id="reviewVideoSelect" class="deck-switcher" style="min-width:240px;"></select>
+            </div>
+            <video id="reviewVideoPlayer" controls preload="metadata" style="width:100%;aspect-ratio:16/9;background:#05080E;border-radius:6px;border:1px solid var(--studio-border);"></video>
+          </div>
+
+          <div id="reviewProofStripSection" style="display:none;margin-top:18px;padding-top:14px;border-top:1px solid var(--studio-border);">
+            <strong style="display:block;margin-bottom:8px;">Dải Khung hình Kiểm chứng Chuyển tiếp (Temporal Proof Strip)</strong>
+            <img id="reviewProofStripImg" alt="Temporal Proof Strip" style="width:100%;border-radius:6px;border:1px solid var(--studio-border);" />
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3 style="margin:0 0 6px;">Góp ý chỉnh sửa cho Slide đang chọn</h3>
+          <p style="font-size:13px;color:var(--studio-muted);margin:0 0 16px;">
+            Góp ý của bạn sẽ được lưu lại cho AI Agent thực hiện chính xác trên slide này mà không làm xê dịch các slide bạn đã chốt khóa.
+          </p>
+          <form id="feedbackForm">
+            <div class="form-field">
+              <label for="fbTargetScope">Phạm vi góp ý (Scope)</label>
+              <select id="fbTargetScope">
+                <option value="scene">Slide đang chọn (Scene)</option>
+                <option value="transition">Chuyển cảnh (Transition)</option>
+                <option value="state">Tương tác &amp; CIFState</option>
+                <option value="shared_motif">Motif xuyên cảnh (Shared Motif)</option>
+                <option value="deck_arc">Nhịp toàn bài (Deck Arc)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="fbElement">Vị trí muốn chỉnh (tùy chọn)</label>
+              <input id="fbElement" placeholder="Ví dụ: Tiêu đề lớn / Hình ảnh nền / Biểu đồ bên phải" />
+            </div>
+            <div class="form-field">
+              <label for="fbPriority">Mức độ ưu tiên</label>
+              <select id="fbPriority">
+                <option value="HIGH">Quan trọng — Cần chỉnh ngay</option>
+                <option value="MEDIUM">Tinh chỉnh thẩm mỹ &amp; câu chữ</option>
+                <option value="CRITICAL">Bắt buộc sửa trước khi trình chiếu</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="fbIssue">Điều gì chưa ổn trên slide này?</label>
+              <textarea id="fbIssue" rows="3" required placeholder="Mô tả tự nhiên điều bạn nhìn thấy..."></textarea>
+            </div>
+            <div class="form-field">
+              <label for="fbExpected">Bạn muốn thay đổi như thế nào?</label>
+              <textarea id="fbExpected" rows="3" required placeholder="Ví dụ: Rút gọn tiêu đề còn 2 dòng và phóng to con số chính..."></textarea>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary">Lưu yêu cầu chỉnh sửa</button>
+              <button type="button" id="downloadPacketBtn" class="btn">Tải gói .json</button>
+            </div>
+          </form>
+          <div id="fbSavedNotice" style="display:none;margin-top:14px;padding:12px;background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.35);border-radius:6px;font-size:13px;color:#6EE7B7;"></div>
+
+          <h4 style="margin:22px 0 8px;font-size:14px;color:var(--studio-muted);">Nhật ký duyệt &amp; phản hồi gần đây</h4>
+          <div id="reviewHistoryList" style="font-size:13px;color:var(--studio-muted);max-height:200px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROJECT (CLEAN CREATIVE BRIEF & FACTS) -->
+    <section id="space-project" class="space-panel">
+      <div class="panel-card">
+        <h2 id="projHeading" style="margin:0 0 6px;font-size:26px;"></h2>
+        <p id="projSub" style="margin:0;color:var(--studio-muted);font-size:15px;"></p>
+      </div>
+      <div class="grid-2">
+        <div class="panel-card">
+          <h3 style="margin-top:0;">Mục tiêu &amp; Dữ kiện gốc đã xác minh</h3>
+          <div id="projBriefBody" style="font-size:14px;line-height:1.6;"></div>
+        </div>
+        <div class="panel-card">
+          <h3 style="margin-top:0;">Định hướng Nghệ thuật &amp; Kể chuyện</h3>
+          <div id="projArtBody" style="font-size:14px;line-height:1.6;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RELEASE (EXPORTS, CREATIVE CALIBRATION & COLLAPSIBLE TECH DIAGNOSTICS) -->
+    <section id="space-release" class="space-panel">
+      <div class="grid-3">
+        <div class="panel-card">
+          <div style="font-size:12px;color:var(--studio-muted);text-transform:uppercase;">Đánh giá Chất lượng Sáng tạo</div>
+          <div id="relCreativeBand" style="font-size:26px;font-weight:700;color:var(--studio-accent);margin:8px 0 6px;">—</div>
+          <div id="relCreativeSummary" style="font-size:13px;color:var(--studio-muted);line-height:1.5;"></div>
+        </div>
+
+        <div class="panel-card">
+          <div style="font-size:12px;color:var(--studio-muted);text-transform:uppercase;">Kiểm tra Hiển thị, Chuyển động &amp; Offline</div>
+          <div id="relTechStatus" style="font-size:24px;font-weight:700;color:var(--studio-good);margin:8px 0 6px;">Đạt chuẩn</div>
+          <div id="relExperienceLayers" style="font-size:12px;color:#CBD5E1;line-height:1.55;"></div>
+          <div style="margin-top:8px;font-size:11px;color:#FBBF24;">AI_ESTIMATED_REVIEW · UNVALIDATED_BY_HUMANS · UNVALIDATED_PHYSICAL_5M</div>
+        </div>
+
+        <div class="panel-card">
+          <div style="font-size:12px;color:var(--studio-muted);text-transform:uppercase;">Bàn giao &amp; Chia sẻ</div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+            <a id="relOfflineBtn" class="btn btn-good" target="_blank" rel="noopener">Mở / Lưu File Trình chiếu Offline (.html)</a>
+            <a id="relNotesBtn" class="btn" target="_blank" rel="noopener">Mở Bản Ghi chú Diễn giả (.md)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3 style="margin:0 0 12px;">Bảng Tổng quan Hình ảnh Toàn bài (Contact Sheet)</h3>
+        <img id="relContactSheet" alt="Contact Sheet" style="width:100%;border-radius:6px;border:1px solid var(--studio-border);" />
+      </div>
+
+      <details class="tech-drawer">
+        <summary>Xem chi tiết kỹ thuật dành cho chuyên gia (Độ tương phản WCAG/APCA, kiểm tra tràn khung &amp; khóa điểm ảnh)</summary>
+        <div id="techDrawerContent" style="margin-top:14px;font-family:var(--studio-mono);font-size:12px;color:#CBD5E1;line-height:1.6;"></div>
+      </details>
+    </section>
+  </main>
+
+  <script>
+    const HUMAN_STATUS_MAP = {
+      DRAFT: "Bản phác thảo",
+      IN_PROGRESS: "Đang thực hiện",
+      BLOCKED: "Cần sửa lỗi hiển thị",
+      NEEDS_WORK: "Cần làm lại (NEEDS_WORK)",
+      AWAITING_OWNER_DIRECTION: "Chờ Owner chọn hướng",
+      BLOCKED_REDESIGN_REQUIRED: "Phải thiết kế lại hướng sáng tạo",
+      REVIEW_REQUIRED: "Cần nâng cấp thiết kế",
+      CANDIDATE_READY: "Sẵn sàng xem duyệt",
+      AWAITING_OWNER_ACCEPTANCE: "Chờ bạn duyệt",
+      ACCEPTED: "Đã nghiệm thu",
+      RELEASED: "Đã bàn giao"
+    };
+
+    let currentData = null;
+    let activeSlideIdx = 0;
+    let activeSpaceName = "canvas";
+    let hasInitializedSelect = false;
+    let lastFeedbackPacket = null;
+
+    const projectSelect = document.getElementById("projectSelect");
+    const spaceBtns = document.querySelectorAll(".space-nav button");
+    const spacePanels = document.querySelectorAll(".space-panel");
+
+    function syncStudioUrl(relPath, spaceName) {
+      try {
+        const u = new URL(window.location.href);
+        if (relPath) u.searchParams.set("project", relPath);
+        if (spaceName) u.searchParams.set("space", spaceName);
+        history.replaceState(null, "", u.pathname + u.search);
+      } catch (_) {}
+    }
+
+    function switchSpace(name) {
+      activeSpaceName = name || "canvas";
+      spaceBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.space === name));
+      spacePanels.forEach((p) => p.classList.toggle("is-active", p.id === "space-" + name));
+      if (currentData && currentData.relPath) syncStudioUrl(currentData.relPath, activeSpaceName);
+    }
+    spaceBtns.forEach((b) => b.addEventListener("click", () => switchSpace(b.dataset.space)));
+
+    function esc(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function placeholderShot(label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><rect width="640" height="360" fill="#131922"/><rect x="16" y="16" width="608" height="328" rx="8" fill="none" stroke="#334155" stroke-dasharray="6 6"/><text x="320" y="172" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI,sans-serif" font-size="22" font-weight="600">${String(label || "Xem trực tiếp trong Canvas").replace(/[<>&"]/g, "")}</text><text x="320" y="206" text-anchor="middle" fill="#64748B" font-family="Segoe UI,sans-serif" font-size="16">Chạy cif qa để sinh ảnh chụp tĩnh</text></svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    async function refreshProjectList(preferredPath) {
+      const prevSelected = hasInitializedSelect ? projectSelect.value : "";
+      const includeQ = preferredPath ? ("?include=" + encodeURIComponent(preferredPath)) : "";
+      const res = await fetch("/api/projects" + includeQ);
+      const data = await res.json();
+      const userProjects = data.projects.filter((p) => p.isUserProject || String(p.relPath || "").startsWith("projects/"));
+      const otherProjects = data.projects.filter((p) => !userProjects.includes(p));
+      const parts = [];
+      if (userProjects.length > 0) {
+        parts.push(
+          `<optgroup label="Bài của bạn (projects/)">` +
+          userProjects.map((p) => `<option value="${esc(p.relPath)}">${esc(p.title)} (${esc(p.relPath)})</option>`).join("") +
+          `</optgroup>`
+        );
+      }
+      parts.push(
+        `<optgroup label="Bài mẫu &amp; Nghiên cứu">` +
+        otherProjects.map((p) => `<option value="${esc(p.relPath)}">${esc(p.title)} (${esc(p.relPath)})</option>`).join("") +
+        `</optgroup>`
+      );
+      projectSelect.innerHTML = parts.join("");
+      const target = preferredPath || prevSelected || data.defaultProject || (data.projects[0] && data.projects[0].relPath) || "starter";
+      if (!Array.from(projectSelect.options).some((o) => o.value === target)) {
+        const opt = document.createElement("option");
+        opt.value = target;
+        opt.textContent = target;
+        projectSelect.insertBefore(opt, projectSelect.firstChild);
+      }
+      projectSelect.value = target;
+      hasInitializedSelect = true;
+      return data;
+    }
+
+    async function loadRegistryDrawer() {
+      const box = document.getElementById("registrySummary");
+      if (!box) return;
+      try {
+        const res = await fetch("/api/registry");
+        const reg = await res.json();
+        const caps = Array.isArray(reg.capabilities) ? reg.capabilities : [];
+        const counts = {};
+        caps.forEach((c) => { counts[c.maturity_class] = (counts[c.maturity_class] || 0) + 1; });
+        const summary = Object.entries(counts).map(([k, v]) => `<code>${esc(k)}</code>: ${v}`).join(" · ");
+        box.innerHTML = `<div><strong>${esc(reg.framework_version || "v0.2.0-rc.1")}</strong> (${caps.length} năng lực)</div><div style="margin-top:4px;">${summary}</div><div style="margin-top:6px;color:#94A3B8;">CLI: <code>node tools/cif.mjs registry</code> · <code>node tools/cif.mjs forensics &lt;dir&gt; --micro-strip --crops</code></div>`;
+      } catch (_) {
+        box.textContent = "Không tải được /api/registry (chạy qua npm run studio để xem trực tiếp).";
+      }
+    }
+
+    async function initStudio() {
+      loadRegistryDrawer();
+      const params = new URLSearchParams(location.search);
+      const urlProj = params.get("project") || params.get("path");
+      const urlSpace = params.get("space");
+      const data = await refreshProjectList(urlProj || undefined);
+      if (urlSpace && document.getElementById("space-" + urlSpace)) {
+        switchSpace(urlSpace);
+      }
+      const initialTarget = urlProj || data.defaultProject || projectSelect.value;
+      if (initialTarget) {
+        projectSelect.value = initialTarget;
+        await loadProject(initialTarget);
+      }
+    }
+
+    document.getElementById("refreshProjectsBtn").addEventListener("click", async () => {
+      const keep = projectSelect.value;
+      await refreshProjectList(keep);
+      if (projectSelect.value) await loadProject(projectSelect.value);
+    });
+
+    projectSelect.addEventListener("change", () => {
+      activeSlideIdx = 0;
+      loadProject(projectSelect.value);
+    });
+
+    async function loadProject(relPath) {
+      const res = await fetch("/api/project?path=" + encodeURIComponent(relPath));
+      if (!res.ok) {
+        throw new Error("Không tải được dự án: " + relPath);
+      }
+      currentData = await res.json();
+      if (currentData && currentData.relPath) {
+        syncStudioUrl(currentData.relPath, activeSpaceName);
+      }
+      renderStudio();
+    }
+
+    function renderStudio() {
+      const { relPath, manifest, brief, narrative, blueprint, candidates, creativeSearch, ownerDirectionChoice, creativeGates, technicalReport, experienceReport, creativeReview, reviewReadiness, beforeAfter, feedbackPackets } = currentData;
+
+      const pillEl = document.getElementById("humanStatusPill");
+      const readinessStatus = reviewReadiness && reviewReadiness.delivery_status;
+      if (readinessStatus === "BLOCKED_REDESIGN_REQUIRED" || (creativeReview && creativeReview.redesign_required === true)) {
+        pillEl.textContent = "⛔ Phải thiết kế lại (Chặn bàn giao)";
+        pillEl.style.background = "rgba(220, 38, 38, 0.22)";
+        pillEl.style.color = "#FCA5A5";
+        pillEl.style.borderColor = "rgba(248, 113, 113, 0.55)";
+      } else if (readinessStatus === "AWAITING_OWNER_DIRECTION" || manifest.status === "AWAITING_OWNER_DIRECTION") {
+        pillEl.textContent = "✦ Chờ Owner chọn hướng";
+        pillEl.style.background = "rgba(56, 189, 248, 0.18)";
+        pillEl.style.color = "#7DD3FC";
+        pillEl.style.borderColor = "rgba(56, 189, 248, 0.45)";
+      } else {
+        pillEl.textContent = HUMAN_STATUS_MAP[manifest.status] || manifest.status;
+        pillEl.style.background = "rgba(251, 191, 36, 0.14)";
+        pillEl.style.color = "var(--studio-warn)";
+        pillEl.style.borderColor = "rgba(251, 191, 36, 0.32)";
+      }
+      document.getElementById("openPresentationBtn").href = "/" + relPath + "/index.html?mode=presenter";
+      document.getElementById("openPresenterConsoleBtn").href = "/" + relPath + "/index.html?role=presenter-console";
+
+      // 1. Canvas + Filmstrip
+      document.getElementById("canvasDeckTitle").textContent = manifest.title;
+      document.getElementById("canvasArchetype").textContent = manifest.art_direction_archetype || "";
+      const liveFrame = document.getElementById("liveCanvasFrame");
+      if (!liveFrame.src.includes("/" + relPath + "/index.html")) {
+        liveFrame.src = "/" + relPath + "/index.html";
+      }
+
+      const existingShots = new Set(currentData.existingScreenshots || []);
+      document.getElementById("canvasFilmstrip").innerHTML = manifest.scenes.map((s, idx) => {
+        const shot = existingShots.has(s.scene_id)
+          ? "/" + relPath + "/qa/screenshots/" + s.scene_id + ".png?t=" + Date.now()
+          : placeholderShot(`Cảnh ${idx + 1}: ${s.narrative_role || s.scene_id}`);
+        return `<button type="button" class="film-thumb ${idx === activeSlideIdx ? 'is-current' : ''}" onclick="selectCanvasSlide(${idx})">
+          <img src="${shot}" alt="${esc(s.title)}" />
+          <div style="display:flex;justify-content:space-between;font-size:11px;margin-top:6px;color:var(--studio-muted);">
+            <span>${String(idx + 1).padStart(2, "0")} · ${esc(s.narrative_role)}</span>
+            <span>${s.locked ? "🔒" : ""}</span>
+          </div>
+        </button>`;
+      }).join("");
+      updateCanvasLockButton();
+
+      // 2. Direction (Supports Phase 1 executable concept_options from creative-search.json + legacy candidates.json)
+      const protoSec = document.getElementById("realPrototypeSection");
+      const dirGrid = document.getElementById("directionCardsGrid");
+      if (creativeSearch && Array.isArray(creativeSearch.concept_options) && creativeSearch.concept_options.length > 0) {
+        const dp = creativeSearch.decision_point || {};
+        const dec = creativeSearch.direction_decision || {};
+        const selectedIds = new Set(dec.selected_option_ids || dec.selected_or_synthesized_options || (ownerDirectionChoice && ownerDirectionChoice.selected_option_ids) || []);
+        const firstOpt = creativeSearch.concept_options[0];
+        if (firstOpt && firstOpt.entry_path) {
+          protoSec.style.display = "block";
+          document.getElementById("directionProtoFrame").src = "/" + relPath + "/" + firstOpt.entry_path;
+        } else {
+          protoSec.style.display = "none";
+        }
+        const headerCard = `<div class="panel-card" style="grid-column:1/-1;margin:0;border-color:rgba(56,189,248,0.4);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--studio-accent);text-transform:uppercase;">Điểm quyết định trước khi nhân rộng toàn bài · ${esc(dp.target_scene_id || "Key Scene")}</div>
+              <h3 style="margin:6px 0 4px;">${esc(dp.shared_core_meaning || manifest.title)}</h3>
+              <div style="font-size:13px;color:var(--studio-muted);">Sự kiện &amp; con người: ${esc(dp.shared_event_and_actors || "—")} · Thời lượng: ${esc(dp.shared_duration_sec || "?")}s · Ngân sách: ${esc(dp.shared_budget_and_viewport || "1600×900")}</div>
+            </div>
+            <span class="human-pill" style="background:rgba(56,189,248,0.14);color:#7DD3FC;border-color:rgba(56,189,248,0.4);">${esc(dec.selection_mode || "AWAITING_OWNER_DIRECTION")}${dec.owner_direction_approved ? " · OWNER_APPROVED" : ""}</span>
+          </div>
+          ${dec.rationale ? `<p style="margin:10px 0 0;font-size:13.5px;color:#E2E8F0;"><strong>Lý do chọn/ghép hiện tại:</strong> ${esc(dec.rationale)}</p>` : ""}
+        </div>`;
+        const optCards = creativeSearch.concept_options.map((opt) => {
+          const isSel = selectedIds.has(opt.option_id);
+          const cap = (opt.captures && opt.captures[0]) ? "/" + relPath + "/" + opt.captures[0] + "?t=" + Date.now() : placeholderShot(opt.title || opt.option_id);
+          const beats = (opt.states_or_beats || []).map((b) => `<li><strong>${esc(b.beat_id || b.label || "")}:</strong> ${esc(b.what_changes_visually || b.label || String(b))}</li>`).join("");
+          const clipHtml = opt.playback_clip
+            ? `<video controls preload="metadata" src="/${esc(relPath)}/${esc(opt.playback_clip)}" style="width:100%;aspect-ratio:16/9;border-radius:6px;margin-top:8px;background:#05080E;border:1px solid var(--studio-border);"></video>`
+            : `<div style="margin-top:8px;font-size:12px;color:#94A3B8;">Phương án tĩnh / không cần video — đánh giá trực tiếp trên khung hình đọc được.</div>`;
+          return `<article class="panel-card" style="margin:0;border-color:${isSel ? 'var(--studio-good)' : 'var(--studio-border)'};display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span style="font-size:12px;font-weight:700;color:${isSel ? 'var(--studio-good)' : 'var(--studio-accent)'};">${esc(opt.option_id)} · ${esc(opt.modality)}</span>
+              ${isSel ? '<span style="font-size:12px;color:var(--studio-good);font-weight:700;">✓ Đang chọn</span>' : ''}
+            </div>
+            <h3 style="margin:0;font-size:18px;">${esc(opt.title)}</h3>
+            <p style="margin:0;font-size:13px;color:var(--studio-muted);line-height:1.5;"><strong>Cách khán giả hiểu:</strong> ${esc(opt.comprehension_mechanism)}</p>
+            <img src="${cap}" alt="${esc(opt.title)}" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;border:1px solid var(--studio-border);" />
+            ${clipHtml}
+            ${beats ? `<ul style="margin:6px 0 0;padding-left:18px;font-size:12.5px;color:#CBD5E1;line-height:1.45;">${beats}</ul>` : ""}
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px;">
+              <button type="button" class="btn" onclick="previewDirectionOption('/${esc(relPath)}/${esc(opt.entry_path)}')">Xem trong khung 16:9</button>
+              <a class="btn btn-primary" href="/${esc(relPath)}/${esc(opt.entry_path)}" target="_blank" rel="noopener">Mở trực tiếp ↗</a>
+              <button type="button" class="btn btn-good" onclick="selectOwnerDirection('${esc(opt.option_id)}')">Owner chốt hướng này</button>
+            </div>
+          </article>`;
+        }).join("");
+        dirGrid.innerHTML = headerCard + optCards;
+      } else if (candidates && Array.isArray(candidates.directions)) {
+        if (candidates.prototype_file) {
+          protoSec.style.display = "block";
+          document.getElementById("directionProtoFrame").src = "/" + relPath + "/" + candidates.prototype_file;
+        } else {
+          protoSec.style.display = "none";
+        }
+        dirGrid.innerHTML = candidates.directions.map((d) => {
+          const t = d.tokens || {};
+          const active = d.direction_id === manifest.active_direction_id;
+          const forbidden = Array.isArray(d.forbidden_elements)
+            ? `<div style="font-size:12px;color:#FCA5A5;margin-top:8px;"><strong>Yếu tố loại bỏ:</strong> ${esc(d.forbidden_elements.join(" · "))}</div>`
+            : "";
+          return `<article class="panel-card" style="margin:0;border-color:${active ? 'var(--studio-good)' : 'var(--studio-border)'};">
+            <div style="font-size:12px;font-weight:700;color:${active ? 'var(--studio-good)' : 'var(--studio-accent)'};">
+              ${active ? "✓ Đang sử dụng cho bài này" : d.is_recommended ? "★ Đề xuất" : "Phương án đối chiếu"}
+            </div>
+            <h3 style="margin:8px 0;font-size:18px;">${esc(d.name)}</h3>
+            <p style="font-size:13px;color:var(--studio-muted);line-height:1.55;">${esc(d.central_idea)}</p>
+            <div class="swatch-strip">
+              <span class="swatch-chip" style="background:${esc(t.canvas || '#fff')}" title="Nền chính"></span>
+              <span class="swatch-chip" style="background:${esc(t.surface || '#eee')}" title="Bề mặt phụ"></span>
+              <span class="swatch-chip" style="background:${esc(t.text_primary || '#111')}" title="Chữ chính"></span>
+              <span class="swatch-chip" style="background:${esc(t.accent || '#08f')}" title="Điểm nhấn"></span>
+              <span class="swatch-chip" style="background:${esc(t.accent_secondary || '#d53')}" title="Nhấn phụ"></span>
+            </div>
+            <div style="font-size:13px;line-height:1.5;"><strong>Kiểu chữ:</strong> ${esc(d.typography)}</div>
+            ${forbidden}
+          </article>`;
+        }).join("");
+      } else {
+        protoSec.style.display = "none";
+        dirGrid.innerHTML = `<div class="panel-card" style="grid-column:1/-1;">
+          <h3 style="margin:0 0 6px;">Ngôn ngữ nghệ thuật: ${esc(manifest.art_direction_archetype)}</h3>
+          <p style="margin:0;color:var(--studio-muted);font-size:14px;">Kiểu chữ: <strong>${esc(manifest.fonts.display)}</strong> + <strong>${esc(manifest.fonts.body)}</strong>. Chuyển sang bài <em>Hiệu ứng Đảo nhiệt Đô thị (Academic)</em> để xem trực tiếp 3 slide mẫu 16:9 đối chiếu Candidate A/B/C.</p>
+        </div>`;
+      }
+
+      // 3. Storyboard
+      document.getElementById("sbArcSummary").textContent = (narrative && narrative.arc_summary) || (blueprint && blueprint.emotional_arc) || "";
+      const expStrip = document.getElementById("sbExperienceStrip");
+      if (blueprint) {
+        expStrip.style.display = "block";
+        const motifs = (blueprint.visual_continuity_map || []).map((m) => `${esc(m.motif_id)} (${(m.scenes || []).length} cảnh)`).join(" · ");
+        expStrip.innerHTML = `<strong>Experience Blueprint:</strong> ${esc(blueprint.central_creative_idea || "")} ` +
+          (motifs ? `<span style="margin-left:12px;color:var(--studio-accent);">Motif: ${motifs}</span>` : "");
+      } else {
+        expStrip.style.display = "none";
+      }
+      document.getElementById("storyboardGrid").innerHTML = manifest.scenes.map((s, idx) => {
+        const shot = existingShots.has(s.scene_id)
+          ? "/" + relPath + "/qa/screenshots/" + s.scene_id + ".png?t=" + Date.now()
+          : placeholderShot(`Cảnh ${idx + 1}: ${s.title}`);
+        const trTag = s.transition ? `<span style="color:#94A3B8;margin-left:8px;">[${esc(s.transition)}]</span>` : "";
+        return `<article class="scene-card">
+          <img src="${shot}" alt="${esc(s.title)}" onclick="openSlideInCanvas(${idx})" />
+          <div class="scene-card-body">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--studio-accent);font-weight:600;">
+              <span>Cảnh ${String(idx + 1).padStart(2, "0")} · ${esc(s.narrative_role || s.pattern)}${trTag}</span>
+              <span style="color:${s.locked ? 'var(--studio-good)' : 'var(--studio-muted)'};">${s.locked ? "🔒 Đã khóa bảo toàn" : "Đang mở"}</span>
+            </div>
+            <strong style="font-size:16px;line-height:1.35;">${esc(s.title)}</strong>
+            <p style="margin:0;font-size:13px;color:var(--studio-muted);line-height:1.5;">${esc(s.main_message)}</p>
+            <div style="display:flex;gap:8px;margin-top:auto;padding-top:10px;">
+              <button type="button" class="btn" onclick="openSlideInCanvas(${idx})">Trình chiếu cảnh này</button>
+              <button type="button" class="btn" onclick="openSlideInReview('${esc(s.scene_id)}')">Duyệt / Góp ý</button>
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+
+      // 4. Review
+      const revSel = document.getElementById("reviewSceneSelect");
+      revSel.innerHTML = manifest.scenes.map((s, idx) =>
+        `<option value="${esc(s.scene_id)}">Slide ${idx + 1}: ${esc(s.title)} ${s.locked ? "(🔒 Đã khóa)" : ""}</option>`
+      ).join("");
+      if (beforeAfter && beforeAfter.scene_id) revSel.value = beforeAfter.scene_id;
+      renderReviewScene();
+
+      const fbList = (feedbackPackets || []).map((p) =>
+        `<div style="padding:8px 0;border-bottom:1px solid var(--studio-border);color:#7DD3FC;"><strong>Góp ý (${esc(p.scene_id)}):</strong> ${esc(p.expected_change)}</div>`
+      );
+      const histList = (manifest.history || []).slice().reverse().map((h) =>
+        `<div style="padding:8px 0;border-bottom:1px solid var(--studio-border);">${esc(h.summary)}</div>`
+      );
+      document.getElementById("reviewHistoryList").innerHTML = fbList.concat(histList).join("");
+
+      // 5. Project
+      document.getElementById("projHeading").textContent = manifest.title;
+      document.getElementById("projSub").textContent = manifest.subtitle || "";
+      if (brief) {
+        const sc = brief.source_constraints;
+        const ss = brief.staging_suggestions;
+        const facts = (brief.facts_inventory || []).map((f) =>
+          `<li style="margin-bottom:10px;">${esc(f.claim)} <span style="color:var(--studio-muted);font-size:12px;">(${esc(f.source)})</span></li>`
+        ).join("");
+        const brandHtml = sc && Array.isArray(sc.explicit_brand_constraints) && sc.explicit_brand_constraints.length > 0
+          ? `<p><strong>Ràng buộc thương hiệu từ người dùng:</strong> ${esc(sc.explicit_brand_constraints.join(" · "))}</p>`
+          : `<p><strong>Ràng buộc thương hiệu từ người dùng:</strong> <span style="color:var(--studio-muted);">Không áp đặt — mở cho khám phá sáng tạo</span></p>`;
+        document.getElementById("projBriefBody").innerHTML =
+          `<div style="font-size:12px;font-weight:700;color:var(--studio-good);text-transform:uppercase;margin-bottom:8px;">Ràng buộc nguồn (Giữ nguyên từ người dùng)</div>` +
+          `<p><strong>Khán giả:</strong> ${esc((sc && sc.audience) || brief.audience)}</p>` +
+          `<p><strong>Mục tiêu:</strong> ${esc((sc && sc.decision_goal) || brief.decision_goal)}</p>` +
+          (sc && sc.core_question_to_answer ? `<p><strong>Câu hỏi cần trả lời:</strong> ${esc(sc.core_question_to_answer)}</p>` : "") +
+          `<p><strong>Thời lượng:</strong> ${esc((sc && sc.duration_label) || brief.duration_label || "")}</p>` +
+          brandHtml +
+          `<ul>${facts}</ul>` +
+          (ss
+            ? `<div style="margin-top:14px;padding:12px 14px;border-radius:6px;background:#0A0C10;border:1px dashed var(--studio-border);font-size:13px;color:#CBD5E1;">
+                <div style="font-size:11.5px;font-weight:700;color:var(--studio-accent);text-transform:uppercase;margin-bottom:4px;">Gợi ý dàn dựng ban đầu của CIF (Có thể thay thế hoàn toàn)</div>
+                <div>${esc(ss.note || "")}</div>
+                <div style="margin-top:6px;color:var(--studio-muted);">Palette gợi ý: <code>${esc(ss.palette && ss.palette.canvas)}</code> / <code>${esc(ss.palette && ss.palette.accent)}</code> · Số cảnh gợi ý: <code>${esc(ss.scene_count && ss.scene_count.initial)}</code> · Phương tiện được phép: <code>${esc((ss.modalities_and_tech && ss.modalities_and_tech.allowed_modalities || []).join(", "))}</code></div>
+              </div>`
+            : "");
+      }
+      document.getElementById("projArtBody").innerHTML =
+        `<p><strong>Ngôn ngữ thiết kế:</strong> ${esc(manifest.art_direction_archetype)}</p>` +
+        `<p><strong>Cấu trúc kể chuyện:</strong> ${esc(manifest.narrative_pattern)}</p>` +
+        `<p><strong>Tổng số cảnh:</strong> ${manifest.scenes.length} slide (${Math.round(manifest.scenes.reduce((a, s) => a + (s.duration_sec || 80), 0) / 60)} phút trình bày)</p>`;
+
+      // 6. Release
+      document.getElementById("relOfflineBtn").href = "/" + relPath + "/dist/" + manifest.slug + "-offline.html";
+      document.getElementById("relNotesBtn").href = "/" + relPath + "/dist/" + manifest.slug + "-speaker-notes.md";
+      document.getElementById("relContactSheet").src = currentData.hasContactSheet
+        ? "/" + relPath + "/qa/contact-sheet.png?t=" + Date.now()
+        : placeholderShot("Chưa sinh contact-sheet (chạy cif qa)");
+
+      const relBandEl = document.getElementById("relCreativeBand");
+      const relSummaryEl = document.getElementById("relCreativeSummary");
+      const relTechEl = document.getElementById("relTechStatus");
+      const isRedesignBlocked = Boolean(
+        (reviewReadiness && reviewReadiness.delivery_status === "BLOCKED_REDESIGN_REQUIRED") ||
+        (creativeReview && creativeReview.redesign_required === true)
+      );
+      if (creativeReview) {
+        const rawBand = creativeReview.calibrated_band || creativeReview.overall_band || creativeReview.current_band || creativeReview.taste_tier || "CANDIDATE_READY";
+        relBandEl.textContent = isRedesignBlocked ? `${rawBand} · PHẢI THIẾT KẾ LẠI (CHẶN BÀN GIAO)` : rawBand;
+        relBandEl.style.color = isRedesignBlocked ? "#F87171" : "var(--studio-accent)";
+        const axes = creativeReview.axes_12 || creativeReview.axes || creativeReview.axis_ratings;
+        const axisHtml = axes
+          ? `<div style="margin-top:8px;font-size:12.5px;color:#CBD5E1;">` +
+            Object.entries(axes).map(([k, v]) => `<div>• <strong>${esc(k)}:</strong> ${esc(typeof v === 'object' ? v.band : v)}</div>`).join("") +
+            `</div>`
+          : "";
+        const blockNotice = isRedesignBlocked
+          ? `<div style="margin-bottom:8px;padding:8px 10px;border-radius:6px;background:rgba(220,38,38,0.16);border:1px solid rgba(248,113,113,0.45);color:#FECACA;font-size:12.5px;"><strong>Chặn sẵn sàng bàn giao (DELIV-REDESIGN-001):</strong> Hồ sơ đánh giá hợp lệ (<code>review_record_valid=true</code>) nhưng yêu cầu làm lại hướng sáng tạo trước khi phát hành.</div>`
+          : "";
+        relSummaryEl.innerHTML = blockNotice + esc(creativeReview.overall_verdict || creativeReview.summary || "") + axisHtml;
+      } else {
+        relBandEl.textContent = "Đang chờ đánh giá";
+        relBandEl.style.color = "var(--studio-accent)";
+        relSummaryEl.textContent = "";
+      }
+
+      if (technicalReport) {
+        if (technicalReport.hard_gates_passed && isRedesignBlocked) {
+          relTechEl.textContent = "⚠ Kỹ thuật 50/50 đạt — Bị chặn bàn giao (phải thiết kế lại)";
+          relTechEl.style.color = "#FBBF24";
+        } else if (technicalReport.hard_gates_passed) {
+          relTechEl.textContent = "✓ Sẵn sàng trình chiếu";
+          relTechEl.style.color = "var(--studio-good)";
+        } else {
+          relTechEl.textContent = "Cần kiểm tra lại";
+          relTechEl.style.color = "#F87171";
+        }
+        document.getElementById("techDrawerContent").innerHTML =
+          `<div>Project ID: ${esc(manifest.project_id)} | Profile: ${esc(manifest.profile)} | Contract: ${esc(manifest.quality_contract || "legacy")} | Raw Status: ${esc(manifest.status)} | Delivery Status: ${esc((reviewReadiness && reviewReadiness.delivery_status) || "UNKNOWN")}</div>` +
+          `<div>Technical Floor: ${technicalReport.technical_score_50}/50 | Offline Verified: ${technicalReport.offline_bundle_verified} | Visual Lock Regressions: ${(technicalReport.locked_visual_regressions || []).length}</div>` +
+          `<pre style="overflow-x:auto;background:#141820;padding:12px;border-radius:6px;">${esc(JSON.stringify(technicalReport.hard_gates, null, 2))}</pre>`;
+      }
+      const expLayersEl = document.getElementById("relExperienceLayers");
+      if (experienceReport && experienceReport.quality_layers_v2) {
+        const l = experienceReport.quality_layers_v2;
+        expLayersEl.innerHTML =
+          `<div><strong>Layer A (Functional):</strong> ${esc(l.layer_a_functional)} · <strong>Layer D (Temporal):</strong> ${esc(l.layer_d_temporal_craft)} · <strong>Layer E (Web-Native):</strong> ${esc(l.layer_e_web_native_experience)}</div>` +
+          `<div><strong>Layer F (Owner):</strong> ${esc(l.layer_f_human_acceptance)} · Temporal Issues: ${experienceReport.issues_count}</div>`;
+      } else {
+        expLayersEl.innerHTML = "Đã kiểm tra hiển thị đa khung hình và đóng gói offline.";
+      }
+    }
+
+    function renderReviewScene() {
+      const { relPath, manifest, beforeAfter } = currentData;
+      const existingShots = new Set(currentData.existingScreenshots || []);
+      const sid = document.getElementById("reviewSceneSelect").value;
+      const scn = manifest.scenes.find((s) => s.scene_id === sid) || manifest.scenes[0];
+      document.getElementById("reviewShotImg").src = existingShots.has(scn.scene_id)
+        ? "/" + relPath + "/qa/screenshots/" + scn.scene_id + ".png?t=" + Date.now()
+        : placeholderShot(`Cảnh: ${scn.title}`);
+      const lockBtn = document.getElementById("toggleLockBtn");
+      lockBtn.textContent = scn.locked ? "🔒 Đang khóa bảo toàn (Bấm để mở)" : "Chốt & Khóa giữ nguyên Slide này";
+      lockBtn.className = scn.locked ? "btn" : "btn btn-good";
+
+      const baSec = document.getElementById("baCurtainSection");
+      if (beforeAfter && beforeAfter.scene_id === scn.scene_id) {
+        baSec.style.display = "block";
+        document.getElementById("baSummaryText").textContent = beforeAfter.summary || "";
+        document.getElementById("baBeforeImg").src = "/" + relPath + "/" + beforeAfter.before_image;
+        document.getElementById("baAfterImg").src = "/" + relPath + "/" + beforeAfter.after_image;
+      } else {
+        baSec.style.display = "none";
+      }
+
+      const vids = currentData.playbackVideos || [];
+      const vidSec = document.getElementById("reviewVideoSection");
+      const vidSel = document.getElementById("reviewVideoSelect");
+      const vidPlayer = document.getElementById("reviewVideoPlayer");
+      if (vids.length > 0) {
+        vidSec.style.display = "block";
+        vidSel.innerHTML = vids.map((v) => `<option value="/${esc(relPath)}/${esc(v)}">${esc(v)}</option>`).join("");
+        vidPlayer.src = "/" + relPath + "/" + vids[0];
+      } else {
+        vidSec.style.display = "none";
+        vidPlayer.removeAttribute("src");
+      }
+
+      const strips = currentData.proofStrips || [];
+      const stripSec = document.getElementById("reviewProofStripSection");
+      if (strips.length > 0) {
+        stripSec.style.display = "block";
+        const matched = strips.find((p) => p.includes(scn.scene_id)) || strips[0];
+        document.getElementById("reviewProofStripImg").src = "/" + relPath + "/" + matched + "?t=" + Date.now();
+      } else {
+        stripSec.style.display = "none";
+      }
+    }
+
+    document.getElementById("reviewVideoSelect").addEventListener("change", (e) => {
+      document.getElementById("reviewVideoPlayer").src = e.target.value;
+    });
+
+    document.getElementById("reviewSceneSelect").addEventListener("change", renderReviewScene);
+
+    // Curtain slider interaction
+    const baRange = document.getElementById("baRange");
+    baRange.addEventListener("input", () => {
+      const pct = Number(baRange.value);
+      document.getElementById("baBeforeClip").style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+      document.getElementById("baDivider").style.left = pct + "%";
+    });
+
+    document.getElementById("toggleLockBtn").addEventListener("click", async () => {
+      const sid = document.getElementById("reviewSceneSelect").value;
+      const scn = currentData.manifest.scenes.find((s) => s.scene_id === sid);
+      const res = await fetch("/api/lock", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          projectPath: currentData.relPath,
+          scene_id: sid,
+          locked: !scn.locked,
+          reason: !scn.locked ? "Chốt giữ nguyên trên CIF Slide Studio" : "Mở khóa chỉnh sửa trên Studio"
+        })
+      });
+      const out = await res.json();
+      if (out.ok) {
+        currentData.manifest = out.manifest;
+        renderStudio();
+        document.getElementById("reviewSceneSelect").value = sid;
+        renderReviewScene();
+      }
+    });
+
+    document.getElementById("feedbackForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const sid = document.getElementById("reviewSceneSelect").value;
+      const res = await fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          projectPath: currentData.relPath,
+          target_scope: document.getElementById("fbTargetScope").value,
+          scene_id: sid,
+          element_id: document.getElementById("fbElement").value,
+          priority: document.getElementById("fbPriority").value,
+          issue_description: document.getElementById("fbIssue").value,
+          expected_change: document.getElementById("fbExpected").value
+        })
+      });
+      const out = await res.json();
+      lastFeedbackPacket = out.packet;
+      const notice = document.getElementById("fbSavedNotice");
+      notice.style.display = "block";
+      notice.textContent = "✓ Đã lưu yêu cầu tại " + currentData.relPath + "/" + out.saved_to + ". Hãy nhắn AI Agent đọc yêu cầu này để chỉnh sửa.";
+      await loadProject(currentData.relPath);
+      switchSpace("review");
+      document.getElementById("reviewSceneSelect").value = sid;
+      renderReviewScene();
+    });
+
+    document.getElementById("downloadPacketBtn").addEventListener("click", () => {
+      const sid = document.getElementById("reviewSceneSelect").value;
+      const pkt = lastFeedbackPacket || {
+        schema_version: "cif-feedback/v0.1",
+        packet_id: "fb-" + Date.now(),
+        created_at: new Date().toISOString(),
+        project_id: currentData.manifest.project_id,
+        scene_id: sid,
+        issue_description: document.getElementById("fbIssue").value || "",
+        expected_change: document.getElementById("fbExpected").value || "",
+        priority: document.getElementById("fbPriority").value,
+        locked_scenes: currentData.manifest.scenes.filter((s) => s.locked).map((s) => s.scene_id),
+        approval_status: "REVISION_REQUESTED"
+      };
+      const blob = new Blob([JSON.stringify(pkt, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = pkt.packet_id + ".json";
+      a.click();
+    });
+
+    function updateCanvasLockButton() {
+      const btn = document.getElementById("canvasLockSceneBtn");
+      if (!btn || !currentData || !currentData.manifest) return;
+      const scn = currentData.manifest.scenes[activeSlideIdx] || currentData.manifest.scenes[0];
+      if (!scn) return;
+      btn.textContent = scn.locked ? `🔒 Đã khóa Cảnh ${activeSlideIdx + 1} (Bấm mở)` : `🔒 Khóa Cảnh ${activeSlideIdx + 1}`;
+      btn.className = scn.locked ? "btn" : "btn btn-good";
+    }
+
+    document.getElementById("canvasLockSceneBtn").addEventListener("click", async () => {
+      if (!currentData || !currentData.manifest) return;
+      const scn = currentData.manifest.scenes[activeSlideIdx] || currentData.manifest.scenes[0];
+      if (!scn) return;
+      const res = await fetch("/api/lock", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          projectPath: currentData.relPath,
+          scene_id: scn.scene_id,
+          locked: !scn.locked,
+          reason: !scn.locked ? "Chốt giữ nguyên từ Canvas trong CIF Slide Studio" : "Mở khóa chỉnh sửa từ Canvas"
+        })
+      });
+      const out = await res.json();
+      if (out.ok) {
+        currentData.manifest = out.manifest;
+        renderStudio();
+        updateCanvasLockButton();
+      }
+    });
+
+    document.getElementById("canvasEditSceneBtn").addEventListener("click", () => {
+      if (!currentData || !currentData.manifest) return;
+      const scn = currentData.manifest.scenes[activeSlideIdx] || currentData.manifest.scenes[0];
+      if (scn) window.openSlideInReview(scn.scene_id);
+    });
+
+    window.selectCanvasSlide = function (idx) {
+      activeSlideIdx = idx;
+      const fr = document.getElementById("liveCanvasFrame");
+      if (fr && fr.contentWindow) {
+        fr.contentWindow.postMessage({ type: "cif:goToIndex", index: idx }, "*");
+      }
+      document.querySelectorAll(".film-thumb").forEach((el, i) => el.classList.toggle("is-current", i === idx));
+      updateCanvasLockButton();
+    };
+
+    window.previewDirectionOption = function (url) {
+      const fr = document.getElementById("directionProtoFrame");
+      const sec = document.getElementById("realPrototypeSection");
+      if (sec) sec.style.display = "block";
+      if (fr) fr.src = url;
+    };
+
+    window.selectOwnerDirection = async function (optionId) {
+      if (!currentData || !currentData.relPath) return;
+      const rationale = prompt("Ghi ngắn lý do bạn chọn phương án " + optionId + " (hoặc để mặc định):", "Owner chọn trực tiếp sau khi xem đối chiếu trong Studio.");
+      if (rationale === null) return;
+      const res = await fetch("/api/direction-select", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          projectPath: currentData.relPath,
+          selected_option_ids: [optionId],
+          rationale: rationale || "Owner selected via Studio"
+        })
+      });
+      const out = await res.json();
+      if (out.ok) {
+        await loadProject(currentData.relPath);
+        switchSpace("direction");
+      }
+    };
+
+    window.openSlideInCanvas = function (idx) {
+      switchSpace("canvas");
+      setTimeout(() => window.selectCanvasSlide(idx), 120);
+    };
+
+    window.openSlideInReview = function (sid) {
+      switchSpace("review");
+      document.getElementById("reviewSceneSelect").value = sid;
+      renderReviewScene();
+    };
+
+    document.querySelectorAll("[data-vp]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const [w, h] = btn.dataset.vp.split("x");
+        const fr = document.getElementById("liveCanvasFrame");
+        fr.style.width = w + "px";
+        fr.style.height = h + "px";
+      });
+    });
+
+    document.getElementById("canvasReducedMotion").addEventListener("change", (e) => {
+      const fr = document.getElementById("liveCanvasFrame");
+      if (fr && fr.contentWindow) {
+        fr.contentWindow.postMessage({ type: "cif:setReducedMotion", value: e.target.checked }, "*");
+      }
+    });
+
+    let activeBeatStep = 0;
+    let activeBeatSeekable = false;
+
+    function postCanvasCmd(type, extra = {}) {
+      const fr = document.getElementById("liveCanvasFrame");
+      if (fr && fr.contentWindow) fr.contentWindow.postMessage(Object.assign({ type }, extra), "*");
+    }
+    document.getElementById("canvasPrevStepBtn").addEventListener("click", () => postCanvasCmd("cif:stepPrev"));
+    document.getElementById("canvasNextStepBtn").addEventListener("click", () => postCanvasCmd("cif:stepNext"));
+    document.getElementById("canvasSnapBtn").addEventListener("click", () => postCanvasCmd("cif:snapComplete"));
+    document.getElementById("canvasReplayBeatBtn").addEventListener("click", () => postCanvasCmd("cif:replayBeat"));
+    document.getElementById("canvasReplayBtn").addEventListener("click", () => postCanvasCmd("cif:replayScene"));
+    document.getElementById("canvasPauseBtn").addEventListener("click", () => postCanvasCmd("cif:togglePause"));
+    document.getElementById("canvasResetBtn").addEventListener("click", () => postCanvasCmd("cif:resetDeck"));
+
+    const scrubSlider = document.getElementById("canvasScrubSlider");
+    scrubSlider.addEventListener("input", () => {
+      if (!activeBeatSeekable) return;
+      postCanvasCmd("cif:seekBeat", { step: activeBeatStep, timeSec: Number(scrubSlider.value || 0) / 1000 });
+    });
+
+    window.addEventListener("message", (ev) => {
+      if (!ev.data || ev.data.type !== "cif:sceneChanged") return;
+      if (typeof ev.data.index === "number") {
+        activeSlideIdx = ev.data.index;
+        document.querySelectorAll(".film-thumb").forEach((el, i) => el.classList.toggle("is-current", i === activeSlideIdx));
+        updateCanvasLockButton();
+      }
+      const b = ev.data.beat_state || {};
+      activeBeatStep = ev.data.step || 0;
+      activeBeatSeekable = Boolean(b.seekCapability && b.mandatoryMs > 0);
+      const infoEl = document.getElementById("canvasSceneBeatInfo");
+      const badgeEl = document.getElementById("canvasBeatStateBadge");
+      const scrubStatusEl = document.getElementById("canvasScrubStatus");
+      const stateEl = document.getElementById("canvasCifStateInfo");
+      if (infoEl) {
+        const rem = typeof ev.data.remaining_beats === "number" && ev.data.remaining_beats > 0
+          ? ` · Còn ${ev.data.remaining_beats} nhịp`
+          : " · Đã mở trọn nhịp";
+        const sTitle = ev.data.title || ev.data.scene_id || "";
+        infoEl.innerHTML =
+          `Cảnh ${(ev.data.index || 0) + 1}/${ev.data.total || "?"}: <strong>${esc(sTitle)}</strong> · Nhịp ${ev.data.step || 0}/${ev.data.max_step || 0}${esc(rem)}`;
+      }
+      if (badgeEl) {
+        const st = b.state || "COMPLETED";
+        badgeEl.textContent =
+          st === "PLAYING" ? "▶ Đang diễn hoạt" :
+          st === "HOLDING" ? "✦ Sẵn sàng · Nền sống động" :
+          st === "PAUSED" ? "⏸ Đang tạm dừng" :
+          st === "FAILED" ? "⚠ Chế độ dự phòng" : "✓ Sẵn sàng chuyển tiếp";
+      }
+      if (scrubSlider && scrubStatusEl) {
+        scrubSlider.disabled = !activeBeatSeekable;
+        scrubSlider.max = String(Math.max(100, b.mandatoryMs || 1000));
+        scrubSlider.value = String(b.elapsedMs || 0);
+        scrubStatusEl.textContent = b.seekCapability === false
+          ? "Chỉ trạng thái rời rạc"
+          : (b.mandatoryMs > 0 ? `${b.elapsedMs || 0}/${b.mandatoryMs}ms` : "Tĩnh");
+      }
+      if (stateEl) {
+        stateEl.innerHTML = `Trạng thái chia sẻ xuyên cảnh: <code>${esc(JSON.stringify(ev.data.state || {}))}</code>`;
+      }
+    });
+
+    async function loadAdaptiveMemoryUI() {
+      try {
+        const res = await fetch("/api/memory");
+        const payload = await res.json();
+        const mem = payload.profile || payload;
+        const sel = document.getElementById("explorationModeSelect");
+        const chk = document.getElementById("learningEnabledToggle");
+        const box = document.getElementById("memorySummaryBox");
+        if (sel && mem.default_exploration_mode) sel.value = mem.default_exploration_mode;
+        if (chk) chk.checked = mem.learning_enabled !== false;
+        if (box) {
+          const entries = Array.isArray(mem.preferences) ? mem.preferences : Object.values(mem.preferences || {});
+          if (entries.length === 0) {
+            box.textContent = "Khởi đầu sạch — chưa có thiên hướng cá nhân nào được lưu trên máy.";
+          } else {
+            box.innerHTML = entries
+              .map((p) => `<div>• <strong>${esc(p.dimension || p.key)}:</strong> ${esc(String(p.preferred_value || p.value))} <span style="color:var(--studio-muted);">(độ tin cậy ${Math.round((p.confidence || 0) * 100)}%, ${(p.evidence && p.evidence.length) || 1} bằng chứng · ${esc(p.status || 'ACTIVE')})</span></div>`)
+              .join("");
+          }
+        }
+      } catch (_) {}
+    }
+
+    document.getElementById("explorationModeSelect").addEventListener("change", async (e) => {
+      await fetch("/api/memory", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "set_mode", mode: e.target.value })
+      });
+      await loadAdaptiveMemoryUI();
+    });
+
+    document.getElementById("learningEnabledToggle").addEventListener("change", async (e) => {
+      await fetch("/api/memory", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "set_enabled", enabled: e.target.checked })
+      });
+      await loadAdaptiveMemoryUI();
+    });
+
+    document.getElementById("resetMemoryBtn").addEventListener("click", async () => {
+      await fetch("/api/memory", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "reset" })
+      });
+      await loadAdaptiveMemoryUI();
+    });
+
+    function validateDurationInput(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return { ok: true, minutes: 5, label: "5 phút" };
+      const norm = s.toLowerCase().replace(/,/g, ".").replace(/\s+/g, " ");
+      if (/[-–—]/.test(norm) || /(?:đến|tới|\bto\b)/i.test(norm)) {
+        return { ok: false, error: 'Thời lượng không hợp lệ ("' + s + '"). Nhập 1 mốc dương rõ ràng, ví dụ: 12 hoặc "12 phút".' };
+      }
+      let m, mins = NaN;
+      if (/^\d+(?:\.\d+)?$/.test(norm)) mins = Number(norm);
+      else if ((m = norm.match(/^(\d+(?:\.\d+)?)\s*(?:giờ|gio|tiếng|tieng|h|hr|hrs|hour|hours)\s*(\d+(?:\.\d+)?)\s*(?:phút|phut|p|m|min|mins|minute|minutes)?$/i))) mins = Number(m[1]) * 60 + Number(m[2]);
+      else if ((m = norm.match(/^(\d+(?:\.\d+)?)\s*(?:phút|phut|p|m|min|mins|minute|minutes)$/i))) mins = Number(m[1]);
+      else if ((m = norm.match(/^(\d+(?:\.\d+)?)\s*(?:giờ|gio|tiếng|tieng|h|hr|hrs|hour|hours)$/i))) mins = Number(m[1]) * 60;
+      else if ((m = norm.match(/^(\d+(?:\.\d+)?)\s*(?:giây|giay|s|sec|secs|second|seconds)$/i))) mins = Math.round((Number(m[1]) / 60) * 10) / 10;
+      if (!Number.isFinite(mins) || mins <= 0 || mins > 480) {
+        return { ok: false, error: 'Thời lượng không hợp lệ ("' + s + '"). Hãy nhập số phút dương (ví dụ: 12, "12 phút", "7,5 phút" hoặc "90 giây").' };
+      }
+      const disp = Number.isInteger(mins) ? String(mins) : String(mins).replace(".", ",");
+      return { ok: true, minutes: mins, label: disp + " phút" };
+    }
+
+    function computeStartSlug(topic) {
+      return String(topic || "bai-trinh-chieu")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 36) || "bai-trinh-chieu";
+    }
+
+    function updateStartHelper() {
+      const topicEl = document.getElementById("startTopicInput");
+      if (!topicEl) return;
+      const topic = (topicEl.value || "Chủ đề của mình").trim();
+      const audience = (document.getElementById("startAudienceInput").value || "người nghe phổ thông").trim();
+      const durationRaw = (document.getElementById("startDurationInput").value || "").trim();
+      const durCheck = validateDurationInput(durationRaw);
+      const durErrEl = document.getElementById("startDurationError");
+      if (durErrEl) {
+        durErrEl.style.display = durCheck.ok ? "none" : "block";
+        durErrEl.textContent = durCheck.ok ? "" : durCheck.error;
+      }
+      const duration = durCheck.ok ? (durationRaw || durCheck.label) : durationRaw;
+      const profile = document.getElementById("startProfileSelect").value || "FAST";
+      const docPath = (document.getElementById("startDocInput").value || "").trim();
+      const slug = computeStartSlug(topic);
+
+      const promptLines = profile === "FAST"
+        ? [
+            docPath ? `Đây là tài liệu của mình (${docPath}), giúp mình kể lại gọn rõ trong ${duration}: "${topic}".` : `Giúp mình dựng bài trình chiếu FAST gọn rõ ${duration} về: "${topic}".`,
+            `Người nghe: ${audience}.`,
+            `Giữ nguyên số liệu và ràng buộc nguồn của mình; dựng thẳng bản đầu nhẹ gọn để mình xem rồi góp ý.`
+          ]
+        : [
+            docPath ? `Đây là tài liệu của mình (${docPath}), giúp mình dựng bài trình chiếu ${duration}: "${topic}".` : `Giúp mình dựng bài trình chiếu ${duration} về: "${topic}".`,
+            `Người nghe: ${audience}.`,
+            `Giữ nguyên ràng buộc nguồn và sự thật của mình. Trước khi viết cả bài, hãy dựng tối thiểu 2 cách biểu đạt thực sự khác nhau cho cảnh then chốt để mình mở xem, so sánh và chọn hướng.`
+          ];
+      document.getElementById("startPromptPreview").textContent = promptLines.join("\n");
+
+      const cliParts = [
+        `node tools/cif.mjs init projects/${slug}`,
+        `--title "${topic.replace(/"/g, "'")}"`,
+        `--audience "${audience.replace(/"/g, "'")}"`,
+        `--duration "${duration.replace(/"/g, "'")}"`,
+        `--profile ${profile}`
+      ];
+      if (docPath) cliParts.push(`--from "${docPath.replace(/"/g, "'")}"`);
+      document.getElementById("startCliPreview").textContent = cliParts.join(" ");
+    }
+
+    ["startTopicInput", "startAudienceInput", "startDurationInput", "startProfileSelect", "startDocInput"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("input", updateStartHelper);
+      if (el && el.tagName === "SELECT") el.addEventListener("change", updateStartHelper);
+    });
+
+    function copyStartText(text, label) {
+      const fb = document.getElementById("startCopyFeedback");
+      const done = () => { if (fb) { fb.textContent = "✓ Đã sao chép " + label; setTimeout(() => { fb.textContent = ""; }, 2200); } };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(done);
+      } else {
+        done();
+      }
+    }
+    const copyPromptBtn = document.getElementById("copyStartPromptBtn");
+    if (copyPromptBtn) copyPromptBtn.addEventListener("click", () => copyStartText(document.getElementById("startPromptPreview").textContent, "lời nhắn"));
+    const copyCliBtn = document.getElementById("copyStartCliBtn");
+    if (copyCliBtn) copyCliBtn.addEventListener("click", () => copyStartText(document.getElementById("startCliPreview").textContent, "lệnh CLI"));
+
+    const createAndOpenBtn = document.getElementById("createAndOpenBtn");
+    if (createAndOpenBtn) {
+      createAndOpenBtn.addEventListener("click", async () => {
+        const fb = document.getElementById("startCopyFeedback");
+        const topic = (document.getElementById("startTopicInput").value || "").trim();
+        const audience = (document.getElementById("startAudienceInput").value || "").trim();
+        const duration = (document.getElementById("startDurationInput").value || "").trim();
+        const profile = document.getElementById("startProfileSelect").value || "FAST";
+        const docPath = (document.getElementById("startDocInput").value || "").trim();
+        const durCheck = validateDurationInput(duration);
+        if (!durCheck.ok) {
+          updateStartHelper();
+          return;
+        }
+        const slug = computeStartSlug(topic);
+        const res = await fetch("/api/init", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ slug, title: topic, topic, audience, duration: duration || "5 phút", profile, from: docPath || undefined })
+        });
+        const out = await res.json();
+        if (!out.ok) {
+          const durErrEl = document.getElementById("startDurationError");
+          if (durErrEl) { durErrEl.style.display = "block"; durErrEl.textContent = out.error || "Không tạo được bài."; }
+          return;
+        }
+        await refreshProjectList(out.relPath);
+        activeSlideIdx = 0;
+        await loadProject(out.relPath);
+        switchSpace("canvas");
+        if (fb) fb.textContent = "✓ Đã tạo và mở " + out.relPath;
+      });
+    }
+
+    const openCreatedBtn = document.getElementById("openCreatedProjectBtn");
+    if (openCreatedBtn) {
+      openCreatedBtn.addEventListener("click", async () => {
+        const fb = document.getElementById("startCopyFeedback");
+        const slug = computeStartSlug(document.getElementById("startTopicInput").value || "");
+        const targetRel = `projects/${slug}`;
+        const data = await refreshProjectList(targetRel);
+        if (data.projects.some((p) => p.relPath === targetRel)) {
+          activeSlideIdx = 0;
+          await loadProject(targetRel);
+          switchSpace("canvas");
+          if (fb) fb.textContent = "✓ Đã mở " + targetRel;
+        } else if (fb) {
+          fb.textContent = `Chưa thấy ${targetRel} — hãy chạy lệnh CLI hoặc bấm "Tạo & Mở bài ngay".`;
+        }
+      });
+    }
+    updateStartHelper();
+
+    initStudio().then(loadAdaptiveMemoryUI);
+  </script>
+</body>
+</html>

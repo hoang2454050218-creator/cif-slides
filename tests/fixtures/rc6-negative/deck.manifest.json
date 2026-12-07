@@ -1,0 +1,43 @@
+{
+  "schema_version": "cif-deck/v0.1",
+  "slug": "rc6-negative-fixture",
+  "project_id": "rc6-negative-fixture",
+  "title": "Negative Fixture Testing RC.6 QA Contract",
+  "language": "vi-VN",
+  "profile": "FAST",
+  "quality_contract": "rc6",
+  "status": "AWAITING_OWNER_ACCEPTANCE",
+  "aspect_ratio": "16:9",
+  "logical_resolution": { "width": 1600, "height": 900 },
+  "data_file": "canonical-data.json",
+  "fonts": {
+    "display": "source-serif-4",
+    "body": "ibm-plex-sans"
+  },
+  "addons": [],
+  "tokens_file": "tokens.css",
+  "scenes": [
+    {
+      "scene_id": "scn-neg-01-typography-scope",
+      "file": "scenes/scn-neg-01-typography-scope.html",
+      "title": "Negative Typography, Orphan, Meta Leak & Scope Fixture",
+      "pattern": "negative-fixture",
+      "narrative_role": "Test Fixture",
+      "duration_sec": 30,
+      "locked": false,
+      "sha256": "",
+      "speaker_notes": "Negative fixture testing TYP-ROLE-001, TYP-SCALE-001, TYP-WRAP-001, HYG-META-001, and DAT-SRC-001."
+    },
+    {
+      "scene_id": "scn-neg-02-svg-geometry",
+      "file": "scenes/scn-neg-02-svg-geometry.html",
+      "title": "Negative SVG Collision, Overlap & Non-Uniform Axis Fixture",
+      "pattern": "negative-fixture",
+      "narrative_role": "Test Fixture",
+      "duration_sec": 30,
+      "locked": false,
+      "sha256": "",
+      "speaker_notes": "Negative fixture testing GEO-SVG-001, GEO-OVL-001, and DAT-AXIS-001."
+    }
+  ]
+}

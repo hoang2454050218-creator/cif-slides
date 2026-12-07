@@ -1,0 +1,55 @@
+{
+  "schema_version": "cif-capability-registry/rc10",
+  "capabilities": [
+    {
+      "id": "CAP-TYPOGRAPHY-AS-ARCHITECTURE",
+      "profiles": ["FAST", "STANDARD", "FLAGSHIP"],
+      "addon_cost_kb": 0,
+      "causal_origin": "21_21 DESIGN SIGHT + Golden Experience 01 Acts I & VI"
+    },
+    {
+      "id": "CAP-PERSISTENT-WORLD",
+      "profiles": ["STANDARD", "FLAGSHIP"],
+      "addon_cost_kb": 0,
+      "runtime_primitive": "[data-cif-world] + [data-cif-world-camera]",
+      "causal_origin": "UNESCO Spatial Gallery + Golden Experience 01 world.html"
+    },
+    {
+      "id": "CAP-HYBRID-DISSECTION",
+      "profiles": ["FAST", "STANDARD", "FLAGSHIP"],
+      "addon_cost_kb": 0,
+      "causal_origin": "Ciechanowski Dissections + Golden Experience 01 Act II"
+    },
+    {
+      "id": "CAP-PHYSICAL-TO-ABSTRACT",
+      "profiles": ["STANDARD", "FLAGSHIP"],
+      "addon_cost_kb": 0,
+      "causal_origin": "Ciechanowski Sound + Golden Experience 01 Act III"
+    },
+    {
+      "id": "CAP-COUPLED-SIMULATION",
+      "profiles": ["STANDARD", "FLAGSHIP"],
+      "addon_cost_kb": 0,
+      "causal_origin": "Ciechanowski + The Pudding + Golden Experience 01 Act IV"
+    },
+    {
+      "id": "CAP-EDITORIAL-DATA-CANVAS",
+      "profiles": ["FAST", "STANDARD", "FLAGSHIP"],
+      "addon_cost_kb": 0,
+      "causal_origin": "Science 'Relativity's Reach' + Golden Experience 01 Act V"
+    },
+    {
+      "id": "CAP-DELIBERATE-TONAL-CONTRAST",
+      "profiles": ["FAST", "STANDARD", "FLAGSHIP"],
+      "addon_cost_kb": 0,
+      "causal_origin": "Golden Experience 01 Act V -> Act VI Diptych Contrast"
+    },
+    {
+      "id": "CAP-SAFE-SCOPED-REFINEMENT",
+      "profiles": ["FAST", "STANDARD", "FLAGSHIP"],
+      "addon_cost_kb": 0,
+      "runtime_primitive": "cif lock + visual_lock_png",
+      "causal_origin": "Maersk Production Retrospective + Beginner Edit Safety"
+    }
+  ]
+}

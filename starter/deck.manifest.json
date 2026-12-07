@@ -1,0 +1,118 @@
+{
+  "schema_version": "cif-deck/v0.1",
+  "project_id": "cif-starter-001",
+  "slug": "campus-waste-pilot",
+  "quality_contract": "rc7",
+  "title": "Thí điểm Trạm Phân loại Rác 1,8 Giây tại Giảng đường",
+  "subtitle": "Đề xuất can thiệp trực quan 8 tuần gửi Ban Giám hiệu",
+  "author": "CIF Slides Workshop Starter",
+  "language": "vi",
+  "profile": "FAST",
+  "workflow_gate": "GATE_7_HUMAN_ACCEPTANCE",
+  "status": "AWAITING_OWNER_ACCEPTANCE",
+  "blueprint_file": "experience.blueprint.json",
+  "narrative_pattern": "Problem–Solution–Impact",
+  "active_direction_id": "dir-daylight-civic",
+  "art_direction_archetype": "Swiss Civic Daylight",
+  "fonts": {
+    "display": "be-vietnam-pro",
+    "body": "be-vietnam-pro",
+    "serif": "lora",
+    "mono": "jetbrains-mono"
+  },
+  "tokens_file": "tokens.css",
+  "scenes": [
+    {
+      "scene_id": "scn-01-opening",
+      "file": "scenes/scn-01-opening.html",
+      "chapter": "1. Vấn đề",
+      "title": "Nghịch lý 1,8 giây tại hành lang giảng đường",
+      "narrative_role": "Hook & Core Problem",
+      "main_message": "Hệ thống phân loại 5 ngăn thất bại vì sinh viên chỉ dừng lại 1,8 giây.",
+      "attention_anchor": "1,8 giây / lượt",
+      "modality": "Typography + Hero Metric",
+      "pattern": "Hero number",
+      "duration_sec": 90,
+      "locked": true,
+      "sha256": "a8e9f8aec50e5d005b386213706a9b4c65ff788fa25f767b7ce74116477f66fd",
+      "speaker_notes": "Mở đầu bằng câu chuyện thực tế lúc 9h50 sáng khi chuông chuyển tiết vang lên. Đừng đổ lỗi cho ý thức sinh viên: khảo sát 420 lượt cho thấy sinh viên chỉ có 1,8 giây để nhìn thùng rác. Với 5 nhãn chữ nhỏ, não bộ chọn đại ngăn gần nhất.",
+      "sources": [
+        "Quan sát thực địa 420 lượt bỏ rác tại sảnh giảng đường B1 (Fixture minh họa)"
+      ],
+      "visual_lock_png": "qa/locks/scn-01-opening.locked.png"
+    },
+    {
+      "scene_id": "scn-02-evidence",
+      "file": "scenes/scn-02-evidence.html",
+      "chapter": "2. Giải pháp & Bằng chứng",
+      "title": "Đơn giản hóa từ 5 nhãn chữ xuống 2 ngăn trực quan",
+      "narrative_role": "Mechanism & Evidence",
+      "main_message": "Chuyển sang 2 ngăn hình ảnh vật thật + khay đổ nước thừa nâng tỷ lệ phân loại đúng từ 22% lên 71%.",
+      "attention_anchor": "71% (+49 điểm %)",
+      "modality": "2D SVG Bar Chart + Mechanism Split",
+      "pattern": "Comparison",
+      "duration_sec": 110,
+      "locked": false,
+      "sha256": "",
+      "speaker_notes": "Nhấn mạnh hai thay đổi vật lý nhỏ nhưng quyết định: (1) Gộp thành 2 ngăn với hình chụp kích thước thật của chai nhựa, vỏ lon; (2) Thêm khay đổ nước/đá thừa để ly trà sữa không làm ướt toàn bộ giấy tái chế.",
+      "sources": [
+        "Mục tiêu can thiệp hành vi học đường; lưu ý phân biệt +49 điểm phần trăm so với % tương đối"
+      ]
+    },
+    {
+      "scene_id": "scn-03-decision",
+      "file": "scenes/scn-03-decision.html",
+      "chapter": "3. Lộ trình phê duyệt",
+      "title": "Lộ trình thí điểm 8 tuần và đề xuất phê duyệt",
+      "narrative_role": "Decision & Action Plan",
+      "main_message": "Phê duyệt 18,0 triệu đồng cải tạo mặt bảng 12 trạm sẵn có trong 8 tuần, chỉ nhân rộng nếu đạt >= 65%.",
+      "attention_anchor": "18,0 triệu ₫ · Ngưỡng ≥ 65%",
+      "modality": "Structured Decision Table",
+      "pattern": "Conclusion",
+      "duration_sec": 100,
+      "locked": false,
+      "sha256": "",
+      "speaker_notes": "Trình bày rõ tính an toàn tài chính: chúng ta không mua thùng rác mới mà tận dụng 100% khung thùng inox hiện hữu, chỉ thay mặt bảng phân loại và khay thu nước thừa. Nếu sau 6 tuần tỷ lệ không vượt 65%, dự án dừng lại để điều chỉnh.",
+      "sources": [
+        "Dự toán cải tạo 12 trạm rác giảng đường B1, B2, C1"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "timestamp": "2026-11-25T10:45:00+07:00",
+      "action": "INIT_STARTER",
+      "summary": "Khởi tạo bộ bài mẫu 3 slide chuẩn Workshop Edition v0.1"
+    },
+    {
+      "timestamp": "2026-11-26T13:52:06.461Z",
+      "action": "LOCK_SCENE",
+      "scene_id": "scn-01-opening",
+      "summary": "Lock RC.7 upgraded starter opening scene"
+    },
+    {
+      "timestamp": "2026-11-26T13:57:27.668Z",
+      "action": "UNLOCK_SCENE",
+      "scene_id": "scn-01-opening",
+      "summary": "Rebuild with cif-preboot"
+    },
+    {
+      "timestamp": "2026-11-26T13:57:38.328Z",
+      "action": "LOCK_SCENE",
+      "scene_id": "scn-01-opening",
+      "summary": "Lock RC.7 starter"
+    },
+    {
+      "timestamp": "2026-11-26T14:42:58.419Z",
+      "action": "UNLOCK_SCENE",
+      "scene_id": "scn-01-opening",
+      "summary": "P2 tighten opening H1 <= 10 words preserving 1,8 giay invariant"
+    },
+    {
+      "timestamp": "2026-11-26T14:51:53.277Z",
+      "action": "LOCK_SCENE",
+      "scene_id": "scn-01-opening",
+      "summary": "Locked scn-01-opening with SHA-256 integrity hash"
+    }
+  ]
+}

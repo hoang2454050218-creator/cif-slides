@@ -1,0 +1,67 @@
+{
+  "schema_version": "cif-candidates/v0.1",
+  "project_id": "cif-vs-library-247",
+  "prototype_file": "directions/prototypes.html",
+  "directions": [
+    {
+      "direction_id": "dir-a-library-daylight",
+      "name": "Phương án A — Warm Library Daylight (Biên tập Học đường Sáng)",
+      "is_recommended": true,
+      "central_idea": "Không khí thư viện học thuật ấm áp, đáng tin cậy, ưu tiên độ nét tối đa trên máy chiếu phòng họp Ban Giám hiệu.",
+      "typography": "Noto Serif (Tiêu đề trang trọng) + Be Vietnam Pro (Nội dung) + JetBrains Mono (Số liệu)",
+      "composition_philosophy": "Bố cục bất đối xứng 7:5, đường kẻ mảnh chuẩn biên tập báo chí, nhấn 1 con số trọng tâm mỗi cảnh.",
+      "tokens": {
+        "canvas": "#F7F4EC",
+        "surface": "#FFFFFF",
+        "surface_elevated": "#EDE7D9",
+        "text_primary": "#182026",
+        "text_secondary": "#38434D",
+        "text_muted": "#64707D",
+        "accent": "#1B4D6E",
+        "accent_secondary": "#B4532A"
+      },
+      "strengths": "Tương phản cao trên máy chiếu mở đèn; giọng điệu chín chắn tạo niềm tin về an ninh & ngân sách.",
+      "limitations": "Ít kịch tính thị giác hơn nền tối khi xem trên màn hình OLED cá nhân."
+    },
+    {
+      "direction_id": "dir-b-night-lamp",
+      "name": "Phương án B — Midnight Study Lamp (Ánh Đèn Bàn Đêm Thi)",
+      "is_recommended": false,
+      "central_idea": "Gợi trực tiếp cảm xúc 1 giờ sáng mùa thi với nền xanh đen trầm và sắc vàng hổ phách của đèn đọc sách.",
+      "typography": "Space Grotesk (Tiêu đề hiện đại) + Be Vietnam Pro (Nội dung)",
+      "composition_philosophy": "Tương phản sáng–tối mạnh, biểu đồ phát sáng nhẹ trên nền than tối.",
+      "tokens": {
+        "canvas": "#10161D",
+        "surface": "#18222C",
+        "surface_elevated": "#22303E",
+        "text_primary": "#F4F6F8",
+        "text_secondary": "#CBD5E1",
+        "text_muted": "#8FA0B5",
+        "accent": "#F59E0B",
+        "accent_secondary": "#38BDF8"
+      },
+      "strengths": "Giàu cảm xúc chủ đề 'mở cửa xuyên đêm', rất đẹp khi chiếu màn hình LED hoặc gọi Zoom.",
+      "limitations": "Máy chiếu phòng họp cũ dưới ánh đèn huỳnh quang dễ làm bệt nền tối #10161D."
+    },
+    {
+      "direction_id": "dir-c-civic-swiss",
+      "name": "Phương án C — Swiss Student Civic (Thông cáo Hành động Trực diện)",
+      "is_recommended": false,
+      "central_idea": "Ngôn ngữ áp phích dữ liệu Thụy Sĩ dứt khoát, trắng tinh và đỏ gạch, tập trung thuần túy vào con số kiểm toán.",
+      "typography": "Be Vietnam Pro Bold (Đồng bộ toàn bài) + JetBrains Mono",
+      "composition_philosophy": "Lưới 12 cột nghiêm ngặt, bảng biểu đường viền đậm 2px.",
+      "tokens": {
+        "canvas": "#FAFAFA",
+        "surface": "#FFFFFF",
+        "surface_elevated": "#F0F0F0",
+        "text_primary": "#111111",
+        "text_secondary": "#363636",
+        "text_muted": "#666666",
+        "accent": "#C92A2A",
+        "accent_secondary": "#1864AB"
+      },
+      "strengths": "Cực kỳ cô đọng, tốc độ quét số liệu nhanh nhất.",
+      "limitations": "Sắc đỏ mạnh có thể tạo cảm giác chất vấn gay gắt thay vì đề xuất hợp tác nhẹ nhàng."
+    }
+  ]
+}

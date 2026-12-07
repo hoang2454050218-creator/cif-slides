@@ -1,0 +1,42 @@
+{
+  "schema_version": "cif-creative-search/rc12",
+  "profile": "FAST",
+  "candidates": [
+    {
+      "concept_id": "concept-a",
+      "big_idea": "Đặt biểu đồ đặc tính có đơn vị thực làm nhân vật chính cho Hệ thống tưới nhỏ giọt nông nghiệp",
+      "opening_hook": "Mở bằng câu hỏi trực diện về biến đang thay đổi",
+      "visual_world": "Sổ kỹ thuật nền sáng với nét mực sắc nét và khoảng trống chủ động",
+      "narrative_engine": "causal-curve-inspection",
+      "central_visual_subject": "Đường cong đặc tính gắn trực tiếp đơn vị đo",
+      "primary_representation_method": "calibrated-svg-plot",
+      "headline_art_direction": "Tiêu đề kiểu câu tự nhiên, tránh in hoa đơn cách",
+      "interaction_strategy": "Chuyển nhịp tuyến tính có thu nhãn cũ",
+      "motion_philosophy": "Tĩnh có chủ đích, chỉ nhấn vùng dữ liệu khi chuyển nhịp",
+      "closing_resolution": "Chốt lại ranh giới mô hình bằng một câu rõ ràng",
+      "feasibility_cost": "LOW_FAST_0KB"
+    },
+    {
+      "concept_id": "concept-b",
+      "big_idea": "So sánh hai bảng số liệu cạnh nhau theo kiểu báo cáo tĩnh",
+      "opening_hook": "Đặt bảng số ngay từ giây đầu",
+      "visual_world": "Tờ bảng đối chiếu đen trắng tối giản",
+      "narrative_engine": "tabular-side-comparison",
+      "central_visual_subject": "Hai cột thông số đối chiếu",
+      "primary_representation_method": "structured-table",
+      "headline_art_direction": "Tiêu đề ngắn gọn phía trên bảng",
+      "interaction_strategy": "Tĩnh hoàn toàn để đọc trực tiếp",
+      "motion_philosophy": "Không hiệu ứng chuyển động",
+      "closing_resolution": "Tóm tắt khác biệt biên ở dòng cuối",
+      "feasibility_cost": "LOW_FAST_0KB"
+    }
+  ],
+  "rejected_concepts": [
+    {
+      "concept_id": "concept-b",
+      "rejection_reason": "Bảng số thuần khiến người nghe mất lâu hơn để thấy độ dốc và điểm gãy của cơ chế."
+    }
+  ],
+  "selected_concept": "concept-a",
+  "selection_rationale": "Chọn biểu đồ đặc tính gắn trực tiếp đơn vị thực để người nghe thấy hình dạng cơ chế ngay lập tức."
+}

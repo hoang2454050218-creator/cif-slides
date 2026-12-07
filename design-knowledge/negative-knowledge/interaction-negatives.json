@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0.0",
+  "category": "interaction-spatial-negative-knowledge",
+  "framework_release": "v0.2.0-rc.1",
+  "maturity": "NEGATIVE_KNOWLEDGE",
+  "epistemic_note": "Distilled from verified experimental failures, architectural reviews (P0-1..P0-7), visual forensics audits (DEF-01..DEF-11), and human Owner rejections across LAB-01, LAB-02, and Early-Cinematic recovery.",
+  "entries": [
+    {
+      "id": "NEG-INT-001",
+      "title": "Option A — Ad-Hoc Scene-Local Interaction Chaos",
+      "severity": "P0_ARCHITECTURAL",
+      "symptom": "Scenes attach raw window/document pointer and keyboard listeners independently, duplicating viewport-to-stage math, leaking dirty exploration state on slide navigation, and failing silently inside Dual-Screen Presenter Console mirrors.",
+      "root_cause": "No shared lifecycle ownership between deck navigation commands and scene-local event handlers; Console mirrors strip inline <script> tags so raw DOM handlers cannot be triggered remotely.",
+      "avoidance_rule": "Never build ad-hoc scene-local pointer/state stacks. Always use Option B+ (CIFInteract.createStateController + CIFInteract.bindManipulation + adapter.interaction 10-path cleanup).",
+      "proven_replacement": "Option B+ layered runtime (runtime/cif-interact.js v0.9.2-fusion + optional adapter.interaction bridge).",
+      "evidence_refs": [
+        "research/framework-consolidation/handoffs/interaction/05-FAILED_APPROACHES_AND_LESSONS.md#NEG-C01",
+        "tests/cif-interactive-intelligence.test.mjs"
+      ]
+    },
+    {
+      "id": "NEG-INT-002",
+      "title": "Option C — Rigid Universal Declarative JSON Interaction DSL",
+      "severity": "P0_ARCHITECTURAL",
+      "symptom": "Forcing all interactivity through a declarative JSON schema cannot express continuous kinematics, analytical 3D ray-sphere picking, custom droop physics, or foreground matte occlusion without spiraling into a brittle custom game engine.",
+      "root_cause": "Over-abstracting rendering and domain physics into configuration JSON instead of separating semantic state/lifecycle contracts from native renderer execution.",
+      "avoidance_rule": "Do not invent a universal JSON interaction DSL in deck.manifest.json. Keep interaction primitives thin, composable JS utilities while letting scenes render natively in DOM, SVG, Canvas2D, or WebGL2.",
+      "proven_replacement": "Composable Option B+ primitives (createStateController, createSpatialPicker, createSpringBank, createHybridDriver).",
+      "evidence_refs": [
+        "research/framework-consolidation/handoffs/interaction/05-FAILED_APPROACHES_AND_LESSONS.md#NEG-C01"
+      ]
+    },
+    {
+      "id": "NEG-INT-003",
+      "title": "Dual Parallel Auto & Manual Timelines (Split Controllers)",
+      "severity": "P0_BEHAVIORAL",
+      "symptom": "Default cue playback sits frozen waiting for clicks (DEF-02), or taking manual control mid-animation teleports visual actors abruptly because passive auto-animation and manual controls drive two separate state systems.",
+      "root_cause": "Authoring a passive demo animation loop separate from the interactive state controller instead of unifying both modes over one authoritative state machine.",
+      "avoidance_rule": "Never maintain two parallel state models for auto-demo and manual control. Drive both Path A (hands-off auto) and Path B (manual takeover) through ONE createStateController governed by CIFInteract.createHybridDriver.",
+      "proven_replacement": "CIFInteract.createHybridDriver (AUTO_READY -> AUTO_RUNNING <-> MANUAL_CONTROL -> HOLD | COMPLETED -> CANONICAL_EXIT).",
+      "evidence_refs": [
+        "research/framework-consolidation/handoffs/interaction/05-FAILED_APPROACHES_AND_LESSONS.md#NEG-C04",
+        "research/fusion-proofs/interaction-transfer-grid-frequency-dispatch/"
+      ]
+    },
+    {
+      "id": "NEG-INT-004",
+      "title": "Pointer-Fight Camera & Spring Interpolation During Active Drag",
+      "severity": "P0_ERGONOMIC",
+      "symptom": "Viewport camera framing or auto-spring targets pull against the user's pointer mid-drag, creating rubber-band jitter, dropped precision, and broken spatial affordance.",
+      "root_cause": "Leaving automatic camera curves or external spring targets active while a pointer capture manipulation is in progress.",
+      "avoidance_rule": "Enforce the Zero-Pointer-Fight Law: inside bindManipulation onStart, immediately invoke driver.takeManualControl() and freeze external spring/camera writes until onEnd or onCancel completes.",
+      "proven_replacement": "Single-owner spring retargeting (createSpringBank) coupled with immediate manual ownership handoff.",
+      "evidence_refs": [
+        "research/framework-consolidation/handoffs/interaction/04-REUSABLE_TECHNICAL_CAPABILITIES.md#CAP-C05",
+        "design-knowledge/interaction-spatial/INTERACTION_AND_SPATIAL_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "NEG-INT-005",
+      "title": "Conservative Click-Trigger Bolt-On Overlays & Floating Holographic HUD Slop",
+      "severity": "P1_CREATIVE_REJECTION",
+      "symptom": "Bolting generic glowing click pills, circular holographic inspection lenses, or raw internal state-enum badges onto passive slides makes presentations feel ordinary, cluttered, and AI-generated.",
+      "root_cause": "Adding decorative click-triggers to tick an 'interactive' checkbox instead of designing diegetic, domain-causal interactions and reserving quiet beats for non-interactive storytelling.",
+      "avoidance_rule": "Reject decorative click-trigger overlays and floating sci-fi HUDs. Move presenter hints and raw state diagnostics to private Dual-Screen Console guidance, and preserve at least one NON_INTERACTIVE_INTENTIONAL quiet scene on multi-scene decks.",
+      "proven_replacement": "Domain-causal diegetic controls + private Presenter Console guidance + intentional quiet editorial beats.",
+      "evidence_refs": [
+        "research/framework-consolidation/handoffs/interaction/05-FAILED_APPROACHES_AND_LESSONS.md#NEG-C03",
+        "design-knowledge/research-recovery/LABORATORY_HARVEST_REGISTRY.json#LAB-02"
+      ]
+    },
+    {
+      "id": "NEG-INT-006",
+      "title": "Unreleased setPointerCapture, Missing dispose() & Conflated onEnd vs. onCancel",
+      "severity": "P0_LIFECYCLE",
+      "symptom": "Pressing ArrowRight mid-drag fires commit logic (onEnd) instead of aborting cleanly, leaves pointer capture stuck on a hidden slide, leaks window blur/visibilitychange listeners across revisits, or allows browser native ghost-image drag to hijack manipulation.",
+      "root_cause": "Missing centralized manipulation registry, missing dragstart.preventDefault(), missing dispose() cleanup on scene exit, and calling onEnd on cancellation paths.",
+      "avoidance_rule": "Always bind pointer drags through CIFInteract.bindManipulation / bindDrag, separate onCancel(st, ev, reason) from onEnd(pt, st, ev), invoke cancelAllManipulations on navigation, and call handle.dispose() in scene onExit/dispose.",
+      "proven_replacement": "CIFInteract.bindManipulation with global manipRegistry, dragstart suppression, and strict onCancel separation.",
+      "evidence_refs": [
+        "research/framework-consolidation/handoffs/interaction/04-REUSABLE_TECHNICAL_CAPABILITIES.md#CAP-C04",
+        "tests/cif-interactive-intelligence.test.mjs"
+      ]
+    },
+    {
+      "id": "NEG-INT-007",
+      "title": "Missing ?interactive=0 Boot-Order Fallback & Leaked Focus Proxies",
+      "severity": "P0_RELIABILITY",
+      "symptom": "Passing ?interactive=0 fails to disable scene scripts because the flag is parsed too late, leaving invisible .cif-spatial-focus-proxy buttons mounted in the DOM, intercepting Tab focus on inactive slides, or triggering dock-obstruction failures.",
+      "root_cause": "Evaluating interaction enablement after inline scene scripts execute instead of synchronously at boot, and omitting proxy unmount hooks on setEnabled(false) and scene exit.",
+      "avoidance_rule": "Check CIFInteract.isEnabled() before initiating interactive paths, mount focus proxies exclusively via CIFInteract.createFocusProxyLayer (which auto-unmounts on ?interactive=0 and dispose()), and verify passive parity under ?interactive=0.",
+      "proven_replacement": "Boot-order ?interactive=0 resolution + proxyRegistry/driverRegistry synchronization in runtime/cif-interact.js.",
+      "evidence_refs": [
+        "research/framework-consolidation/handoffs/interaction/04-REUSABLE_TECHNICAL_CAPABILITIES.md#CAP-C01",
+        "research/framework-consolidation/handoffs/interaction/04-REUSABLE_TECHNICAL_CAPABILITIES.md#CAP-C10"
+      ]
+    },
+    {
+      "id": "NEG-INT-008",
+      "title": "Fabricated Synthetic Telemetry Presented as Verified Product or Human Evidence",
+      "severity": "P0_EPISTEMIC_HONESTY",
+      "symptom": "Interactive simulators or QA reports present illustrative model numbers, synthetic latencies, or AI visual checks as real customer telemetry or human Owner acceptance.",
+      "root_cause": "Blurring illustrative interactive scenario parameters with canonical verified facts, or omitting AI_ESTIMATED_REVIEW / UNVALIDATED_BY_HUMANS honesty tags.",
+      "avoidance_rule": "Label every illustrative simulation parameter clearly as an engineering/scenario model, keep canonical facts strictly separated in canonical-data.json, never self-set manifest status to ACCEPTED, and stamp automated reports with AI_ESTIMATED_REVIEW and UNVALIDATED_BY_HUMANS.",
+      "proven_replacement": "Explicit epistemic tagging (OBSERVED, VERIFIED, ILLUSTRATIVE_MODEL, AI_ESTIMATED_REVIEW, UNVALIDATED_BY_HUMANS).",
+      "evidence_refs": [
+        "research/framework-consolidation/handoffs/interaction/05-FAILED_APPROACHES_AND_LESSONS.md#NEG-C13",
+        "design-knowledge/research-recovery/LABORATORY_HARVEST_REGISTRY.json"
+      ]
+    },
+    {
+      "id": "NEG-INT-009",
+      "title": "Blind setTimeout Chains & Unclamped Negative-dt Clocks Under Variable Frame Rates",
+      "severity": "P1_DETERMINISM",
+      "symptom": "Multi-step automated demos deadlock under low-FPS software rendering (SwiftShader) or fire stale timeouts after manual interruption; negative rAF timestamp deltas invert animation clocks or produce negative modulo wrap artifacts.",
+      "root_cause": "Scheduling unguarded setTimeout chains without monotonic cancellation tokens or arrival checks, and using raw (now - prev) deltas with JavaScript remainder (%) on negative numbers.",
+      "avoidance_rule": "Guard all auto-step timers with monotonic runToken cancellation (CIFInteract.createHybridDriver) and drive deterministic canvas timelines via CIFCanvasHelpers.createDeterministicClock (dt = Math.max(0, dt) + positive Euclidean modulo).",
+      "proven_replacement": "CIFInteract.createHybridDriver monotonic token guard + CIFCanvasHelpers.createDeterministicClock.",
+      "evidence_refs": [
+        "research/framework-consolidation/handoffs/interaction/05-FAILED_APPROACHES_AND_LESSONS.md#NEG-C05",
+        "runtime/addons/cif-canvas-helpers.js"
+      ]
+    },
+    {
+      "id": "NEG-INT-010",
+      "title": "Per-Frame ctx.filter='blur()' / shadowBlur, Unswapped WebGL loseContext() & Unscoped visibility:visible Bleed",
+      "severity": "P0_RENDERING",
+      "symptom": "Canvas2D blur filters leave dirty ghost trails under SwiftShader (DEF-07); calling WEBGL_lose_context.loseContext() without replacing the <canvas> node permanently breaks WebGL on scene revisit (P0-7); unscoped visibility:visible !important bleeds fallback layers onto subsequent slides (DEF-10).",
+      "root_cause": "Skia software tile invalidation bugs on stateful blur filters; WebGL spec permanent context loss per canvas element; CSS visibility:visible overriding inactive .cif-scene visibility:hidden.",
+      "avoidance_rule": "Use CIFCanvasHelpers.drawFeatheredLabelMist (scaled-circle radial gradient, zero shadowBlur/ctx.filter), tear down WebGL exclusively via CIFCanvasHelpers.disposeWebGLCanvas (renderer.dispose + loseContext + cloneNode swap), and scope static fallbacks to .is-active with visibility: inherit.",
+      "proven_replacement": "runtime/addons/cif-canvas-helpers.js + .is-active scoped fallback CSS.",
+      "evidence_refs": [
+        "research/framework-consolidation/handoffs/interaction/05-FAILED_APPROACHES_AND_LESSONS.md#NEG-C08",
+        "research/framework-consolidation/handoffs/interaction/05-FAILED_APPROACHES_AND_LESSONS.md#NEG-C09",
+        "research/framework-consolidation/handoffs/interaction/05-FAILED_APPROACHES_AND_LESSONS.md#NEG-C10"
+      ]
+    }
+  ]
+}

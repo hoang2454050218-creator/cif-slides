@@ -1,0 +1,11 @@
+{
+  "scene_id": "scn-02-cost-safety",
+  "before_image": "qa/before/scn-02-cost-safety-v1.png",
+  "after_image": "qa/screenshots/scn-02-cost-safety.png",
+  "feedback_packet": "feedback/fb-001-slide2-clarity.json",
+  "locked_scenes_verified_unchanged": [
+    "scn-01-demand",
+    "scn-03-pilot-rules"
+  ],
+  "summary": "Chuyển đổi Slide 2 từ khối văn xuôi dày đặc (v1) sang bố cục đối chiếu biểu đồ chi phí thanh ngang (-76%) + 3 chốt hạ tầng độc lập (v2), trong khi SHA-256 của Slide 1 và Slide 3 được giữ nguyên tuyệt đối."
+}

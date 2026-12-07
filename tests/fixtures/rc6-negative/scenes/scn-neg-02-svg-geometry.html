@@ -1,0 +1,19 @@
+<section class="cif-scene" data-scene-id="scn-neg-02-svg-geometry" data-title="Negative SVG Fixture" style="background-color:#F5F2EA; color:#1A1917;">
+  <h2 data-cif-role="standard-headline" style="font-size:48px; line-height:1.2; margin:0;">Biểu đồ lỗi hình học</h2>
+  <svg viewBox="0 0 1200 480" width="1200" height="480">
+    <!-- Intentional distorted non-uniform X-axis: 00:00 (100) -> 06:00 (220, 20px/h) vs 07:00 (600, 380px/h!) -->
+    <line x1="80" y1="380" x2="1120" y2="380" stroke="#1A1917" stroke-width="2" />
+    <text x="100" y="420" font-size="22" fill="#1A1917">00:00</text>
+    <text x="220" y="420" font-size="22" fill="#1A1917">06:00</text>
+    <text x="600" y="420" font-size="22" fill="#1A1917">07:00</text>
+    <text x="1000" y="420" font-size="22" fill="#1A1917">12:00</text>
+
+    <!-- Intentional SVG text-vs-stroke collision: horizontal line slices right through text + tiny 11px text -->
+    <text x="340" y="160" data-cif-role="chart-label" font-size="11" fill="#9E4726">Đỉnh phụ tải 96,4% bị cắt ngang</text>
+    <line x1="200" y1="152" x2="720" y2="152" stroke="#9E4726" stroke-width="3" />
+
+    <!-- Intentional label-on-label overlap -->
+    <text x="800" y="250" font-size="24" fill="#1A1917">Nhãn A bị đè</text>
+    <text x="820" y="254" font-size="24" fill="#1F5B45">Nhãn B đè lên A</text>
+  </svg>
+</section>

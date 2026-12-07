@@ -1,0 +1,28 @@
+<section class="cif-scene" data-scene-id="scn-03-webgl-leak" data-webgl-ready="true" style="background:#0F172A;color:#F8FAFC;padding:84px;">
+  <h2 data-cif-role="standard-headline" style="font-size:48px;line-height:1.2;margin:0 0 24px;">Rò rỉ ngữ cảnh đồ họa và ảnh đè</h2>
+  <div style="position:relative;width:480px;height:270px;">
+    <canvas id="leaked-gl-canvas" width="480" height="270" style="position:absolute;inset:0;"></canvas>
+    <div data-cif-canvas-fallback="true" style="position:absolute;inset:0;background:#334155;opacity:1;display:flex;align-items:center;justify-content:center;font-size:26px;">Ảnh tĩnh che khuất Canvas</div>
+  </div>
+  <script>
+    (function () {
+      var gl = null;
+      window.CIFDeck.registerScene("scn-03-webgl-leak", {
+        beats: [{ id: "still-spin", mandatoryMs: 50, settleMode: "still" }],
+        onEnter: function () {
+          var c = document.getElementById("leaked-gl-canvas");
+          if (c && !gl) {
+            gl = c.getContext("webgl") || c.getContext("experimental-webgl");
+            if (gl) {
+              gl.clearColor(0.1, 0.4, 0.7, 1.0);
+              gl.clear(gl.COLOR_BUFFER_BIT);
+            }
+          }
+        },
+        onExit: function () {
+          /* Bug replay: intentionally omits WEBGL_lose_context.loseContext()! */
+        }
+      });
+    })();
+  </script>
+</section>

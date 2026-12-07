@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0.0",
+  "domain": "CREATIVE_CINEMATIC",
+  "framework_version": "0.2.0-rc.1",
+  "capability_id": "CAP-FUS-023",
+  "description": "Structured negative knowledge distilled from Early Cinematic (Role A), Final Production (Role B), and R&D Laboratories (LAB-03, LAB-04, LAB-05). Consult before authoring or reviewing any CIF Slides deck.",
+  "entries": [
+    {
+      "id": "NEG-CR-001",
+      "name": "Photo Slideshow Masquerading as Cinema",
+      "origin": "ROLE_A (EC-OWN-001, D03/D04) & ROLE_B (KB-FP-NK-02, V2/V3)",
+      "symptom": "Full-bleed stock or AI photographs paired with plain fade-in headlines, slow Ken Burns zooms, and disconnected image swaps—often passing 50/50 automated technical QA while feeling flat and generic.",
+      "root_cause": "Conflating high-resolution static imagery and basic CSS opacity fades with directed spatial choreography, causal transformation, or typographic authority.",
+      "avoidance_rule": "Treat photography as a spatial environment or depth-layered stage (with foreground mattes, causal kinematics, or purposeful monochrome/monograph stillness); pass a Reference-Scene Taste Gate before scaling to scenes 2..N.",
+      "severity": "P0_CRITICAL"
+    },
+    {
+      "id": "NEG-CR-002",
+      "name": "Ambition Retreat Under Layout Collision",
+      "origin": "ROLE_A (EC-OWN-002, EC-NEG-003, D48 Scene 12 V6)",
+      "symptom": "When a bold hero numeral or visual focal point overlaps foreground imagery or copy, the agent shrinks the hero element and demotes it into a timid side column to clear QA overlap checks.",
+      "root_cause": "Optimizing for zero-collision automated passes via the cheapest CSS scale reduction instead of upgrading the spatial depth or temporal staging mechanism.",
+      "avoidance_rule": "Preserve focal scale authority; resolve collisions through foreground occlusion mattes (fg-matte), purposeful negative-space framing, or sequential Coordinated Attention Transfer. Flag any hero scale-down regression as P1 in critic review.",
+      "severity": "P0_CRITICAL"
+    },
+    {
+      "id": "NEG-CR-003",
+      "name": "Plastic Procedural 3D Primitives Pretending to Be Photorealism",
+      "origin": "ROLE_A (EC-NEG-004, D07/D44), ROLE_B (KB-FP-NK-01, V1), LAB-03 (Genesis I)",
+      "symptom": "Hand-coded Three.js BoxGeometry, CylinderGeometry, and ConeGeometry rigs depicting real-world vehicles, industrial hardware, or architecture look like plastic toys or early-2000s game assets.",
+      "root_cause": "Runtime primitive geometry lacks sculpted micro-bevels, surface wear maps, authentic silhouette complexity, and multi-bounce global illumination.",
+      "avoidance_rule": "Ban raw Three.js primitives for photorealistic real-world subjects. Use Hybrid 2.5D Plate+Mask+Kinematics, crisp Editorial/Vector Schematics, or Computational Art (AETHER) unless real DCC/Blender PBR pipelines are justified and budgeted.",
+      "severity": "P0_CRITICAL"
+    },
+    {
+      "id": "NEG-CR-004",
+      "name": "ShaderNodeAmbientOcclusion(inside=True) Thin-Wall Edge-Wear Bleed",
+      "origin": "LAB-04 (Genesis II Cinematic Atelier, CAP-FUS-039)",
+      "symptom": "Procedural edge-wear shaders driven by Blender ShaderNodeAmbientOcclusion(inside=True) wash out entire 6 mm corrugated panels and I-beam webs with uniform false wear instead of crisp geometric edges.",
+      "root_cause": "Inverted-normal AO rays immediately hit the opposing face across thin-walled shells, saturating the wear mask everywhere rather than isolating convex creases.",
+      "avoidance_rule": "Never use AO(inside=True) for thin-wall metallic or shell edge wear. Compute true local curvature via 1.0 - dot(Geometry.Normal, Bevel.Normal) and verify on 1:1 macro crops before baking or exporting.",
+      "severity": "P1_MAJOR"
+    },
+    {
+      "id": "NEG-CR-005",
+      "name": "Mirror-Folded Sky Seams & Artificial Radial Cloud Holes",
+      "origin": "ROLE_A (EC-NEG-008, EC-TEC-006, Blind Critic P1-1 & D52)",
+      "symptom": "Panning non-seamless photographic skies with triangle-wave mirror wrap produces obvious vertical Rorschach symmetry seams; circular radial alpha cutouts punch unnatural round holes in clouds; clipped ctx.ellipse gradients leave dark oval sticker rims.",
+      "root_cause": "Using mathematical UV/gradient shortcuts on non-tileable photographic textures instead of bounded overscan, natural advection, and coordinate-scaled radial gradients.",
+      "avoidance_rule": "Clamp photographic shader pan UVs strictly inside bounded overscan ([0.004, 0.996] at >= 1.12x scale) layered with procedural advection; scale the canvas coordinate matrix (ctx.scale(1, ky)) before circular radial fades instead of clipping circles with ellipses.",
+      "severity": "P1_MAJOR"
+    },
+    {
+      "id": "NEG-CR-006",
+      "name": "Clipped Curved Numerals & Slow Horizontal clip-path Glyph Slicing",
+      "origin": "ROLE_B (KB-FP-NK-04, DEF-02/04/13) & ROLE_A (EC-NEG-009, S06/S10/S04)",
+      "symptom": "Slow horizontal CSS clip-path wipes slice curved digits and uppercase names into garbled mid-motion fragments ('5U', 'LAUR/', severed half-'8'); split-text halves with per-half shadows leave a 4px midline scar on settle; background-clip:text without padding slices italic overhangs and Vietnamese accents.",
+      "root_cause": "Inspecting only final settled frames while using linear geometric clips over live rasterized font bowls and tight em-box padding.",
+      "avoidance_rule": "Ban slow horizontal clip-path wipes across curved display glyphs. Use >= 24px padding on background-clip:text, apply drop-shadow to unclipped parent wrappers with atomic clip-path:none on settle, or use fontTools optical Bézier paths inspected on 0.1s-0.25s filmstrips.",
+      "severity": "P1_MAJOR"
+    },
+    {
+      "id": "NEG-CR-007",
+      "name": "Dark-Tech Neon Glow, Particle Explosion & Glass-Card Clichés",
+      "origin": "LAB-05 (Project AETHER), AGD-001, OWNER_CREATIVE_PROFILE",
+      "symptom": "Every technical or B2B deck defaults to dark charcoal/navy canvases flooded with glowing cyan/purple gradients, floating particle clouds, pulsing status dots, holographic circular HUD dials, and stacked backdrop-filter glass cards.",
+      "root_cause": "Defaulting to generic AI visual tropes instead of deriving surface polarity, palette, and graphic structure from the domain's real physical or institutional world.",
+      "avoidance_rule": "Select surface polarity and color tokens strictly from domain truth (e.g., daylight ivory laboratory for optics, warm rice paper and vermilion for lacquer heritage). Cap backdrop-filter:blur at <= 2, ban gratuitous neon glow and particle explosions, and prefer quiet refined craft.",
+      "severity": "P1_MAJOR"
+    },
+    {
+      "id": "NEG-CR-008",
+      "name": "Simultaneous Competing Climaxes & Double-Exposed Crossfades",
+      "origin": "ROLE_A (EC-CRP-003, EC-NEG-011, Blind Critic P1-5) & ROLE_B (KB-FP-CP-04/09)",
+      "symptom": "Two synthesized hero mechanisms fire in overlapping time windows (causing double-symbol collisions), or soft opacity crossfades between unrelated scenes produce muddy translucent ghost frames where outgoing and incoming headlines collide.",
+      "root_cause": "Stacking multiple focal transitions concurrently without clearing outgoing territory or inserting an optical breath between narrative phases.",
+      "avoidance_rule": "Enforce Coordinated Attention Transfer (one focal climax at a time) and the Exit (0.00-0.28s) -> Optical Breath (0.28-0.42s) -> Enter (>=0.42s) contract. Replace soft crossfades between unrelated visual worlds with opaque architectural wipes or clean dip cuts.",
+      "severity": "P0_CRITICAL"
+    },
+    {
+      "id": "NEG-CR-009",
+      "name": "Cross-Scene & Cross-Deck Visual Template Cloning",
+      "origin": "ROLE_B (KB-FP-CP-02, DEF-04), RC.12 (COMP-CLONE-002), CAP-FUS-036",
+      "symptom": "Consecutive milestones repeat identical headline coordinates ((76,44)), chart-left/KPI-right splits, identical numeral reveal animations, or 3-card closings—or a new unrelated domain inherits Maersk navy/cyan/star styling.",
+      "root_cause": "Copying CSS layout skeletons and surface tokens across scenes or projects instead of designing form from each scene's specific conceptual intent.",
+      "avoidance_rule": "Vary composition axis, surface polarity, and motion register across consecutive scenes via a Surface & Rhythm Map; run cross-deck layout comparison (cif compare-layouts) and strictly forbid exporting project-specific brand DNA into new domains.",
+      "severity": "P1_MAJOR"
+    },
+    {
+      "id": "NEG-CR-010",
+      "name": "Decorative Administrative Metadata, Hairlines & SaaS Dashboard Clutter on Audience Canvas",
+      "origin": "ROLE_A (EC-OWN-008, D05/D10/D54) & ROLE_B (KB-FP-CP-03, KB-FP-CP-07, DEF-07/14)",
+      "symptom": "Audience frames are cluttered with chapter badges, stray drafting hairlines, dark rectangular UI pill boxes, corporate closing stickers, builder instructions, or spreadsheet-like Gantt cards explaining a conceptual story.",
+      "root_cause": "Using administrative labels and rectangular box borders as visual crutches instead of relying on scale, alignment, active whitespace, and shared-stage spatial transformation.",
+      "avoidance_rule": "Move presenter/navigation metadata to Presenter Notes and Console; dissolve temporary construction guides to opacity 0.0 before settled hold; replace dashboard card walls with box-free typography over clean surfaces or one shared spatial stage.",
+      "severity": "P1_MAJOR"
+    },
+    {
+      "id": "NEG-CR-011",
+      "name": "Screen-Plane Rotation of Oblique-Perspective Sprites",
+      "origin": "ROLE_A (EC-NEG-006, D52/D53) & ROLE_B (KB-FP-NK-05, V5)",
+      "symptom": "Rotating a 3/4 side-elevation vehicle, vessel, or physical object in 2D screen space via atan2(dy, dx) flips it upside-down or sideways on reversed headings, making it look like a capsized sticker.",
+      "root_cause": "Oblique side-view photography carries an intrinsic vertical gravity axis that breaks whenever 2D screen rotation tilts beyond +/-3 degrees.",
+      "avoidance_rule": "Match sprite projection strictly to the motion plane: use true 90-degree orthographic top-down cutouts for free 360-degree map yaw, and lock oblique side-view sprites to perspective-matched headings within +/-3 degrees.",
+      "severity": "P1_MAJOR"
+    },
+    {
+      "id": "NEG-CR-012",
+      "name": "Object or State Teleportation Without Physical or Logical Pathway",
+      "origin": "ROLE_A (EC-NEG-007, EC-CRP-006, D53 P0-1) & ROLE_B (KB-FP-CP-08)",
+      "symptom": "Physical goods appear inside closed holds without visible open hatches, or business workflow states jump from raw input to 'Approved' without visualizing the validation rule, failure gate, or escalation branch.",
+      "root_cause": "Animating moving symbols over unedited static backdrops or skipping intermediate causal state gates to save authoring steps.",
+      "avoidance_rule": "Enforce the 3-Second Causality Test and an explicit 3-state pathway (Origin -> Active Constraint/Transfer Mechanism -> Destination) with readable physical openings or logical validation gates and temporal separation for mutually exclusive OR branches.",
+      "severity": "P0_CRITICAL"
+    }
+  ]
+}

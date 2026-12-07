@@ -1,0 +1,62 @@
+{
+  "schema_version": "cif-deck/v0.1",
+  "slug": "rc13-seeded-defects",
+  "project_id": "rc13-seeded-defects",
+  "quality_contract": "rc13",
+  "title": "Seeded Defect Benchmark — RC.13 Visual Forensics (7 Defects + Clean Control)",
+  "language": "vi-VN",
+  "profile": "FAST",
+  "status": "AWAITING_OWNER_ACCEPTANCE",
+  "aspect_ratio": "16:9",
+  "logical_resolution": { "width": 1600, "height": 900 },
+  "art_direction_archetype": "Visual Forensics Seeded Benchmark Fixture",
+  "fonts": { "display": "be-vietnam-pro", "body": "be-vietnam-pro" },
+  "addons": [],
+  "tokens_file": "tokens.css",
+  "scenes": [
+    {
+      "scene_id": "scn-01-canvas-and-clipping",
+      "file": "scenes/scn-01-canvas-and-clipping.html",
+      "title": "Cảnh 1: Canvas dưới 1600x900 phóng đại CSS và tiêu đề bị cắt",
+      "pattern": "Seeded Defect 1 + 2 (CANVAS_CLIPPING_BOUNDING_BOX)",
+      "narrative_role": "Seeded Canvas & Clipping Failures",
+      "duration_sec": 20,
+      "transition": "crossfade",
+      "locked": false,
+      "sha256": ""
+    },
+    {
+      "scene_id": "scn-02-bleed-and-leak",
+      "file": "scenes/scn-02-bleed-and-leak.html",
+      "title": "Cảnh 2: Nhãn tràn biên 1600px và lớp rò rỉ visibility",
+      "pattern": "Seeded Defect 3 + 4 (LABEL_BLEED_COLLISION)",
+      "narrative_role": "Seeded Bleed & Visibility Leak Failures",
+      "duration_sec": 20,
+      "transition": "crossfade",
+      "locked": false,
+      "sha256": ""
+    },
+    {
+      "scene_id": "scn-03-stillness-overlaps-assets",
+      "file": "scenes/scn-03-stillness-overlaps-assets.html",
+      "title": "Cảnh 3: Vi phạm tĩnh lặng blur rAF, chồng lấn hộp và ảnh hỏng",
+      "pattern": "Seeded Defect 5 + 6 + 7 (Stillness, Overlap, Missing Asset)",
+      "narrative_role": "Seeded Stillness, Overlap & Asset Failures",
+      "duration_sec": 20,
+      "transition": "crossfade",
+      "locked": false,
+      "sha256": ""
+    },
+    {
+      "scene_id": "scn-04-clean-aesthetic-review",
+      "file": "scenes/scn-04-clean-aesthetic-review.html",
+      "title": "Cảnh 4: Đối chứng sạch lỗi tự động nhưng vẫn cần kiểm duyệt thị giác",
+      "pattern": "Clean Control — Honest Automated vs Visual Boundary",
+      "narrative_role": "Zero Automated Defects Control",
+      "duration_sec": 20,
+      "transition": "crossfade",
+      "locked": false,
+      "sha256": ""
+    }
+  ]
+}

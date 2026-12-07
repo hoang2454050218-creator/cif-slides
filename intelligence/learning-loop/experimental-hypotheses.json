@@ -1,0 +1,22 @@
+{
+  "schema_version": "cif-experimental-knowledge/rc11",
+  "scope": "EXPERIMENTAL_KNOWLEDGE",
+  "candidates": [
+    {
+      "candidate_id": "EXP-RC11-WORLD-PIN-ZOOM",
+      "hypothesis": "World-space [data-world-pin] projection allows real camera zoom/pan across Flagship scenes without callout drift, eliminating left-text/right-image monotony.",
+      "epistemic_state": "IMPLEMENTED",
+      "evidence_types": [],
+      "target_scope": "GLOBAL_CREATIVE_KNOWLEDGE",
+      "rollback_history": []
+    },
+    {
+      "candidate_id": "EXP-RC11-REP-CONTRACT",
+      "hypothesis": "Enforcing Gate C Semantic Representation Contract eliminates decorative sine-wave cargo-culting and lifts Dimension 5 representation craft above strong-prompt baselines.",
+      "epistemic_state": "IMPLEMENTED",
+      "evidence_types": [],
+      "target_scope": "GLOBAL_CREATIVE_KNOWLEDGE",
+      "rollback_history": []
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "framework_version": "0.2.0-rc.1",
+  "generated_at": "2026-12-06T16:28:00+07:00",
+  "purpose": "Machine-readable index of empirically observed failures, refuted hypotheses, and rejected architectures preserved to prevent future agent regression.",
+  "total_entries": 32,
+  "libraries": [
+    {
+      "domain": "CREATIVE_CINEMATIC",
+      "file": "design-knowledge/negative-knowledge/creative-negatives.json",
+      "entry_count": 12,
+      "entry_ids": [
+        "NEG-CR-001", "NEG-CR-002", "NEG-CR-003", "NEG-CR-004",
+        "NEG-CR-005", "NEG-CR-006", "NEG-CR-007", "NEG-CR-008",
+        "NEG-CR-009", "NEG-CR-010", "NEG-CR-011", "NEG-CR-012"
+      ]
+    },
+    {
+      "domain": "PRODUCTION_VISUAL_FORENSICS",
+      "file": "design-knowledge/negative-knowledge/forensics-negatives.json",
+      "entry_count": 10,
+      "entry_ids": [
+        "KB-FP-NK-10", "NK-AETHER-H1", "NK-VF-01", "NK-VF-02",
+        "KB-FP-NK-11", "NEG-C10", "KB-FP-NK-03", "NK-VF-03",
+        "NEG-C08", "KB-FP-NK-09"
+      ]
+    },
+    {
+      "domain": "INTERACTION_SPATIAL",
+      "file": "design-knowledge/negative-knowledge/interaction-negatives.json",
+      "entry_count": 10,
+      "entry_ids": [
+        "NEG-INT-001", "NEG-INT-002", "NEG-INT-003", "NEG-INT-004",
+        "NEG-INT-005", "NEG-INT-006", "NEG-INT-007", "NEG-INT-008",
+        "NEG-INT-009", "NEG-INT-010"
+      ]
+    }
+  ]
+}

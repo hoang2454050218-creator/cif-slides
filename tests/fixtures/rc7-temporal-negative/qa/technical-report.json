@@ -1,0 +1,453 @@
+{
+  "schema_version": "cif-technical-qa/v0.1",
+  "project_id": "rc7-temporal-negative",
+  "slug": "rc7-temporal-negative",
+  "inspected_at": "2026-12-03T06:11:04Z",
+  "duration_sec": 4.43,
+  "hard_gates_passed": false,
+  "hard_gates": {
+    "zero_console_and_page_errors": true,
+    "zero_network_asset_failures": true,
+    "zero_scene_overflow": true,
+    "zero_vietnamese_diacritic_clipping": false,
+    "wcag_contrast_passed": true,
+    "multi_viewport_scaling_passed": true,
+    "runtime_controls_verified": true,
+    "interactive_controls_verified": false,
+    "offline_bundle_self_contained": true,
+    "zero_locked_visual_regressions": true,
+    "zero_quality_contract_failures": false,
+    "zero_temporal_experience_failures": false
+  },
+  "technical_score_50": 39,
+  "score_breakdown": {
+    "build_and_offline_10": 10,
+    "multi_viewport_layout_10": 10,
+    "vietnamese_typography_10": 5,
+    "contrast_and_accessibility_10": 10,
+    "runtime_and_interaction_10": 4
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "network_failures": [],
+  "viewport_checks": [
+    {
+      "viewport": "1920x1080_FHD",
+      "stage_rendered_box": {
+        "x": -0.00006103515625,
+        "y": 0,
+        "width": 1920.0000610351562,
+        "height": 1080
+      },
+      "fits_cleanly": true
+    },
+    {
+      "viewport": "1366x768_Projector",
+      "stage_rendered_box": {
+        "x": 0.33599853515625,
+        "y": 0.001495361328125,
+        "width": 1365.3280639648438,
+        "height": 767.9970397949219
+      },
+      "fits_cleanly": true
+    },
+    {
+      "viewport": "1280x720_HD",
+      "stage_rendered_box": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 720
+      },
+      "fits_cleanly": true
+    },
+    {
+      "viewport": "1024x576_Classroom_Sim",
+      "stage_rendered_box": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 576
+      },
+      "fits_cleanly": true
+    }
+  ],
+  "mobile_reader_mode_verified": true,
+  "offline_bundle_verified": true,
+  "locked_visual_regressions": [],
+  "interactions_summary": {
+    "tested": 1,
+    "passed": 0
+  },
+  "quality_contract": {
+    "version": "rc7",
+    "enforced_as_hard_gate": true,
+    "physical_5m_verified": false,
+    "validation_notice": "UNVALIDATED_PHYSICAL_5M — Software scaling checked down to 1024x576 (0.64x); physical projector legibility requires real room verification.",
+    "classroom_sim_scale": 0.64,
+    "issues_count": 7,
+    "issues": [
+      {
+        "rule_id": "RUN-DOCK-001",
+        "type": "DOCK_OBSTRUCTS_CONTENT",
+        "scene_id": "scn-01-bad-header",
+        "tag": "button",
+        "text_sample": "Nút đè lên Dock"
+      },
+      {
+        "rule_id": "CMP-REP-001",
+        "type": "HEADER_SKELETON_CLONING",
+        "scene_id": "scn-01-bad-header",
+        "repeated_count": 5,
+        "total_scenes": 5,
+        "scenes": [
+          "scn-01-bad-header",
+          "scn-02-bad-steps",
+          "scn-03-bad-controls",
+          "scn-04-bad-clone",
+          "scn-05-bad-clone"
+        ]
+      },
+      {
+        "rule_id": "PQC-01",
+        "type": "SVG_CONTRAST_FAILED",
+        "scene_id": "scn-03-bad-controls",
+        "text_sample": "Nhãn chữ dài tràn khỏi hộp hẹp",
+        "wcag_ratio": 1.07,
+        "required": 4.5
+      },
+      {
+        "rule_id": "GEO-SVG-002",
+        "type": "SVG_TEXT_CONTAINER_OVERFLOW",
+        "scene_id": "scn-03-bad-controls",
+        "text_sample": "Nhãn chữ dài tràn khỏi hộp hẹp",
+        "container_tag": "rect"
+      },
+      {
+        "rule_id": "HYG-META-001",
+        "type": "INTERNAL_IDENTIFIER_LEAK",
+        "scene_id": "scn-03-bad-controls",
+        "text_sample": "Biến CIFState lộ trên trang trình chi"
+      },
+      {
+        "rule_id": "TYP-WRAP-001",
+        "type": "HEADING_ORPHAN_LINE",
+        "scene_id": "scn-04-bad-clone",
+        "orphan_word": "trang",
+        "line_count": 2,
+        "text_sample": "Cảnh bốn lặp bộ khung đầu trang"
+      },
+      {
+        "rule_id": "TYP-WRAP-001",
+        "type": "HEADING_ORPHAN_LINE",
+        "scene_id": "scn-05-bad-clone",
+        "orphan_word": "khung",
+        "line_count": 2,
+        "text_sample": "Cảnh năm khép chuỗi lặp bộ khung"
+      }
+    ],
+    "heuristic_warnings_count": 0,
+    "heuristic_warnings": [],
+    "logged_exceptions": [],
+    "visual_review_checklist": [
+      "focal_point_200ms_gravity",
+      "visual_mass_balance_vs_empty_voids",
+      "whitespace_intentionality",
+      "headline_clarity_vs_report_prose",
+      "3d_and_vector_asset_material_craft",
+      "physical_5m_room_untested"
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "scn-01-bad-header",
+      "overflow_px": {
+        "x": 0,
+        "y": 0
+      },
+      "has_overflow": false,
+      "heading_issues": [],
+      "min_wcag_ratio": 8.18,
+      "min_abs_apca_lc": 84.9,
+      "contrast_failures": [],
+      "qc_issues": [
+        {
+          "rule_id": "RUN-DOCK-001",
+          "type": "DOCK_OBSTRUCTS_CONTENT",
+          "scene_id": "scn-01-bad-header",
+          "tag": "button",
+          "text_sample": "Nút đè lên Dock"
+        },
+        {
+          "rule_id": "CMP-REP-001",
+          "type": "HEADER_SKELETON_CLONING",
+          "scene_id": "scn-01-bad-header",
+          "repeated_count": 5,
+          "total_scenes": 5,
+          "scenes": [
+            "scn-01-bad-header",
+            "scn-02-bad-steps",
+            "scn-03-bad-controls",
+            "scn-04-bad-clone",
+            "scn-05-bad-clone"
+          ]
+        }
+      ],
+      "qc_warnings": [],
+      "qc_exceptions": [],
+      "header_hero_skeleton": true,
+      "interactions": {
+        "tested": 0,
+        "passed": 0,
+        "details": []
+      },
+      "visual_lock_drift_pct": 0,
+      "visual_lock_failed": false
+    },
+    {
+      "scene_id": "scn-02-bad-steps",
+      "overflow_px": {
+        "x": 0,
+        "y": 0
+      },
+      "has_overflow": false,
+      "heading_issues": [],
+      "min_wcag_ratio": 8.18,
+      "min_abs_apca_lc": 84.9,
+      "contrast_failures": [],
+      "qc_issues": [],
+      "qc_warnings": [],
+      "qc_exceptions": [],
+      "header_hero_skeleton": true,
+      "interactions": {
+        "tested": 0,
+        "passed": 0,
+        "details": []
+      },
+      "visual_lock_drift_pct": 0,
+      "visual_lock_failed": false
+    },
+    {
+      "scene_id": "scn-03-bad-controls",
+      "overflow_px": {
+        "x": 0,
+        "y": 0
+      },
+      "has_overflow": false,
+      "heading_issues": [
+        {
+          "type": "SVG_VIEWBOX_TEXT_CLIPPED",
+          "text_sample": "Nhãn chữ dài tràn khỏi hộp hẹp",
+          "bbox": {
+            "x": -66,
+            "y": 18,
+            "w": 332,
+            "h": 28
+          },
+          "viewBox": [
+            0,
+            0,
+            400,
+            70
+          ]
+        }
+      ],
+      "min_wcag_ratio": 8.18,
+      "min_abs_apca_lc": 84.9,
+      "contrast_failures": [],
+      "qc_issues": [
+        {
+          "rule_id": "PQC-01",
+          "type": "SVG_CONTRAST_FAILED",
+          "scene_id": "scn-03-bad-controls",
+          "text_sample": "Nhãn chữ dài tràn khỏi hộp hẹp",
+          "wcag_ratio": 1.07,
+          "required": 4.5
+        },
+        {
+          "rule_id": "GEO-SVG-002",
+          "type": "SVG_TEXT_CONTAINER_OVERFLOW",
+          "scene_id": "scn-03-bad-controls",
+          "text_sample": "Nhãn chữ dài tràn khỏi hộp hẹp",
+          "container_tag": "rect"
+        },
+        {
+          "rule_id": "HYG-META-001",
+          "type": "INTERNAL_IDENTIFIER_LEAK",
+          "scene_id": "scn-03-bad-controls",
+          "text_sample": "Biến CIFState lộ trên trang trình chi"
+        }
+      ],
+      "qc_warnings": [],
+      "qc_exceptions": [],
+      "header_hero_skeleton": true,
+      "interactions": {
+        "tested": 1,
+        "passed": 0,
+        "details": [
+          {
+            "control": "dead-slider",
+            "mutated": false
+          }
+        ]
+      },
+      "visual_lock_drift_pct": 0,
+      "visual_lock_failed": false
+    },
+    {
+      "scene_id": "scn-04-bad-clone",
+      "overflow_px": {
+        "x": 0,
+        "y": 0
+      },
+      "has_overflow": false,
+      "heading_issues": [],
+      "min_wcag_ratio": 8.18,
+      "min_abs_apca_lc": 84.9,
+      "contrast_failures": [],
+      "qc_issues": [
+        {
+          "rule_id": "TYP-WRAP-001",
+          "type": "HEADING_ORPHAN_LINE",
+          "scene_id": "scn-04-bad-clone",
+          "orphan_word": "trang",
+          "line_count": 2,
+          "text_sample": "Cảnh bốn lặp bộ khung đầu trang"
+        }
+      ],
+      "qc_warnings": [],
+      "qc_exceptions": [],
+      "header_hero_skeleton": true,
+      "interactions": {
+        "tested": 0,
+        "passed": 0,
+        "details": []
+      },
+      "visual_lock_drift_pct": 0,
+      "visual_lock_failed": false
+    },
+    {
+      "scene_id": "scn-05-bad-clone",
+      "overflow_px": {
+        "x": 0,
+        "y": 0
+      },
+      "has_overflow": false,
+      "heading_issues": [],
+      "min_wcag_ratio": 8.18,
+      "min_abs_apca_lc": 84.9,
+      "contrast_failures": [],
+      "qc_issues": [
+        {
+          "rule_id": "TYP-WRAP-001",
+          "type": "HEADING_ORPHAN_LINE",
+          "scene_id": "scn-05-bad-clone",
+          "orphan_word": "khung",
+          "line_count": 2,
+          "text_sample": "Cảnh năm khép chuỗi lặp bộ khung"
+        }
+      ],
+      "qc_warnings": [],
+      "qc_exceptions": [],
+      "header_hero_skeleton": true,
+      "interactions": {
+        "tested": 0,
+        "passed": 0,
+        "details": []
+      },
+      "visual_lock_drift_pct": 0,
+      "visual_lock_failed": false
+    }
+  ],
+  "artifacts": {
+    "contact_sheet": "qa/contact-sheet.png",
+    "runtime_overview_shot": "qa/screenshots/runtime-ui-overview.png",
+    "scene_screenshots": [
+      "qa/screenshots/scn-01-bad-header.png",
+      "qa/screenshots/scn-02-bad-steps.png",
+      "qa/screenshots/scn-03-bad-controls.png",
+      "qa/screenshots/scn-04-bad-clone.png",
+      "qa/screenshots/scn-05-bad-clone.png"
+    ]
+  },
+  "experience_contract": {
+    "version": "v0.3",
+    "issues_count": 8,
+    "issues": [
+      {
+        "rule_id": "TMP-STEP-002",
+        "type": "ZERO_VISUAL_MUTATION_ON_STEP",
+        "scene_id": "scn-02-bad-steps",
+        "step": 1,
+        "reason": "Stage pixels were 100% identical before and after stepNext()"
+      },
+      {
+        "rule_id": "TMP-STEP-001",
+        "type": "BROKEN_PROGRESSIVE_STEP",
+        "scene_id": "scn-02-bad-steps",
+        "vis_counts": [
+          0,
+          0
+        ],
+        "final_hidden": 1
+      },
+      {
+        "rule_id": "INT-STATE-001",
+        "type": "INVALID_RUNTIME_STRING",
+        "scene_id": "scn-03-bad-controls",
+        "control": "dead-slider",
+        "reason": "INVALID_RUNTIME_STRING",
+        "found": [
+          "NaN"
+        ]
+      },
+      {
+        "rule_id": "INT-STATE-001",
+        "type": "DEAD_SLIDER",
+        "scene_id": "scn-03-bad-controls",
+        "control": "dead-slider",
+        "reason": "DEAD_SLIDER"
+      },
+      {
+        "rule_id": "INT-STATE-001",
+        "type": "INVALID_RUNTIME_STRING",
+        "scene_id": "scn-03-bad-controls",
+        "control": "static-state",
+        "reason": "INVALID_RUNTIME_STRING",
+        "found": [
+          "NaN"
+        ]
+      },
+      {
+        "rule_id": "TMP-TRN-001",
+        "type": "ZERO_AREA_MORPH_SOURCE",
+        "scene_id": "scn-01-bad-header",
+        "id": "bad-morph",
+        "reason": "ZERO_AREA_MORPH_SOURCE"
+      },
+      {
+        "rule_id": "TMP-A11Y-001",
+        "type": "REDUCED_MOTION_IGNORED_HIDDEN_CONTENT",
+        "scene_id": "scn-02-bad-steps",
+        "hidden_nodes": 1
+      },
+      {
+        "rule_id": "TMP-A11Y-001",
+        "type": "REDUCED_MOTION_IGNORED_HIDDEN_CONTENT",
+        "scene_id": "scn-03-bad-controls",
+        "hidden_nodes": 1
+      }
+    ],
+    "layers": {
+      "layer_a_functional": "PASS",
+      "layer_b_readability": "SEE_TECHNICAL_REPORT",
+      "layer_c_visual_craft": "PENDING_INDEPENDENT_CRITIC",
+      "layer_d_temporal_craft": "FAIL",
+      "layer_e_web_native_experience": "FAIL",
+      "layer_f_human_acceptance": "DRAFT",
+      "ai_review_tag": "AI_ESTIMATED_REVIEW",
+      "human_validation": "UNVALIDATED_BY_HUMANS",
+      "physical_5m_verified": false
+    }
+  }
+}

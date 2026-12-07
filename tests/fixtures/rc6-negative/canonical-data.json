@@ -1,0 +1,16 @@
+{
+  "schema_version": "cif-canonical-data/v0.1",
+  "project_id": "rc6-negative-fixture",
+  "model_status": "ILLUSTRATIVE",
+  "required_disclosures": ["minh họa"],
+  "scoped_metric_guards": [
+    {
+      "metric_pattern": "42,0\\s*tỷ",
+      "required_scope_any": ["4\\s*trạm", "4\\s*tủ", "cụm\\s*4"],
+      "message": "Scene cites 42,0 tỷ ₫ CapEx without specifying the 4-station pilot cluster scope!"
+    }
+  ],
+  "tokens": {
+    "capex_cable": "42,0 tỷ ₫"
+  }
+}

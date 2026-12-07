@@ -1,0 +1,145 @@
+{
+  "schema_version": "cif-experience-qa/v0.3",
+  "project_id": "rc7-temporal-negative",
+  "inspected_at": "2026-12-03T06:11:14Z",
+  "duration_sec": 9.92,
+  "hard_gates_passed": false,
+  "issues_count": 8,
+  "issues": [
+    {
+      "rule_id": "TMP-STEP-002",
+      "type": "ZERO_VISUAL_MUTATION_ON_STEP",
+      "scene_id": "scn-02-bad-steps",
+      "step": 1,
+      "reason": "Stage pixels were 100% identical before and after stepNext()"
+    },
+    {
+      "rule_id": "TMP-STEP-001",
+      "type": "BROKEN_PROGRESSIVE_STEP",
+      "scene_id": "scn-02-bad-steps",
+      "vis_counts": [
+        0,
+        0
+      ],
+      "final_hidden": 1
+    },
+    {
+      "rule_id": "INT-STATE-001",
+      "type": "INVALID_RUNTIME_STRING",
+      "scene_id": "scn-03-bad-controls",
+      "control": "dead-slider",
+      "reason": "INVALID_RUNTIME_STRING",
+      "found": [
+        "NaN"
+      ]
+    },
+    {
+      "rule_id": "INT-STATE-001",
+      "type": "DEAD_SLIDER",
+      "scene_id": "scn-03-bad-controls",
+      "control": "dead-slider",
+      "reason": "DEAD_SLIDER"
+    },
+    {
+      "rule_id": "INT-STATE-001",
+      "type": "INVALID_RUNTIME_STRING",
+      "scene_id": "scn-03-bad-controls",
+      "control": "static-state",
+      "reason": "INVALID_RUNTIME_STRING",
+      "found": [
+        "NaN"
+      ]
+    },
+    {
+      "rule_id": "TMP-TRN-001",
+      "type": "ZERO_AREA_MORPH_SOURCE",
+      "scene_id": "scn-01-bad-header",
+      "id": "bad-morph",
+      "reason": "ZERO_AREA_MORPH_SOURCE"
+    },
+    {
+      "rule_id": "TMP-A11Y-001",
+      "type": "REDUCED_MOTION_IGNORED_HIDDEN_CONTENT",
+      "scene_id": "scn-02-bad-steps",
+      "hidden_nodes": 1
+    },
+    {
+      "rule_id": "TMP-A11Y-001",
+      "type": "REDUCED_MOTION_IGNORED_HIDDEN_CONTENT",
+      "scene_id": "scn-03-bad-controls",
+      "hidden_nodes": 1
+    }
+  ],
+  "performance_telemetry": {
+    "sampleCount": 0,
+    "avgFrameMs": 0,
+    "p50FrameMs": 0,
+    "p95FrameMs": 0,
+    "maxFrameMs": 0,
+    "spikesOver33ms": 0,
+    "estFps": 0,
+    "totalRafFrames": 0,
+    "activeWebGLContexts": 0,
+    "gpuSleeping": true
+  },
+  "host_capabilities": {
+    "playwright_chromium": true,
+    "ffmpeg_available": true,
+    "physical_projector_5m": false
+  },
+  "scenes": [
+    {
+      "scene_id": "scn-01-bad-header",
+      "max_step": 0,
+      "step_progression_ok": true,
+      "zero_visual_delta_steps": [],
+      "interactive_controls": 0,
+      "interaction_failures": 0
+    },
+    {
+      "scene_id": "scn-02-bad-steps",
+      "max_step": 1,
+      "step_progression_ok": false,
+      "zero_visual_delta_steps": [
+        1
+      ],
+      "interactive_controls": 0,
+      "interaction_failures": 0
+    },
+    {
+      "scene_id": "scn-03-bad-controls",
+      "max_step": 0,
+      "step_progression_ok": true,
+      "zero_visual_delta_steps": [],
+      "interactive_controls": 1,
+      "interaction_failures": 3
+    },
+    {
+      "scene_id": "scn-04-bad-clone",
+      "max_step": 0,
+      "step_progression_ok": true,
+      "zero_visual_delta_steps": [],
+      "interactive_controls": 0,
+      "interaction_failures": 0
+    },
+    {
+      "scene_id": "scn-05-bad-clone",
+      "max_step": 0,
+      "step_progression_ok": true,
+      "zero_visual_delta_steps": [],
+      "interactive_controls": 0,
+      "interaction_failures": 0
+    }
+  ],
+  "quality_layers_v2": {
+    "layer_a_functional": "PASS",
+    "layer_b_readability": "SEE_TECHNICAL_REPORT",
+    "layer_c_visual_craft": "PENDING_INDEPENDENT_CRITIC",
+    "layer_d_temporal_craft": "FAIL",
+    "layer_e_web_native_experience": "FAIL",
+    "layer_f_human_acceptance": "DRAFT",
+    "ai_review_tag": "AI_ESTIMATED_REVIEW",
+    "human_validation": "UNVALIDATED_BY_HUMANS",
+    "physical_5m_verified": false
+  }
+}

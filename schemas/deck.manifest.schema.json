@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cif-slides.org/schemas/deck.manifest.v0.1.json",
+  "title": "CIF Slides Deck Manifest (v0.1)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project_id",
+    "slug",
+    "title",
+    "language",
+    "profile",
+    "workflow_gate",
+    "status",
+    "fonts",
+    "tokens_file",
+    "scenes"
+  ],
+  "properties": {
+    "schema_version": { "const": "cif-deck/v0.1" },
+    "project_id": { "type": "string", "minLength": 3 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "title": { "type": "string", "minLength": 3 },
+    "subtitle": { "type": "string" },
+    "author": { "type": "string" },
+    "language": { "type": "string", "enum": ["vi", "en", "vi-en"] },
+    "profile": { "type": "string", "enum": ["FAST", "STANDARD", "FLAGSHIP", "INTERACTIVE", "CINEMATIC", "ADVANCED_VISUALISATION"] },
+    "workflow_gate": {
+      "type": "string",
+      "enum": [
+        "GATE_0_DISCOVERY",
+        "GATE_1_NARRATIVE",
+        "GATE_2_CREATIVE_DIRECTION",
+        "GATE_3_PROTOTYPE_ACCEPTANCE",
+        "GATE_3B_REFERENCE_SCENE_LOCK",
+        "GATE_4_PRODUCTION",
+        "GATE_5_TECHNICAL_QA",
+        "GATE_6_CREATIVE_REVIEW",
+        "GATE_7_HUMAN_ACCEPTANCE",
+        "GATE_8_RELEASE"
+      ]
+    },
+    "quality_contract": {
+      "type": "string",
+      "enum": ["legacy", "rc6", "rc7", "rc8", "rc9", "rc10", "rc11", "rc12", "rc13", "rc14"]
+    },
+    "is_design_specimen": {
+      "type": "boolean"
+    },
+    "exploration_mode": {
+      "type": "string",
+      "enum": ["FOLLOW_MY_STYLE", "EXPAND_MY_STYLE", "SURPRISE_ME", "PROJECT_FIRST", "START_FRESH"]
+    },
+    "owner_preferences": {
+      "type": "object",
+      "properties": {
+        "handoff_style": { "type": "string", "enum": ["standard", "concise_video_first", "detailed_report"] },
+        "advance_policy": { "type": "string", "enum": ["snap", "snap-all", "guard", "immediate"] },
+        "require_reference_scene_lock": { "type": "boolean" },
+        "preferred_genre_profile": { "type": "string" }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "IN_PROGRESS",
+        "BLOCKED",
+        "NEEDS_WORK",
+        "AWAITING_OWNER_DIRECTION",
+        "REVIEW_REQUIRED",
+        "CANDIDATE_READY",
+        "AWAITING_OWNER_ACCEPTANCE",
+        "ACCEPTED",
+        "RELEASED"
+      ]
+    },
+    "narrative_pattern": { "type": "string" },
+    "active_direction_id": { "type": "string" },
+    "art_direction_archetype": { "type": "string" },
+    "fonts": {
+      "type": "object",
+      "required": ["display", "body"],
+      "properties": {
+        "display": { "type": "string" },
+        "body": { "type": "string" },
+        "serif": { "type": "string" },
+        "mono": { "type": "string" }
+      }
+    },
+    "tokens_file": { "type": "string" },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "scene_id",
+          "file",
+          "title",
+          "narrative_role",
+          "main_message",
+          "modality",
+          "pattern",
+          "duration_sec",
+          "locked"
+        ],
+        "properties": {
+          "scene_id": { "type": "string", "pattern": "^scn-[0-9]{2}-[a-z0-9-]+$" },
+          "file": { "type": "string" },
+          "chapter": { "type": "string" },
+          "title": { "type": "string" },
+          "narrative_role": { "type": "string" },
+          "main_message": { "type": "string" },
+          "attention_anchor": { "type": "string" },
+          "modality": { "type": "string" },
+          "pattern": { "type": "string" },
+          "duration_sec": { "type": "integer", "minimum": 10 },
+          "owner_approved": { "type": "boolean" },
+          "locked": { "type": "boolean" },
+          "sha256": { "type": "string" },
+          "speaker_notes": { "type": "string" },
+          "sources": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["timestamp", "action", "summary"],
+        "properties": {
+          "timestamp": { "type": "string" },
+          "action": { "type": "string" },
+          "scene_id": { "type": "string" },
+          "summary": { "type": "string" }
+        }
+      }
+    }
+  }
+}

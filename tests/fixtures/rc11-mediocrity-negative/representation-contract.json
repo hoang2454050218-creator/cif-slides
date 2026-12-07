@@ -1,0 +1,64 @@
+{
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "phenomenon_represented": "Minh họa hiện tượng vật lý",
+      "representation_modality": "text_slide",
+      "visual_encoding_map": {
+        "x_domain": "none",
+        "y_domain": "none"
+      },
+      "viewer_takeaway": "Người xem nhìn thấy đồ họa",
+      "escalation_justification": "Thêm sóng cho đẹp mắt",
+      "source_validity_status": "CONCEPTUAL_SCHEMATIC"
+    },
+    {
+      "scene_id": "s2",
+      "phenomenon_represented": "Minh họa hiện tượng vật lý",
+      "representation_modality": "text_slide",
+      "visual_encoding_map": {
+        "x_domain": "none",
+        "y_domain": "none"
+      },
+      "viewer_takeaway": "Người xem nhìn thấy đồ họa",
+      "escalation_justification": "Thêm sóng cho đẹp mắt",
+      "source_validity_status": "CONCEPTUAL_SCHEMATIC"
+    },
+    {
+      "scene_id": "s3",
+      "phenomenon_represented": "Minh họa hiện tượng vật lý",
+      "representation_modality": "canvas_wave",
+      "visual_encoding_map": {
+        "x_domain": "arbitrary",
+        "y_domain": "decorative"
+      },
+      "viewer_takeaway": "Người xem nhìn thấy đồ họa",
+      "escalation_justification": "Thêm sóng cho đẹp mắt",
+      "source_validity_status": "CONCEPTUAL_SCHEMATIC"
+    },
+    {
+      "scene_id": "s4",
+      "phenomenon_represented": "Minh họa hiện tượng vật lý",
+      "representation_modality": "text_slide",
+      "visual_encoding_map": {
+        "x_domain": "none",
+        "y_domain": "none"
+      },
+      "viewer_takeaway": "Người xem nhìn thấy đồ họa",
+      "escalation_justification": "Thêm sóng cho đẹp mắt",
+      "source_validity_status": "CONCEPTUAL_SCHEMATIC"
+    },
+    {
+      "scene_id": "s5",
+      "phenomenon_represented": "Minh họa hiện tượng vật lý",
+      "representation_modality": "text_slide",
+      "visual_encoding_map": {
+        "x_domain": "none",
+        "y_domain": "none"
+      },
+      "viewer_takeaway": "Người xem nhìn thấy đồ họa",
+      "escalation_justification": "Thêm sóng cho đẹp mắt",
+      "source_validity_status": "CONCEPTUAL_SCHEMATIC"
+    }
+  ]
+}

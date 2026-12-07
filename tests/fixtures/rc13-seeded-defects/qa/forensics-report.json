@@ -1,0 +1,674 @@
+{
+  "schema_version": "cif-visual-forensics/v0.2.0-rc.1",
+  "project_id": "rc13-seeded-defects",
+  "slug": "rc13-seeded-defects",
+  "inspected_at": "2026-12-06T09:21:18Z",
+  "duration_sec": 10.85,
+  "epistemic_tags": [
+    "AUTOMATED_FORENSICS",
+    "REQUIRES_VISUAL_REVIEW",
+    "UNVALIDATED_BY_HUMANS"
+  ],
+  "lineage": {
+    "manifest_sha256": "47479362572385d160461c390ae85b599e1ca1a13d70c97c6c3d7c9eb1bd1b29",
+    "disk_index_sha256": "0a28beda9b34add8faecd37161ac3af4341e31217b6ce03e302b4c990b9eada3",
+    "served_index_sha256": "0a28beda9b34add8faecd37161ac3af4341e31217b6ce03e302b4c990b9eada3",
+    "preview_matches_disk_exact": true,
+    "served_url": "http://127.0.0.1:59206/tests/fixtures/rc13-seeded-defects/index.html",
+    "ephemeral_port": 59206,
+    "scene_hashes": {
+      "scn-01-canvas-and-clipping": {
+        "file": "scenes/scn-01-canvas-and-clipping.html",
+        "sha256": "5a4fb96c5dda88f2d6c37be5823d32ccadec27678baf022293a0e964ca4d95cd",
+        "bytes": 2336,
+        "exists": true
+      },
+      "scn-02-bleed-and-leak": {
+        "file": "scenes/scn-02-bleed-and-leak.html",
+        "sha256": "02ea5e3c0e051cfcc100df9dc6c383576517cb90e7564916ff7c0b5c80ce07b2",
+        "bytes": 1606,
+        "exists": true
+      },
+      "scn-03-stillness-overlaps-assets": {
+        "file": "scenes/scn-03-stillness-overlaps-assets.html",
+        "sha256": "94a3b0b3a65beefc5262eec0cb1270ddfbfc9aaf474260e5d7a55a7456dca43f",
+        "bytes": 3709,
+        "exists": true
+      },
+      "scn-04-clean-aesthetic-review": {
+        "file": "scenes/scn-04-clean-aesthetic-review.html",
+        "sha256": "e6f740ccd9d315ba5d1a4d6b194a246c4216d296b2b9259644a9e142924c69e0",
+        "bytes": 2636,
+        "exists": true
+      }
+    }
+  },
+  "renderer": {
+    "classification": "HARDWARE_GPU",
+    "unmasked_renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webgl_renderer": "WebKit WebGL",
+    "fps_reliability_note": "Hardware GPU WebGL backend active; FPS measurements reflect local workstation GPU (rehearse on target venue hardware).",
+    "unmasked_vendor": "Google Inc. (Intel)",
+    "webgl_supported": true
+  },
+  "summary": {
+    "scenes_inspected": 4,
+    "total_automated_findings": 11,
+    "defect_families_detected": [
+      "CANVAS_CLIPPING_BOUNDING_BOX",
+      "LABEL_BLEED_COLLISION",
+      "SHADER_PERFORMANCE_STILLNESS_REGRESSION",
+      "SPATIAL_COMPOSITION_OVERLAPS",
+      "UNGROUNDED_OR_ORPHANED_ASSETS"
+    ],
+    "defect_family_counts": {
+      "CANVAS_CLIPPING_BOUNDING_BOX": 3,
+      "LABEL_BLEED_COLLISION": 2,
+      "SHADER_PERFORMANCE_STILLNESS_REGRESSION": 2,
+      "SPATIAL_COMPOSITION_OVERLAPS": 1,
+      "UNGROUNDED_OR_ORPHANED_ASSETS": 3
+    },
+    "page_errors_count": 0,
+    "http_failures_count": 1,
+    "preview_matches_disk_exact": true,
+    "ownership_audit_passed": null,
+    "all_automated_checks_clean": false,
+    "human_or_aesthetic_acceptance_granted": false
+  },
+  "automated_findings": [
+    {
+      "defect_family": "CANVAS_CLIPPING_BOUNDING_BOX",
+      "code": "SUB_1600_HERO_CANVAS",
+      "scene_id": "scn-01-canvas-and-clipping",
+      "severity": "P1",
+      "message": "Hero <canvas> native backing store (1280x720) is below 1600x900 stage resolution.",
+      "evidence": {
+        "canvas_id": "s1HeroCanvas",
+        "native_width": 1280,
+        "native_height": 720,
+        "rendered_stage_width": 1600,
+        "rendered_stage_height": 900,
+        "css_scale_x": 1.25,
+        "css_scale_y": 1.25
+      }
+    },
+    {
+      "defect_family": "CANVAS_CLIPPING_BOUNDING_BOX",
+      "code": "CANVAS_CSS_RASTER_UPSCALE",
+      "scene_id": "scn-01-canvas-and-clipping",
+      "severity": "P1",
+      "message": "Canvas raster upscaling (1.25x) exceeds 1.15x crispness ceiling.",
+      "evidence": {
+        "canvas_id": "s1HeroCanvas",
+        "native_width": 1280,
+        "native_height": 720,
+        "rendered_stage_width": 1600,
+        "rendered_stage_height": 900,
+        "css_scale_x": 1.25,
+        "css_scale_y": 1.25,
+        "raster_ratio_w": 1.25,
+        "raster_ratio_h": 1.25
+      }
+    },
+    {
+      "defect_family": "CANVAS_CLIPPING_BOUNDING_BOX",
+      "code": "CLIPPED_HEADING_BOX",
+      "scene_id": "scn-01-canvas-and-clipping",
+      "severity": "P0",
+      "message": "Heading box is clipped (scroll=680x194 > client=680x58).",
+      "evidence": {
+        "tag": "h1",
+        "overflow": "hidden",
+        "overflow_y": "hidden",
+        "scroll_height": 194,
+        "client_height": 58,
+        "scroll_width": 680,
+        "client_width": 680,
+        "text_sample": "Tiêu đề hiển thị quá dài bị cắt mất dòng thứ hai trong khung cố định"
+      }
+    },
+    {
+      "defect_family": "LABEL_BLEED_COLLISION",
+      "code": "INACTIVE_SCENE_VISIBILITY_LEAK",
+      "scene_id": "scn-02-bleed-and-leak",
+      "severity": "P0",
+      "message": "Unscoped `visibility: visible !important` leaks inactive scene content over other slides.",
+      "evidence": {
+        "source": "static_css",
+        "unscoped_selectors": [
+          ".s2-leaked-overlay"
+        ],
+        "live_bleed_confirmed": true,
+        "observed_leaking_over_scenes": [
+          "scn-01-canvas-and-clipping",
+          "scn-03-stillness-overlaps-assets",
+          "scn-04-clean-aesthetic-review"
+        ],
+        "leaked_sample": {
+          "source_scene_id": "scn-02-bleed-and-leak",
+          "observed_on_active_scene": "scn-01-canvas-and-clipping",
+          "tag": "div",
+          "id": "",
+          "class_name": "s2-leaked-overlay",
+          "text_sample": "Lớp dự phòng rò rỉ xuyên slide (unscoped visibility: visible !im",
+          "stage_bbox": {
+            "x1": 84,
+            "y1": 731,
+            "x2": 796.9,
+            "y2": 780,
+            "w": 712.9,
+            "h": 49
+          }
+        }
+      }
+    },
+    {
+      "defect_family": "LABEL_BLEED_COLLISION",
+      "code": "STAGE_BOUNDARY_LABEL_BLEED",
+      "scene_id": "scn-02-bleed-and-leak",
+      "severity": "P0",
+      "message": "Text/label bleeds outside 1600x900 stage boundary on [right].",
+      "evidence": {
+        "tag": "div",
+        "text_sample": "Nhãn tràn khỏi biên phải 1600px",
+        "bleed_edges": [
+          "right"
+        ],
+        "stage_bbox": {
+          "x1": 1470,
+          "y1": 280,
+          "x2": 1780,
+          "y2": 333.2,
+          "w": 310,
+          "h": 53.2
+        }
+      }
+    },
+    {
+      "defect_family": "SHADER_PERFORMANCE_STILLNESS_REGRESSION",
+      "code": "PER_FRAME_CANVAS_BLUR_FILTER",
+      "scene_id": "scn-03-stillness-overlaps-assets",
+      "severity": "P1",
+      "message": "Canvas2D `ctx.filter = 'blur(...)'` detected in scene script (causes SwiftShader ghost trails & frame stalls).",
+      "evidence": {
+        "source": "static_script",
+        "snippet": ".filter = \"blur("
+      }
+    },
+    {
+      "defect_family": "UNGROUNDED_OR_ORPHANED_ASSETS",
+      "code": "MISSING_LOCAL_ASSET_FILE",
+      "scene_id": "scn-03-stillness-overlaps-assets",
+      "severity": "P0",
+      "message": "Referenced local asset file does not exist on disk: assets/missing-evidence.png",
+      "evidence": {
+        "referenced_path": "assets/missing-evidence.png",
+        "expected_project_path": "C:\\Users\\Admin\\OneDrive\\Desktop\\CIF SILDE\\.worktrees\\fusion-production-forensics\\tests\\fixtures\\rc13-seeded-defects\\assets\\missing-evidence.png"
+      }
+    },
+    {
+      "defect_family": "SPATIAL_COMPOSITION_OVERLAPS",
+      "code": "SIBLING_CALLOUT_OVERLAP",
+      "scene_id": "scn-03-stillness-overlaps-assets",
+      "severity": "P1",
+      "message": "Colliding sibling text/callout boxes (27% overlap, IoU=0.154).",
+      "evidence": {
+        "element_a": "div · Hộp chú thích A: chồng lấn trực tiếp",
+        "element_b": "div · Hộp chú thích B: vi phạm bố cục khôn",
+        "iou": 0.154,
+        "overlap_pct": 26.7,
+        "intersection_area_px2": 17640,
+        "bbox_a": {
+          "x1": 96,
+          "y1": 260,
+          "x2": 536,
+          "y2": 410,
+          "w": 440,
+          "h": 150
+        },
+        "bbox_b": {
+          "x1": 340,
+          "y1": 320,
+          "x2": 780,
+          "y2": 470,
+          "w": 440,
+          "h": 150
+        }
+      }
+    },
+    {
+      "defect_family": "UNGROUNDED_OR_ORPHANED_ASSETS",
+      "code": "BROKEN_IMAGE_ELEMENT",
+      "scene_id": "scn-03-stillness-overlaps-assets",
+      "severity": "P0",
+      "message": "Broken <img> element (complete=true, naturalWidth=0): assets/missing-evidence.png",
+      "evidence": {
+        "src": "assets/missing-evidence.png",
+        "alt": "Tệp minh chứng bị thiếu trên đĩa",
+        "natural_width": 0,
+        "natural_height": 0
+      }
+    },
+    {
+      "defect_family": "SHADER_PERFORMANCE_STILLNESS_REGRESSION",
+      "code": "STILL_SCENE_CONTINUOUS_REPAINT",
+      "scene_id": "scn-03-stillness-overlaps-assets",
+      "severity": "P1",
+      "message": "Still scene (`data-still-scene='true'`) ran continuous repaints after settle (draws=174, raf=58, canvas_mutated=True in 550ms).",
+      "evidence": {
+        "window_ms": 550,
+        "raf_callbacks": 58,
+        "canvas_draws": 174,
+        "canvas_mutated": true,
+        "runtime_blur_hits": 200,
+        "runtime_shadow_blur_hits": 0
+      }
+    },
+    {
+      "defect_family": "UNGROUNDED_OR_ORPHANED_ASSETS",
+      "code": "HTTP_ASSET_LOAD_FAILED",
+      "scene_id": "scn-03-stillness-overlaps-assets",
+      "severity": "P0",
+      "message": "HTTP asset load failed (status=404): assets/missing-evidence.png",
+      "evidence": {
+        "url": "http://127.0.0.1:59206/tests/fixtures/rc13-seeded-defects/assets/missing-evidence.png",
+        "path": "assets/missing-evidence.png",
+        "status": 404
+      }
+    }
+  ],
+  "requires_visual_review": {
+    "required": true,
+    "reason": "Automated visual forensics detects structural, pixel-scale, bleed, stillness, overlap, and asset defects. It CANNOT certify aesthetic excellence, physical realism, domain truth, or 5m human readability.",
+    "scenes": [
+      {
+        "scene_id": "scn-01-canvas-and-clipping",
+        "automated_defect_count": 3,
+        "requires_visual_review": true,
+        "visual_review_reason": "Automated forensic defects detected; fix automated defects and visually audit fresh captures.",
+        "crop_artifact": "qa/forensics/crop-scn-01-canvas-and-clipping.png",
+        "micro_strip_artifact": "qa/forensics/micro-strip-scn-01-canvas-and-clipping.png"
+      },
+      {
+        "scene_id": "scn-02-bleed-and-leak",
+        "automated_defect_count": 2,
+        "requires_visual_review": true,
+        "visual_review_reason": "Automated forensic defects detected; fix automated defects and visually audit fresh captures.",
+        "crop_artifact": "qa/forensics/crop-scn-02-bleed-and-leak.png",
+        "micro_strip_artifact": "qa/forensics/micro-strip-scn-02-bleed-and-leak.png"
+      },
+      {
+        "scene_id": "scn-03-stillness-overlaps-assets",
+        "automated_defect_count": 6,
+        "requires_visual_review": true,
+        "visual_review_reason": "Automated forensic defects detected; fix automated defects and visually audit fresh captures.",
+        "crop_artifact": "qa/forensics/crop-scn-03-stillness-overlaps-assets.png",
+        "micro_strip_artifact": "qa/forensics/micro-strip-scn-03-stillness-overlaps-assets.png"
+      },
+      {
+        "scene_id": "scn-04-clean-aesthetic-review",
+        "automated_defect_count": 0,
+        "requires_visual_review": true,
+        "visual_review_reason": "Zero automated defects proves technical hygiene only; visual composition, aesthetic taste, physical plausibility, and 5m legibility STILL require independent visual or human review.",
+        "crop_artifact": "qa/forensics/crop-scn-04-clean-aesthetic-review.png",
+        "micro_strip_artifact": "qa/forensics/micro-strip-scn-04-clean-aesthetic-review.png"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "scn-01-canvas-and-clipping",
+      "file": "scenes/scn-01-canvas-and-clipping.html",
+      "automated_defect_count": 3,
+      "automated_passed": false,
+      "automated_findings": [
+        {
+          "defect_family": "CANVAS_CLIPPING_BOUNDING_BOX",
+          "code": "SUB_1600_HERO_CANVAS",
+          "scene_id": "scn-01-canvas-and-clipping",
+          "severity": "P1",
+          "message": "Hero <canvas> native backing store (1280x720) is below 1600x900 stage resolution.",
+          "evidence": {
+            "canvas_id": "s1HeroCanvas",
+            "native_width": 1280,
+            "native_height": 720,
+            "rendered_stage_width": 1600,
+            "rendered_stage_height": 900,
+            "css_scale_x": 1.25,
+            "css_scale_y": 1.25
+          }
+        },
+        {
+          "defect_family": "CANVAS_CLIPPING_BOUNDING_BOX",
+          "code": "CANVAS_CSS_RASTER_UPSCALE",
+          "scene_id": "scn-01-canvas-and-clipping",
+          "severity": "P1",
+          "message": "Canvas raster upscaling (1.25x) exceeds 1.15x crispness ceiling.",
+          "evidence": {
+            "canvas_id": "s1HeroCanvas",
+            "native_width": 1280,
+            "native_height": 720,
+            "rendered_stage_width": 1600,
+            "rendered_stage_height": 900,
+            "css_scale_x": 1.25,
+            "css_scale_y": 1.25,
+            "raster_ratio_w": 1.25,
+            "raster_ratio_h": 1.25
+          }
+        },
+        {
+          "defect_family": "CANVAS_CLIPPING_BOUNDING_BOX",
+          "code": "CLIPPED_HEADING_BOX",
+          "scene_id": "scn-01-canvas-and-clipping",
+          "severity": "P0",
+          "message": "Heading box is clipped (scroll=680x194 > client=680x58).",
+          "evidence": {
+            "tag": "h1",
+            "overflow": "hidden",
+            "overflow_y": "hidden",
+            "scroll_height": 194,
+            "client_height": 58,
+            "scroll_width": 680,
+            "client_width": 680,
+            "text_sample": "Tiêu đề hiển thị quá dài bị cắt mất dòng thứ hai trong khung cố định"
+          }
+        }
+      ],
+      "stillness_telemetry": null,
+      "requires_visual_review": true,
+      "human_validated": false
+    },
+    {
+      "scene_id": "scn-02-bleed-and-leak",
+      "file": "scenes/scn-02-bleed-and-leak.html",
+      "automated_defect_count": 2,
+      "automated_passed": false,
+      "automated_findings": [
+        {
+          "defect_family": "LABEL_BLEED_COLLISION",
+          "code": "INACTIVE_SCENE_VISIBILITY_LEAK",
+          "scene_id": "scn-02-bleed-and-leak",
+          "severity": "P0",
+          "message": "Unscoped `visibility: visible !important` leaks inactive scene content over other slides.",
+          "evidence": {
+            "source": "static_css",
+            "unscoped_selectors": [
+              ".s2-leaked-overlay"
+            ],
+            "live_bleed_confirmed": true,
+            "observed_leaking_over_scenes": [
+              "scn-01-canvas-and-clipping",
+              "scn-03-stillness-overlaps-assets",
+              "scn-04-clean-aesthetic-review"
+            ],
+            "leaked_sample": {
+              "source_scene_id": "scn-02-bleed-and-leak",
+              "observed_on_active_scene": "scn-01-canvas-and-clipping",
+              "tag": "div",
+              "id": "",
+              "class_name": "s2-leaked-overlay",
+              "text_sample": "Lớp dự phòng rò rỉ xuyên slide (unscoped visibility: visible !im",
+              "stage_bbox": {
+                "x1": 84,
+                "y1": 731,
+                "x2": 796.9,
+                "y2": 780,
+                "w": 712.9,
+                "h": 49
+              }
+            }
+          }
+        },
+        {
+          "defect_family": "LABEL_BLEED_COLLISION",
+          "code": "STAGE_BOUNDARY_LABEL_BLEED",
+          "scene_id": "scn-02-bleed-and-leak",
+          "severity": "P0",
+          "message": "Text/label bleeds outside 1600x900 stage boundary on [right].",
+          "evidence": {
+            "tag": "div",
+            "text_sample": "Nhãn tràn khỏi biên phải 1600px",
+            "bleed_edges": [
+              "right"
+            ],
+            "stage_bbox": {
+              "x1": 1470,
+              "y1": 280,
+              "x2": 1780,
+              "y2": 333.2,
+              "w": 310,
+              "h": 53.2
+            }
+          }
+        }
+      ],
+      "stillness_telemetry": null,
+      "requires_visual_review": true,
+      "human_validated": false
+    },
+    {
+      "scene_id": "scn-03-stillness-overlaps-assets",
+      "file": "scenes/scn-03-stillness-overlaps-assets.html",
+      "automated_defect_count": 6,
+      "automated_passed": false,
+      "automated_findings": [
+        {
+          "defect_family": "SHADER_PERFORMANCE_STILLNESS_REGRESSION",
+          "code": "PER_FRAME_CANVAS_BLUR_FILTER",
+          "scene_id": "scn-03-stillness-overlaps-assets",
+          "severity": "P1",
+          "message": "Canvas2D `ctx.filter = 'blur(...)'` detected in scene script (causes SwiftShader ghost trails & frame stalls).",
+          "evidence": {
+            "source": "static_script",
+            "snippet": ".filter = \"blur("
+          }
+        },
+        {
+          "defect_family": "UNGROUNDED_OR_ORPHANED_ASSETS",
+          "code": "MISSING_LOCAL_ASSET_FILE",
+          "scene_id": "scn-03-stillness-overlaps-assets",
+          "severity": "P0",
+          "message": "Referenced local asset file does not exist on disk: assets/missing-evidence.png",
+          "evidence": {
+            "referenced_path": "assets/missing-evidence.png",
+            "expected_project_path": "C:\\Users\\Admin\\OneDrive\\Desktop\\CIF SILDE\\.worktrees\\fusion-production-forensics\\tests\\fixtures\\rc13-seeded-defects\\assets\\missing-evidence.png"
+          }
+        },
+        {
+          "defect_family": "SPATIAL_COMPOSITION_OVERLAPS",
+          "code": "SIBLING_CALLOUT_OVERLAP",
+          "scene_id": "scn-03-stillness-overlaps-assets",
+          "severity": "P1",
+          "message": "Colliding sibling text/callout boxes (27% overlap, IoU=0.154).",
+          "evidence": {
+            "element_a": "div · Hộp chú thích A: chồng lấn trực tiếp",
+            "element_b": "div · Hộp chú thích B: vi phạm bố cục khôn",
+            "iou": 0.154,
+            "overlap_pct": 26.7,
+            "intersection_area_px2": 17640,
+            "bbox_a": {
+              "x1": 96,
+              "y1": 260,
+              "x2": 536,
+              "y2": 410,
+              "w": 440,
+              "h": 150
+            },
+            "bbox_b": {
+              "x1": 340,
+              "y1": 320,
+              "x2": 780,
+              "y2": 470,
+              "w": 440,
+              "h": 150
+            }
+          }
+        },
+        {
+          "defect_family": "UNGROUNDED_OR_ORPHANED_ASSETS",
+          "code": "BROKEN_IMAGE_ELEMENT",
+          "scene_id": "scn-03-stillness-overlaps-assets",
+          "severity": "P0",
+          "message": "Broken <img> element (complete=true, naturalWidth=0): assets/missing-evidence.png",
+          "evidence": {
+            "src": "assets/missing-evidence.png",
+            "alt": "Tệp minh chứng bị thiếu trên đĩa",
+            "natural_width": 0,
+            "natural_height": 0
+          }
+        },
+        {
+          "defect_family": "SHADER_PERFORMANCE_STILLNESS_REGRESSION",
+          "code": "STILL_SCENE_CONTINUOUS_REPAINT",
+          "scene_id": "scn-03-stillness-overlaps-assets",
+          "severity": "P1",
+          "message": "Still scene (`data-still-scene='true'`) ran continuous repaints after settle (draws=174, raf=58, canvas_mutated=True in 550ms).",
+          "evidence": {
+            "window_ms": 550,
+            "raf_callbacks": 58,
+            "canvas_draws": 174,
+            "canvas_mutated": true,
+            "runtime_blur_hits": 200,
+            "runtime_shadow_blur_hits": 0
+          }
+        },
+        {
+          "defect_family": "UNGROUNDED_OR_ORPHANED_ASSETS",
+          "code": "HTTP_ASSET_LOAD_FAILED",
+          "scene_id": "scn-03-stillness-overlaps-assets",
+          "severity": "P0",
+          "message": "HTTP asset load failed (status=404): assets/missing-evidence.png",
+          "evidence": {
+            "url": "http://127.0.0.1:59206/tests/fixtures/rc13-seeded-defects/assets/missing-evidence.png",
+            "path": "assets/missing-evidence.png",
+            "status": 404
+          }
+        }
+      ],
+      "stillness_telemetry": {
+        "window_ms": 550,
+        "raf_callbacks": 58,
+        "canvas_draws": 174,
+        "canvas_mutated": true,
+        "runtime_blur_hits": 200,
+        "runtime_shadow_blur_hits": 0
+      },
+      "requires_visual_review": true,
+      "human_validated": false
+    },
+    {
+      "scene_id": "scn-04-clean-aesthetic-review",
+      "file": "scenes/scn-04-clean-aesthetic-review.html",
+      "automated_defect_count": 0,
+      "automated_passed": true,
+      "automated_findings": [],
+      "stillness_telemetry": {
+        "window_ms": 550,
+        "raf_callbacks": 0,
+        "canvas_draws": 0,
+        "canvas_mutated": false,
+        "runtime_blur_hits": 0,
+        "runtime_shadow_blur_hits": 0
+      },
+      "requires_visual_review": true,
+      "human_validated": false
+    }
+  ],
+  "page_errors": [],
+  "ownership_audit": null,
+  "artifacts": {
+    "report": "C:\\Users\\Admin\\OneDrive\\Desktop\\CIF SILDE\\.worktrees\\fusion-production-forensics\\tests\\fixtures\\rc13-seeded-defects\\qa\\forensics-report.json",
+    "micro_strips": {
+      "scn-01-canvas-and-clipping": {
+        "path": "qa/forensics/micro-strip-scn-01-canvas-and-clipping.png",
+        "abs_path": "C:\\Users\\Admin\\OneDrive\\Desktop\\CIF SILDE\\.worktrees\\fusion-production-forensics\\tests\\fixtures\\rc13-seeded-defects\\qa\\forensics\\micro-strip-scn-01-canvas-and-clipping.png",
+        "width": 1668,
+        "height": 333,
+        "frames": 4,
+        "header_height_px": 48,
+        "method": "pil_non_overlapping_header"
+      },
+      "scn-02-bleed-and-leak": {
+        "path": "qa/forensics/micro-strip-scn-02-bleed-and-leak.png",
+        "abs_path": "C:\\Users\\Admin\\OneDrive\\Desktop\\CIF SILDE\\.worktrees\\fusion-production-forensics\\tests\\fixtures\\rc13-seeded-defects\\qa\\forensics\\micro-strip-scn-02-bleed-and-leak.png",
+        "width": 1668,
+        "height": 333,
+        "frames": 4,
+        "header_height_px": 48,
+        "method": "pil_non_overlapping_header"
+      },
+      "scn-03-stillness-overlaps-assets": {
+        "path": "qa/forensics/micro-strip-scn-03-stillness-overlaps-assets.png",
+        "abs_path": "C:\\Users\\Admin\\OneDrive\\Desktop\\CIF SILDE\\.worktrees\\fusion-production-forensics\\tests\\fixtures\\rc13-seeded-defects\\qa\\forensics\\micro-strip-scn-03-stillness-overlaps-assets.png",
+        "width": 1668,
+        "height": 333,
+        "frames": 4,
+        "header_height_px": 48,
+        "method": "pil_non_overlapping_header"
+      },
+      "scn-04-clean-aesthetic-review": {
+        "path": "qa/forensics/micro-strip-scn-04-clean-aesthetic-review.png",
+        "abs_path": "C:\\Users\\Admin\\OneDrive\\Desktop\\CIF SILDE\\.worktrees\\fusion-production-forensics\\tests\\fixtures\\rc13-seeded-defects\\qa\\forensics\\micro-strip-scn-04-clean-aesthetic-review.png",
+        "width": 1668,
+        "height": 333,
+        "frames": 4,
+        "header_height_px": 48,
+        "method": "pil_non_overlapping_header"
+      }
+    },
+    "crops": {
+      "scn-01-canvas-and-clipping": {
+        "path": "qa/forensics/crop-scn-01-canvas-and-clipping.png",
+        "abs_path": "C:\\Users\\Admin\\OneDrive\\Desktop\\CIF SILDE\\.worktrees\\fusion-production-forensics\\tests\\fixtures\\rc13-seeded-defects\\qa\\forensics\\crop-scn-01-canvas-and-clipping.png",
+        "crop_box": [
+          320,
+          180,
+          1280,
+          720
+        ],
+        "width": 960,
+        "height": 540,
+        "native_scale": 1.0
+      },
+      "scn-02-bleed-and-leak": {
+        "path": "qa/forensics/crop-scn-02-bleed-and-leak.png",
+        "abs_path": "C:\\Users\\Admin\\OneDrive\\Desktop\\CIF SILDE\\.worktrees\\fusion-production-forensics\\tests\\fixtures\\rc13-seeded-defects\\qa\\forensics\\crop-scn-02-bleed-and-leak.png",
+        "crop_box": [
+          54,
+          0,
+          1014,
+          360
+        ],
+        "width": 960,
+        "height": 360,
+        "native_scale": 1.0
+      },
+      "scn-03-stillness-overlaps-assets": {
+        "path": "qa/forensics/crop-scn-03-stillness-overlaps-assets.png",
+        "abs_path": "C:\\Users\\Admin\\OneDrive\\Desktop\\CIF SILDE\\.worktrees\\fusion-production-forensics\\tests\\fixtures\\rc13-seeded-defects\\qa\\forensics\\crop-scn-03-stillness-overlaps-assets.png",
+        "crop_box": [
+          320,
+          180,
+          1280,
+          720
+        ],
+        "width": 960,
+        "height": 540,
+        "native_scale": 1.0
+      },
+      "scn-04-clean-aesthetic-review": {
+        "path": "qa/forensics/crop-scn-04-clean-aesthetic-review.png",
+        "abs_path": "C:\\Users\\Admin\\OneDrive\\Desktop\\CIF SILDE\\.worktrees\\fusion-production-forensics\\tests\\fixtures\\rc13-seeded-defects\\qa\\forensics\\crop-scn-04-clean-aesthetic-review.png",
+        "crop_box": [
+          320,
+          464,
+          1280,
+          824
+        ],
+        "width": 960,
+        "height": 360,
+        "native_scale": 1.0
+      }
+    }
+  }
+}

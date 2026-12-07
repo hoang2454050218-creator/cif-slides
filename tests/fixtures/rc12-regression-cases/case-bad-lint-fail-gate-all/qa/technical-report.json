@@ -1,0 +1,11 @@
+{
+  "hard_gates_passed": true,
+  "technical_score_50": 50,
+  "quality_contract": {
+    "issues_count": 0,
+    "issues": []
+  },
+  "scene_hashes": {
+    "scn-01-main": "0000stalehash"
+  }
+}

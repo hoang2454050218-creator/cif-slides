@@ -1,0 +1,15 @@
+{
+  "format": "PPTX_VISUAL_FIDELITY_WITH_EDITABLE_NOTES",
+  "file": "dist/campus-waste-pilot.pptx",
+  "slide_count": 3,
+  "editable_elements": [
+    "speaker_notes",
+    "slide_order"
+  ],
+  "rasterized_elements": [
+    "bespoke_typography",
+    "svg_charts",
+    "interactive_states"
+  ],
+  "honest_limitations": "Per Mandate Section 7.3, slides are rendered from verified 1600x900 PNG captures to preserve exact Vietnamese typography and bespoke layouts; interactive sliders and web animations remain static in PowerPoint while full Speaker Notes remain natively editable."
+}

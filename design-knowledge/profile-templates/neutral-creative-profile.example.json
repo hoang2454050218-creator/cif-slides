@@ -1,0 +1,10 @@
+{
+  "schema_version": "cif-personal-creative-dna/rc14-template",
+  "scope": "NEUTRAL_SAMPLE_TEMPLATE",
+  "profile_id": "default",
+  "learning_enabled": false,
+  "default_exploration_mode": "PROJECT_FIRST",
+  "note": "Neutral sample template shipped with CIF Slides. Copy into untracked .cif-local/profiles/default.json or use CIF Slide Studio to store private user preferences locally. Never commit personal taste into shared framework distribution.",
+  "preferences": [],
+  "session_history": []
+}

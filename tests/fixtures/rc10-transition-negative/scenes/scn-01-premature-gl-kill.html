@@ -1,0 +1,31 @@
+<section class="cif-scene" data-scene-id="scn-01-premature-gl-kill" style="background:#0A0D12;color:#F8FAFC;padding:84px;">
+  <h2 style="font-size:46px;line-height:1.2;">Mô phỏng hủy ngữ cảnh WebGL tại T=0ms</h2>
+  <div id="neg-gl-mount" style="width:900px;height:340px;"></div>
+  <script>
+    (function () {
+      var gl = null;
+      window.CIFDeck.registerScene("scn-01-premature-gl-kill", {
+        onEnter: function () {
+          var m = document.getElementById("neg-gl-mount");
+          if (m) {
+            m.innerHTML = '<canvas width="900" height="340" style="width:900px;height:340px;display:block;"></canvas>';
+            var c = m.querySelector("canvas");
+            gl = c.getContext("webgl") || c.getContext("experimental-webgl");
+            if (gl) {
+              gl.clearColor(0.05, 0.08, 0.14, 1.0);
+              gl.clear(gl.COLOR_BUFFER_BIT);
+            }
+          }
+        },
+        onLeaveStart: function () {
+          /* Bug replay: destroys WebGL at T=0ms while .is-leaving is still visible! */
+          if (gl) {
+            var ext = gl.getExtension("WEBGL_lose_context");
+            if (ext) ext.loseContext();
+            gl = null;
+          }
+        }
+      });
+    })();
+  </script>
+</section>

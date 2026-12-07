@@ -1,0 +1,18 @@
+{
+  "schema_version": "cif-representation-contract/rc12",
+  "project_id": "tuoi-nho-giot-good",
+  "scenes": [
+    {
+      "scene_id": "scn-01-main",
+      "phenomenon_represented": "Biến đổi định lượng chính của Hệ thống tưới nhỏ giọt nông nghiệp",
+      "representation_modality": "Biểu đồ SVG có đơn vị đo",
+      "viewer_takeaway": "Nhận diện ngay giá trị đầu vào và đầu ra theo đơn vị đo thực",
+      "escalation_justification": "Biểu đồ SVG tĩnh nhẹ phù hợp gói FAST 0 KB mà vẫn chính xác.",
+      "source_validity_status": "ILLUSTRATIVE_PARAMETRIC_MODEL",
+      "visual_encoding_map": {
+        "x_domain": "Áp suất vận hành (bar)",
+        "y_domain": "Lưu lượng tưới (L/h)"
+      }
+    }
+  ]
+}

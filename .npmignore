@@ -1,0 +1,22 @@
+# Exclude Research Archives, Private Customer Data & Video Bloat from Packages
+research/
+projects/
+exemplars/
+releases/*.zip
+releases/*.tgz
+design-knowledge/owner-profile/
+.cif-local/
+.tmp-*/
+tmp/
+.github/
+**/*.webm
+**/*.mp4
+**/*.blend
+**/*.blend1
+*nexquote*
+*vylt*
+OWNER_ACCEPTANCE_HUB.html
+PHASE1_HANDOFF.html
+STAGE_TRANSFER_HANDOFF.html
+MASTERING_SHOWCASE.html
+FINAL_REVIEW_HUB.html

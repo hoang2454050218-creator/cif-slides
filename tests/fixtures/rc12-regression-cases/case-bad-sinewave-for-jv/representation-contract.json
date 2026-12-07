@@ -1,0 +1,18 @@
+{
+  "schema_version": "cif-representation-contract/rc12",
+  "project_id": "jv-bad-sine",
+  "scenes": [
+    {
+      "scene_id": "scn-01-main",
+      "phenomenon_represented": "Đường cong phân cực điện áp - mật độ dòng điện J-V của tế bào nhiên liệu",
+      "representation_modality": "Đồ thị đường cong phân cực J-V",
+      "viewer_takeaway": "Thấy ba vùng tổn thất kích hoạt, ohmic và khuếch tán khi mật độ dòng tăng",
+      "escalation_justification": "Đường đặc tính trực tiếp thể hiện quan hệ V và mA/cm² rõ hơn lời mô tả.",
+      "source_validity_status": "ILLUSTRATIVE_PARAMETRIC_MODEL",
+      "visual_encoding_map": {
+        "x_domain": "Mật độ dòng điện (mA/cm²)",
+        "y_domain": "Điện áp tế bào (V)"
+      }
+    }
+  ]
+}

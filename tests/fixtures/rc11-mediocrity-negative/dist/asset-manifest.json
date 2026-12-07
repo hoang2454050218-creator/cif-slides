@@ -1,0 +1,189 @@
+{
+  "schema_version": "cif-asset-manifest/v0.1",
+  "project_id": "rc11-mediocrity-negative",
+  "built_at": "2026-12-03T06:56:47.746Z",
+  "outputs": {
+    "web_entry": "index.html",
+    "web_sha256": "4e06b8d8cc2291f5c7c1ea5362db811c95a8ed8e40a53d00ef6c3fb2ecd5efc5",
+    "offline_bundle": "dist/rc11-mediocrity-negative-offline.html",
+    "offline_size_kb": 717.2,
+    "offline_sha256": "b38c10c1a98c43e75e4e6204e77a72242dfbdf720227188e1e42cd46787ec863",
+    "speaker_notes": "dist/rc11-mediocrity-negative-speaker-notes.md"
+  },
+  "embedded_fonts": [
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-vietnamese-300-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-ext-300-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-300-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-vietnamese-400-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-ext-400-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-400-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-vietnamese-400-italic.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-ext-400-italic.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-400-italic.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-vietnamese-500-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-ext-500-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-500-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-vietnamese-600-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-ext-600-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-600-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-vietnamese-700-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-ext-700-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-700-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-vietnamese-800-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-ext-800-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-800-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "jetbrains-mono",
+      "file": "jetbrains-mono-vietnamese-400-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "jetbrains-mono",
+      "file": "jetbrains-mono-latin-ext-400-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "jetbrains-mono",
+      "file": "jetbrains-mono-latin-400-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "jetbrains-mono",
+      "file": "jetbrains-mono-vietnamese-500-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "jetbrains-mono",
+      "file": "jetbrains-mono-latin-ext-500-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "jetbrains-mono",
+      "file": "jetbrains-mono-latin-500-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "jetbrains-mono",
+      "file": "jetbrains-mono-vietnamese-700-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "jetbrains-mono",
+      "file": "jetbrains-mono-latin-ext-700-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "jetbrains-mono",
+      "file": "jetbrains-mono-latin-700-normal.woff2",
+      "license": "SIL OFL-1.1"
+    }
+  ],
+  "embedded_media_assets": [],
+  "asset_provenance_file": null,
+  "scene_hashes": [
+    {
+      "scene_id": "s1",
+      "sha256": "56d5bd4cd120e05db76ad05b659226c127be2d96024e0608775f6aed9d187896"
+    },
+    {
+      "scene_id": "s2",
+      "sha256": "836bcaf07ff25e987c1ad518d469c3eb7b0bc9dc8af8f828002347749e7608e3"
+    },
+    {
+      "scene_id": "s3",
+      "sha256": "0826d59613e2619ba7ff7477f42cd25970d172c430a67f862def59e3d64bea50"
+    },
+    {
+      "scene_id": "s4",
+      "sha256": "bae93e0db8bee3cccb875eb4c2353670b949771f9e0f9b291776f11e3af76b19"
+    },
+    {
+      "scene_id": "s5",
+      "sha256": "177e1f190914654738e4f9d882b1de1ff490030810851494a237053326e01534"
+    }
+  ]
+}

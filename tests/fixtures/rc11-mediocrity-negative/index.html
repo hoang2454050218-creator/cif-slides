@@ -1,0 +1,4523 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fixture Kiểm Thử Lỗi Tầm Thường RC.11</title>
+  <meta name="generator" content="CIF Slides v0.1.0 (Web Build)" />
+  <style id="cif-fonts">
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 300;
+  font-display: block;
+  src: url('../../../runtime/fonts/be-vietnam-pro/be-vietnam-pro-vietnamese-300-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 300;
+  font-display: block;
+  src: url('../../../runtime/fonts/be-vietnam-pro/be-vietnam-pro-latin-ext-300-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 300;
+  font-display: block;
+  src: url('../../../runtime/fonts/be-vietnam-pro/be-vietnam-pro-latin-300-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../runtime/fonts/be-vietnam-pro/be-vietnam-pro-vietnamese-400-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../runtime/fonts/be-vietnam-pro/be-vietnam-pro-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../runtime/fonts/be-vietnam-pro/be-vietnam-pro-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../runtime/fonts/be-vietnam-pro/be-vietnam-pro-vietnamese-400-italic.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../runtime/fonts/be-vietnam-pro/be-vietnam-pro-latin-ext-400-italic.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../runtime/fonts/be-vietnam-pro/be-vietnam-pro-latin-400-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('../../../runtime/fonts/be-vietnam-pro/be-vietnam-pro-vietnamese-500-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('../../../runtime/fonts/be-vietnam-pro/be-vietnam-pro-latin-ext-500-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('../../../runtime/fonts/be-vietnam-pro/be-vietnam-pro-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url('../../../runtime/fonts/be-vietnam-pro/be-vietnam-pro-vietnamese-600-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url('../../../runtime/fonts/be-vietnam-pro/be-vietnam-pro-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url('../../../runtime/fonts/be-vietnam-pro/be-vietnam-pro-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('../../../runtime/fonts/be-vietnam-pro/be-vietnam-pro-vietnamese-700-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('../../../runtime/fonts/be-vietnam-pro/be-vietnam-pro-latin-ext-700-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('../../../runtime/fonts/be-vietnam-pro/be-vietnam-pro-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url('../../../runtime/fonts/be-vietnam-pro/be-vietnam-pro-vietnamese-800-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url('../../../runtime/fonts/be-vietnam-pro/be-vietnam-pro-latin-ext-800-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url('../../../runtime/fonts/be-vietnam-pro/be-vietnam-pro-latin-800-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../runtime/fonts/jetbrains-mono/jetbrains-mono-vietnamese-400-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../runtime/fonts/jetbrains-mono/jetbrains-mono-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../runtime/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('../../../runtime/fonts/jetbrains-mono/jetbrains-mono-vietnamese-500-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('../../../runtime/fonts/jetbrains-mono/jetbrains-mono-latin-ext-500-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('../../../runtime/fonts/jetbrains-mono/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('../../../runtime/fonts/jetbrains-mono/jetbrains-mono-vietnamese-700-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('../../../runtime/fonts/jetbrains-mono/jetbrains-mono-latin-ext-700-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('../../../runtime/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+  </style>
+  <style id="cif-runtime-styles">
+/* ==========================================================================
+   CIF Slides — Portable Presentation Runtime Stylesheet (v0.1)
+   1600 x 900 Logical Stage | Vietnamese-First Typography | Print & Reader Ready
+   ========================================================================== */
+
+:root {
+  --cif-stage-w: 1600;
+  --cif-stage-h: 900;
+  --cif-stage-scale: 1;
+
+  /* Default Semantic Design Tokens (Overridden per project by tokens.css) */
+  --cif-canvas: #F8F7F3;
+  --cif-surface: #FFFFFF;
+  --cif-surface-elevated: #F0EEE8;
+  --cif-text-primary: #141619;
+  --cif-text-secondary: #3E434C;
+  --cif-text-muted: #68707D;
+  --cif-accent: #184E77;
+  --cif-accent-secondary: #B5542D;
+  --cif-border: #D9D5CA;
+  --cif-positive: #1B6B46;
+  --cif-negative: #A62626;
+  --cif-warning: #99620C;
+  --cif-data-1: #184E77;
+  --cif-data-2: #B5542D;
+  --cif-data-3: #2A7B6F;
+  --cif-data-4: #6D597A;
+  --cif-data-5: #8C6D1F;
+  --cif-overlay: rgba(20, 22, 25, 0.72);
+  --cif-focus: #1D6FA5;
+
+  /* Vietnamese-Safe Typography Defaults (ADR-002) */
+  --cif-font-display: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cif-font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cif-font-serif: "Lora", "Noto Serif", Georgia, serif;
+  --cif-font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --cif-lh-display: 1.22;
+  --cif-lh-heading: 1.28;
+  --cif-lh-body: 1.56;
+  --cif-safe-x: 84px;
+  --cif-safe-y: 68px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #0D0F12;
+  color: var(--cif-text-primary);
+  font-family: var(--cif-font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+
+body.cif-deck-body {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Viewport Stage Wrapper */
+.cif-viewport {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cif-stage {
+  width: calc(var(--cif-stage-w) * 1px);
+  height: calc(var(--cif-stage-h) * 1px);
+  position: relative;
+  transform: scale(var(--cif-stage-scale));
+  transform-origin: center center;
+  background: var(--cif-canvas);
+  color: var(--cif-text-primary);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Individual Scene Canvas */
+.cif-scene {
+  position: absolute;
+  inset: 0;
+  width: 1600px;
+  height: 900px;
+  background: var(--cif-canvas);
+  color: var(--cif-text-primary);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--cif-safe-y) var(--cif-safe-x);
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.cif-scene.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.cif-scene.is-bleed {
+  padding: 0;
+}
+
+/* ==========================================================================
+   Creative Recovery v0.1-rc.2 — Image-Led, Monumental, FT Boxless & Bento
+   ========================================================================== */
+
+.cif-bleed-bg {
+  position: absolute;
+  inset: 0;
+  width: 1600px;
+  height: 900px;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cif-scrim-left {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(10, 14, 20, 0.90) 0%, rgba(10, 14, 20, 0.74) 46%, rgba(10, 14, 20, 0.22) 100%);
+}
+
+.cif-scrim-bottom {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(0deg, rgba(10, 14, 20, 0.92) 0%, rgba(10, 14, 20, 0.56) 48%, rgba(10, 14, 20, 0.18) 100%);
+}
+
+.cif-scrim-warm {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(22, 14, 11, 0.93) 0%, rgba(22, 14, 11, 0.76) 50%, rgba(22, 14, 11, 0.24) 100%);
+}
+
+.cif-layer-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--cif-safe-y) var(--cif-safe-x);
+}
+
+/* Edge-Bleed Split Layouts (Pentagram / Ordinary People) */
+.cif-split-bleed-right {
+  display: grid;
+  grid-template-columns: 6.2fr 5.8fr;
+  width: 1600px;
+  height: 900px;
+}
+
+.cif-split-bleed-left {
+  display: grid;
+  grid-template-columns: 5.8fr 6.2fr;
+  width: 1600px;
+  height: 900px;
+}
+
+.cif-bleed-pad {
+  padding: 72px 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cif-bleed-media {
+  position: relative;
+  width: 100%;
+  height: 900px;
+  overflow: hidden;
+}
+
+.cif-bleed-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Extreme Typographic Scale Contrast (Apple Keynote / Monograph) */
+.cif-display-xl {
+  font-family: var(--cif-font-display);
+  font-size: 74px;
+  font-weight: 700;
+  line-height: 1.17;
+  letter-spacing: -0.022em;
+  margin: 0 0 22px 0;
+  padding-top: 0.06em;
+  overflow: visible;
+}
+
+.cif-monument-stat {
+  font-family: var(--cif-font-display);
+  font-size: 132px;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums lining-nums;
+  margin: 0;
+  overflow: visible;
+}
+
+/* Financial Times Boxless Editorial Header Rule */
+.cif-ft-kicker {
+  width: 68px;
+  height: 4px;
+  background: var(--cif-accent);
+  margin-bottom: 16px;
+}
+
+/* Asymmetric Bento Grid (Non-Uniform Hierarchy) */
+.cif-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(150px, auto);
+  gap: 22px;
+}
+
+.cif-bento-cell {
+  background: var(--cif-surface);
+  border: 1px solid var(--cif-border);
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Web-Native Progressive Step Disclosure */
+.cif-scene [data-step] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.cif-scene [data-step].is-step-visible,
+body.cif-all-steps .cif-scene [data-step],
+body.cif-reader-mode .cif-scene [data-step] {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  pointer-events: auto !important;
+}
+
+@media print {
+  .cif-scene [data-step] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Vietnamese Typography Hierarchy — Diacritic Clipping Protected */
+.cif-eyebrow {
+  font-family: var(--cif-font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cif-accent);
+  line-height: 1.45;
+  margin: 0 0 14px 0;
+}
+
+.cif-display {
+  font-family: var(--cif-font-display);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: var(--cif-lh-display);
+  letter-spacing: -0.018em;
+  margin: 0 0 22px 0;
+  padding-top: 0.06em; /* Guard room for Vietnamese stacked uppercase tones */
+  overflow: visible;
+  text-wrap: balance;
+}
+
+.cif-h1 {
+  font-family: var(--cif-font-display);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: var(--cif-lh-display);
+  letter-spacing: -0.014em;
+  margin: 0 0 18px 0;
+  padding-top: 0.05em;
+  overflow: visible;
+  text-wrap: balance;
+}
+
+.cif-h2 {
+  font-family: var(--cif-font-display);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: var(--cif-lh-heading);
+  letter-spacing: -0.008em;
+  margin: 0 0 12px 0;
+  overflow: visible;
+}
+
+.cif-h3 {
+  font-family: var(--cif-font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 8px 0;
+}
+
+.cif-lead {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--cif-text-secondary);
+  margin: 0 0 24px 0;
+  max-width: 58ch;
+}
+
+.cif-body {
+  font-size: 19px;
+  line-height: var(--cif-lh-body);
+  color: var(--cif-text-secondary);
+  margin: 0;
+}
+
+.cif-caption, .cif-footnote {
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--cif-text-muted);
+}
+
+.cif-serif {
+  font-family: var(--cif-font-serif);
+}
+
+.cif-num, [data-tabular] {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Structural Header & Footer Bars Inside Scene */
+.cif-scene-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.cif-scene-header > .cif-caption {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cif-scene-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cif-border);
+  font-size: 14px;
+  color: var(--cif-text-muted);
+}
+
+/* Layout Primitives (Editorial, Non-Slop) */
+.cif-grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.cif-split-5-7 {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 48px;
+  align-items: stretch;
+}
+
+.cif-split-7-5 {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 48px;
+  align-items: stretch;
+}
+
+.cif-split-6-6 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  align-items: stretch;
+}
+
+.cif-panel {
+  background: var(--cif-surface);
+  border: 1px solid var(--cif-border);
+  padding: 28px 32px;
+}
+
+.cif-panel-elevated {
+  background: var(--cif-surface-elevated);
+  border: 1px solid var(--cif-border);
+  padding: 28px 32px;
+}
+
+/* Hero Metric Anatomy (Mandate 4.3) */
+.cif-metric-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cif-metric-value {
+  font-family: var(--cif-font-display);
+  font-size: 62px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--cif-text-primary);
+}
+
+.cif-metric-unit {
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--cif-accent);
+  margin-left: 6px;
+}
+
+.cif-metric-context {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--cif-text-primary);
+}
+
+.cif-metric-delta {
+  font-family: var(--cif-font-mono);
+  font-size: 14px;
+  color: var(--cif-text-muted);
+}
+
+/* Clean Data Tables */
+.cif-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+}
+
+.cif-table th {
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cif-text-muted);
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--cif-text-primary);
+}
+
+.cif-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--cif-border);
+  color: var(--cif-text-secondary);
+  vertical-align: top;
+}
+
+.cif-table th.is-num, .cif-table td.is-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Motion Choreography */
+.cif-scene [data-animate] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cif-scene.is-active [data-animate] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cif-scene.is-active [data-animate="1"] { transition-delay: 40ms; }
+.cif-scene.is-active [data-animate="2"] { transition-delay: 110ms; }
+.cif-scene.is-active [data-animate="3"] { transition-delay: 180ms; }
+.cif-scene.is-active [data-animate="4"] { transition-delay: 250ms; }
+
+/* Reduced Motion Enforcement */
+@media (prefers-reduced-motion: reduce) {
+  .cif-scene, .cif-scene [data-animate], .cif-scene [data-step] {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+}
+
+body.cif-reduced-motion .cif-scene,
+body.cif-reduced-motion .cif-scene [data-animate],
+body.cif-reduced-motion .cif-scene [data-step] {
+  transition: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* Focus Accessibility */
+:focus-visible {
+  outline: 3px solid var(--cif-focus);
+  outline-offset: 3px;
+}
+
+/* Runtime Chrome: Strict 4-State Audience Mode (hidden) vs Presenter Mode (visible)
+   + Director Review Workspace (?mode=review / V) + Dual-Window Presenter Console (?role=presenter-console / W) */
+.cif-scene.cif-beat-settled [data-step],
+.cif-scene.cif-beat-settled [data-animate] {
+  transition: none !important;
+}
+
+.cif-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.14);
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.cif-progress-bar {
+  height: 100%;
+  background: var(--cif-accent);
+  width: 0%;
+  transition: width 220ms ease;
+}
+
+.cif-dock {
+  position: fixed;
+  right: 14px;
+  bottom: 12px;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  background: rgba(11, 16, 24, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  border-radius: 7px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  color: #F8FAFC;
+  font-family: var(--cif-font-mono);
+  font-size: 11.5px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 8px, 0) scale(min(1, var(--cif-stage-scale, 1)));
+  transform-origin: bottom right;
+  transition: opacity 150ms ease, transform 160ms ease;
+}
+
+/* Audience Mode: 100% removed from rendering, hit-testing, and focus order (zero ghost chrome) */
+body[data-chrome-state="hidden"] .cif-dock,
+body[data-chrome-state="hidden"] .cif-progress-track,
+body.cif-hide-chrome .cif-dock,
+body.cif-hide-chrome .cif-progress-track,
+body[data-cif-mode="review"] .cif-dock,
+body:not([data-cif-mode="review"]) .cif-review-bar,
+body:not([data-cif-mode="review"]) .cif-review-rail,
+body:not([data-cif-mode="review"]) .cif-review-bottom,
+.cif-dock[hidden],
+.cif-progress-track[hidden] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+body[data-chrome-state="showing"] .cif-dock,
+body[data-chrome-state="hiding"] .cif-dock {
+  display: flex;
+  visibility: visible;
+  opacity: 0;
+  pointer-events: none;
+}
+
+body[data-chrome-state="showing"] .cif-progress-track,
+body[data-chrome-state="hiding"] .cif-progress-track {
+  display: block;
+  visibility: visible;
+  opacity: 0;
+  pointer-events: none;
+}
+
+body[data-chrome-state="visible"]:not([data-cif-mode="review"]) .cif-dock {
+  display: flex;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(min(1, var(--cif-stage-scale, 1)));
+}
+
+body[data-chrome-state="visible"] .cif-progress-track {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.cif-dock button {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #F3F4F6;
+  padding: 3px 7px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 11.5px;
+  line-height: 1.25;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cif-dock button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.cif-dock button[aria-pressed="true"] {
+  background: #2563EB;
+  border-color: #60A5FA;
+  color: #FFFFFF;
+}
+
+.cif-dock button[data-next-intent="SNAP_COMPLETE"] {
+  background: rgba(245, 158, 11, 0.24);
+  border-color: rgba(251, 191, 36, 0.65);
+  color: #FDE68A;
+}
+
+.cif-counter {
+  padding: 0 4px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cif-beat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(148, 163, 184, 0.14);
+  color: #E2E8F0;
+  white-space: nowrap;
+}
+.cif-beat-pill[data-beat-state="PLAYING"] {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #FCD34D;
+}
+.cif-beat-pill[data-beat-state="HOLDING"],
+.cif-beat-pill[data-beat-state="COMPLETED"],
+.cif-beat-pill[data-beat-state="READY"] {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.5);
+  color: #6EE7B7;
+}
+.cif-beat-pill[data-beat-state="PAUSED"] {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #BAE6FD;
+}
+.cif-beat-pill[data-beat-state="EXITING"] {
+  background: rgba(167, 139, 250, 0.18);
+  border-color: rgba(167, 139, 250, 0.5);
+  color: #DDD6FE;
+}
+.cif-beat-pill[data-beat-state="FAILED"] {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(248, 113, 113, 0.6);
+  color: #FCA5A5;
+}
+
+/* Director Review Workspace (?mode=review or 'V') */
+body[data-cif-mode="review"] {
+  background: #070B12;
+}
+body[data-cif-mode="review"] .cif-viewport {
+  position: fixed;
+  top: 46px;
+  left: 256px;
+  right: 0;
+  bottom: 108px;
+  width: auto;
+  height: auto;
+  background: #05080E;
+  padding: 10px;
+}
+.cif-review-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 46px;
+  z-index: 55;
+  background: #0B111C;
+  border-bottom: 1px solid #1E293B;
+  color: #F1F5F9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  gap: 10px;
+  font-family: var(--cif-font-mono);
+  font-size: 12px;
+}
+.cif-review-rail {
+  position: fixed;
+  top: 46px;
+  left: 0;
+  bottom: 108px;
+  width: 256px;
+  z-index: 54;
+  background: #0D1420;
+  border-right: 1px solid #1E293B;
+  color: #E2E8F0;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--cif-font-body, system-ui, sans-serif);
+}
+.cif-rv-scene-btn {
+  text-align: left;
+  background: #131C2B;
+  border: 1px solid #243247;
+  color: #E2E8F0;
+  padding: 7px 9px;
+  border-radius: 5px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.cif-rv-scene-btn.is-active {
+  border-color: #38BDF8;
+  background: rgba(56, 189, 248, 0.14);
+  color: #FFFFFF;
+}
+.cif-review-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 108px;
+  z-index: 55;
+  background: #0B111C;
+  border-top: 1px solid #1E293B;
+  color: #F1F5F9;
+  padding: 8px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--cif-font-mono);
+  font-size: 11.5px;
+}
+.cif-review-bottom button,
+.cif-review-bar button {
+  background: #172234;
+  border: 1px solid #2D3F59;
+  color: #F1F5F9;
+  padding: 4px 9px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.cif-review-bottom button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.cif-rv-beats-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+}
+.cif-rv-beat-chip {
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid #2D3F59;
+  background: #111A28;
+  color: #CBD5E1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cif-rv-beat-chip.is-active {
+  border-color: #34D399;
+  background: rgba(52, 211, 153, 0.16);
+  color: #ECFDF5;
+}
+
+/* Dual-Window Standalone Presenter Console (?role=presenter-console) — v0.9 Speaker Cockpit */
+body[data-cif-preview="1"] .cif-dock,
+body[data-cif-preview="1"] .cif-progress-track,
+body[data-cif-preview="1"] .cif-review-bar,
+body[data-cif-preview="1"] .cif-review-rail,
+body[data-cif-preview="1"] .cif-review-bottom,
+body[data-cif-preview="1"] .cif-console-root {
+  display: none !important;
+}
+body[data-cif-preview="1"],
+body[data-cif-preview="1"] .cif-viewport,
+body[data-cif-preview="1"] .cif-stage {
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+body[data-cif-role="presenter-console"] {
+  background: #080C14;
+  overflow: auto;
+}
+body[data-cif-role="presenter-console"] .cif-viewport,
+body[data-cif-role="presenter-console"] .cif-dock,
+body[data-cif-role="presenter-console"] .cif-progress-track,
+body[data-cif-role="presenter-console"] .cif-review-bar,
+body[data-cif-role="presenter-console"] .cif-review-rail,
+body[data-cif-role="presenter-console"] .cif-review-bottom {
+  display: none !important;
+}
+.cif-console-root {
+  display: none;
+  min-height: 100vh;
+  padding: 22px 28px 28px;
+  max-width: 1480px;
+  margin: 0 auto;
+  color: #F8FAFC;
+  font-family: var(--cif-font-body, system-ui, sans-serif);
+}
+body[data-cif-role="presenter-console"] .cif-console-root {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.cif-console-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #1E293B;
+}
+.cif-console-previews {
+  display: grid;
+  grid-template-columns: 1.42fr 0.98fr;
+  gap: 18px;
+  align-items: start;
+}
+.cif-console-preview-card {
+  background: #0E1523;
+  border: 1px solid #24334D;
+  border-radius: 10px;
+  padding: 12px 14px 14px;
+}
+.cif-console-preview-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #94A3B8;
+  margin-bottom: 8px;
+}
+.cif-console-frame-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #05080F;
+  border: 1px solid #2A3B57;
+}
+.cif-console-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  pointer-events: none;
+}
+.cif-console-end-mask {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 12, 20, 0.86);
+  color: #CBD5E1;
+  font-size: 16px;
+  font-weight: 600;
+}
+.cif-console-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 18px;
+}
+.cif-console-card {
+  background: #101826;
+  border: 1px solid #223148;
+  border-radius: 10px;
+  padding: 20px 22px;
+}
+.cif-console-card button {
+  background: #18253A;
+  border: 1px solid #324766;
+  color: #F8FAFC;
+  padding: 10px 16px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cif-console-card button:hover {
+  background: #223451;
+}
+.cif-console-card button[data-cs-act="next"] {
+  background: #2563EB;
+  border-color: #60A5FA;
+  color: #FFFFFF;
+  padding: 10px 22px;
+  font-size: 15.5px;
+}
+.cif-rv-pin-panel {
+  position: fixed;
+  top: 54px;
+  right: 16px;
+  width: 360px;
+  z-index: 58;
+  background: #0F1726;
+  border: 1px solid #334868;
+  border-radius: 8px;
+  padding: 14px 16px;
+  color: #F1F5F9;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  display: none;
+  font-family: var(--cif-font-body, system-ui, sans-serif);
+}
+.cif-rv-pin-panel.is-open {
+  display: block;
+}
+
+/* Overview Modal (G) */
+.cif-overview {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(12, 14, 18, 0.94);
+  color: #F8FAFC;
+  padding: 40px 48px;
+  overflow-y: auto;
+  display: none;
+}
+
+.cif-overview.is-open {
+  display: block;
+}
+
+.cif-overview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 16px;
+}
+
+.cif-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+}
+
+.cif-overview-card {
+  background: #181C23;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 18px 20px;
+  text-align: left;
+  color: #F8FAFC;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cif-overview-card.is-current {
+  border-color: #60A5FA;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.35);
+}
+
+.cif-overview-meta {
+  font-family: var(--cif-font-mono);
+  font-size: 11px;
+  color: #94A3B8;
+  text-transform: uppercase;
+}
+
+/* Speaker Notes Drawer (N) */
+.cif-notes-drawer {
+  position: fixed;
+  left: 20px;
+  bottom: 16px;
+  width: min(560px, calc(100vw - 260px));
+  max-height: 42vh;
+  z-index: 50;
+  background: rgba(15, 18, 24, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  color: #F1F5F9;
+  padding: 18px 22px;
+  overflow-y: auto;
+  display: none;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+.cif-notes-drawer.is-open {
+  display: block;
+}
+
+.cif-notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--cif-font-mono);
+  font-size: 12px;
+  color: #93C5FD;
+  margin-bottom: 10px;
+}
+
+.cif-notes-body {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #E2E8F0;
+  margin: 0 0 10px 0;
+  white-space: pre-line;
+}
+
+.cif-notes-sources {
+  font-size: 12px;
+  color: #94A3B8;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 8px;
+}
+
+/* Reader Mode (Mobile < 760px or Manual Toggle D) */
+body.cif-reader-mode {
+  overflow-y: auto;
+  height: auto;
+  min-height: 100vh;
+  display: block;
+  background: #16191E;
+}
+
+body.cif-reader-mode .cif-viewport {
+  height: auto;
+  overflow: visible;
+  display: block;
+  padding: 24px 12px 84px;
+}
+
+body.cif-reader-mode .cif-stage {
+  width: 100%;
+  max-width: 1040px;
+  height: auto;
+  transform: none !important;
+  margin: 0 auto;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+body.cif-reader-mode .cif-scene {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 480px;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  padding: 32px 24px;
+}
+
+body.cif-reader-mode .cif-display { font-size: 36px; }
+body.cif-reader-mode .cif-h1 { font-size: 28px; }
+body.cif-reader-mode .cif-split-5-7,
+body.cif-reader-mode .cif-split-7-5,
+body.cif-reader-mode .cif-split-6-6 {
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+/* Crisp Print / PDF Export */
+@page {
+  size: 16in 9in;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    width: 16in;
+    height: auto;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cif-dock, .cif-progress-track, .cif-overview, .cif-notes-drawer,
+  .cif-review-bar, .cif-review-rail, .cif-review-bottom, .cif-console-root {
+    display: none !important;
+  }
+  .cif-viewport, .cif-stage {
+    width: 16in !important;
+    height: auto !important;
+    transform: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+  .cif-scene {
+    position: relative !important;
+    width: 16in !important;
+    height: 9in !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    page-break-after: always;
+    break-after: page;
+  }
+}
+
+/* ==========================================================================
+   Best-of-Breed Motion Standards, WAAPI Shared-Element Morph & 3D Labels
+   Adapted from open-slide (MIT @ 69e72aa), web-design-studio (MIT @ 674f211),
+   and Moh4696/open-3d-skills (MIT @ 53beb89)
+   ========================================================================== */
+:root {
+  --cif-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --cif-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --cif-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.cif-morph-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  overflow: hidden;
+}
+
+.cif-morph-hidden {
+  visibility: hidden !important;
+}
+
+/* Pinned 2-column 3D leader-line labels (Moh4696/open-3d-skills MIT) */
+.cif-3d-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+.cif-3d-labels .label {
+  font-family: var(--cif-font-body);
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--cif-text-primary);
+  padding: 2px 4px;
+  transition: opacity 180ms var(--cif-ease-out), color 180ms var(--cif-ease-out);
+}
+.cif-3d-labels .label b {
+  display: block;
+  font-weight: 700;
+  font-size: 15px;
+}
+.cif-3d-labels .label span {
+  display: block;
+  font-size: 13px;
+  color: var(--cif-text-secondary);
+}
+.cif-3d-labels .label.focus b {
+  color: var(--cif-accent);
+}
+.cif-3d-labels .leader {
+  fill: none;
+  stroke: rgba(15, 23, 42, 0.38);
+  stroke-width: 1.25;
+  transition: stroke 180ms var(--cif-ease-out), stroke-width 180ms var(--cif-ease-out);
+}
+.cif-3d-labels .leader.focus {
+  stroke: var(--cif-accent);
+  stroke-width: 2.2;
+}
+
+/* ==========================================================================
+   CIF Slides v0.7 — Zero-Flash Scene Transitions, Lifecycle, Dock Scaling
+   & Scoped RC.7 Non-Cloning Composition Grammar
+   ========================================================================== */
+.cif-scene.is-leaving {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: none;
+  z-index: 1;
+  transition: none !important;
+}
+.cif-scene.is-leaving.is-leaving-fade {
+  animation: cifLeaveCrossfade 320ms var(--cif-ease-out) both;
+}
+
+.cif-scene.is-entering-crossfade {
+  animation: cifEnterCrossfade 320ms var(--cif-ease-out) both;
+}
+.cif-scene.is-entering-chapter-wipe {
+  animation: cifEnterChapterWipe 480ms var(--cif-ease-in-out) both;
+  box-shadow: -28px 0 56px rgba(0, 0, 0, 0.42);
+}
+.cif-scene.is-entering-depth-zoom {
+  animation: cifEnterDepthZoom 420ms var(--cif-ease-out) both;
+}
+.cif-scene.is-entering-cut {
+  animation: none !important;
+}
+
+@keyframes cifLeaveCrossfade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes cifEnterCrossfade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes cifEnterChapterWipe {
+  from { opacity: 1; clip-path: inset(0 0 0 100%); }
+  to { opacity: 1; clip-path: inset(0 0 0 0%); }
+}
+@keyframes cifEnterDepthZoom {
+  from { opacity: 0; transform: scale(1.032); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ==========================================================================
+   CIF Slides v1.0 (RC.10) — Persistent Spatial World Stage & Frameless Acts
+   ========================================================================== */
+.cif-world,
+[data-cif-world] {
+  position: absolute;
+  inset: 0;
+  width: 1600px;
+  height: 900px;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: background-color 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cif-world-camera,
+[data-cif-world-camera] {
+  position: absolute;
+  inset: 0;
+  width: 1600px;
+  height: 900px;
+  transform-origin: center center;
+  transition: transform 820ms cubic-bezier(0.22, 1, 0.36, 1), opacity 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.cif-scene:not(.is-active):not(.is-leaving) {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: none !important;
+}
+
+body.cif-reduced-motion .cif-scene,
+body.cif-reduced-motion .cif-scene *,
+body.cif-reduced-motion .cif-world,
+body.cif-reduced-motion [data-cif-world],
+body.cif-reduced-motion [data-cif-world] *,
+body.cif-all-steps .cif-scene,
+body.cif-all-steps .cif-scene *,
+body.cif-all-steps [data-cif-world],
+body.cif-all-steps [data-cif-world] * {
+  transition: none !important;
+  animation-duration: 0.001ms !important;
+}
+.cif-world.cif-world-instant,
+.cif-world.cif-world-instant *,
+.cif-world.cif-world-instant .cif-world-camera,
+.cif-world.cif-world-instant [data-cif-world-camera] {
+  transition: none !important;
+}
+
+.cif-scene.cif-scene--frameless,
+.cif-scene.cif-scene--world-act {
+  background: transparent;
+  padding: 0;
+  display: block;
+}
+
+.cif-world-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.cif-optical-display {
+  margin-left: -0.03em;
+  text-wrap: balance;
+}
+
+.cif-phrase {
+  display: inline-block;
+}
+
+body.cif-motion-paused .cif-scene,
+body.cif-motion-paused .cif-scene * {
+  animation-play-state: paused !important;
+}
+
+/* Proportional non-obstructing Presenter Dock at smaller viewports (1024x576+) */
+.cif-dock.is-collapsed button:not([data-act="collapse-dock"]):not([data-act="prev"]):not([data-act="next"]):not([data-act="hide-chrome"]),
+.cif-dock.is-collapsed .cif-counter-beat,
+.cif-dock.is-collapsed .cif-dock-secondary {
+  display: none;
+}
+
+/* Scoped RC.7, RC.8, RC.9, RC.10 & RC.11 Defaults (Zero impact on RC.1–RC.6 legacy pixel locks!) */
+body[data-cif-contract="rc7"] .cif-eyebrow,
+body[data-cif-contract="rc8"] .cif-eyebrow,
+body[data-cif-contract="rc9"] .cif-eyebrow,
+body[data-cif-contract="rc10"] .cif-eyebrow,
+body[data-cif-contract="rc11"] .cif-eyebrow {
+  font-size: 20px;
+  letter-spacing: 0.06em;
+}
+body[data-cif-contract="rc7"] .cif-body,
+body[data-cif-contract="rc8"] .cif-body,
+body[data-cif-contract="rc9"] .cif-body,
+body[data-cif-contract="rc10"] .cif-body {
+  font-size: 26px;
+  line-height: 1.48;
+}
+body[data-cif-contract="rc7"] .cif-lead,
+body[data-cif-contract="rc8"] .cif-lead,
+body[data-cif-contract="rc9"] .cif-lead,
+body[data-cif-contract="rc10"] .cif-lead {
+  font-size: 28px;
+  line-height: 1.46;
+}
+body[data-cif-contract="rc7"] .cif-caption,
+body[data-cif-contract="rc7"] .cif-footnote,
+body[data-cif-contract="rc8"] .cif-caption,
+body[data-cif-contract="rc8"] .cif-footnote,
+body[data-cif-contract="rc9"] .cif-caption,
+body[data-cif-contract="rc9"] .cif-footnote,
+body[data-cif-contract="rc10"] .cif-caption,
+body[data-cif-contract="rc10"] .cif-footnote {
+  font-size: 16px;
+}
+
+/* RC.7 Non-Cloning Composition Grammar Primitives */
+.cif-comp-rail {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 52px;
+  width: 100%;
+  height: 100%;
+  align-items: stretch;
+}
+.cif-comp-rail-aside {
+  border-right: 1px solid var(--cif-border);
+  padding-right: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.cif-comp-plinth {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 28px;
+  width: 100%;
+  height: 100%;
+}
+.cif-comp-chapter {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 110px;
+  height: 100%;
+}
+.cif-25d-stage {
+  position: relative;
+  overflow: hidden;
+}
+.cif-scrub-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: nowrap;
+}
+
+  </style>
+  <style id="cif-project-tokens">
+:root { --cif-canvas:#F8FAFC; --cif-text-primary:#0F172A; --cif-font-display:'Be Vietnam Pro',sans-serif; --cif-font-body:'Be Vietnam Pro',sans-serif; --cif-lh-display:1.22; }
+
+  </style>
+  <script id="cif-preboot">
+    window.__CIF_PREBOOT__ = [];
+    window.CIFDeck = window.CIFDeck || { registerScene: function (id, h) { if (id && h) window.__CIF_PREBOOT__.push([id, h]); } };
+    window.CIFAssets = window.CIFAssets || { get: function (k) { return (window.CIFAssets && window.CIFAssets[k]) || ""; } };
+    if (!window.__CIF_TELEMETRY__) {
+      (function () {
+        var glRecords = [], frameDeltas = [], lastRafTs = 0, totalRafFrames = 0;
+        if (typeof HTMLCanvasElement !== "undefined" && HTMLCanvasElement.prototype.getContext) {
+          var origGet = HTMLCanvasElement.prototype.getContext;
+          HTMLCanvasElement.prototype.getContext = function (t, a) {
+            var c = origGet.call(this, t, a);
+            if (c && (t === "webgl" || t === "webgl2" || t === "experimental-webgl")) {
+              if (!glRecords.some(function (r) { return r.gl === c; })) glRecords.push({ canvas: this, gl: c });
+            }
+            return c;
+          };
+        }
+        if (typeof window.requestAnimationFrame === "function") {
+          var origRaf = window.requestAnimationFrame.bind(window);
+          window.requestAnimationFrame = function (cb) {
+            return origRaf(function (ts) {
+              totalRafFrames++;
+              if (lastRafTs > 0) {
+                var dt = ts - lastRafTs;
+                if (dt > 0 && dt < 2000) { frameDeltas.push(dt); if (frameDeltas.length > 240) frameDeltas.shift(); }
+              }
+              lastRafTs = ts;
+              return cb(ts);
+            });
+          };
+        }
+        window.__CIF_TELEMETRY__ = {
+          glRecords: glRecords,
+          frameDeltas: frameDeltas,
+          getTotalFrames: function () { return totalRafFrames; },
+          getLastRafTs: function () { return lastRafTs; },
+          resetSamples: function () { frameDeltas.length = 0; lastRafTs = 0; }
+        };
+      })();
+    }
+    (function () {
+      var s = Object.create(null);
+      window.CIFState = window.CIFState || {
+        get: function (k, d) { return k in s ? s[k] : d; },
+        set: function (k, v) { s[k] = v; return v; },
+        patch: function (o) { if (o) Object.keys(o).forEach(function (k) { s[k] = o[k]; }); },
+        snapshot: function () { return Object.assign({}, s); }
+      };
+    })();
+  </script>
+</head>
+<body class="cif-deck-body" data-cif-contract="rc11">
+  <main class="cif-viewport" aria-label="Fixture Kiểm Thử Lỗi Tầm Thường RC.11">
+    <div class="cif-stage">
+<section class="cif-scene cif-scene--frameless" data-scene-id="s1" data-bg-scrim="light" style="background:#F8FAFC;color:#0F172A;">
+  <h2 style="position:absolute;left:84px;top:60px;font-size:44px;line-height:1.2;margin:0;" data-cif-role="standard-headline">Tiêu đề lặp vị trí số 1</h2>
+  <p style="position:absolute;left:84px;top:150px;font-size:24px;line-height:1.5;margin:0;" data-cif-role="body">Đoạn văn ngắn để trống 60% phía dưới sân khấu.</p>
+  
+</section>
+
+<section class="cif-scene cif-scene--frameless" data-scene-id="s2" data-bg-scrim="light" style="background:#F8FAFC;color:#0F172A;">
+  <h2 style="position:absolute;left:84px;top:60px;font-size:44px;line-height:1.2;margin:0;" data-cif-role="standard-headline">Tiêu đề lặp vị trí số 2</h2>
+  <p style="position:absolute;left:84px;top:150px;font-size:24px;line-height:1.5;margin:0;" data-cif-role="body">Đoạn văn ngắn để trống 60% phía dưới sân khấu.</p>
+  <svg viewBox="0 0 400 120" style="position:absolute;left:84px;top:240px;width:400px;height:120px;"><text x="20" y="60" font-size="24" fill="#0F172A">Hiệu suất 10.2% và 1,800 m²</text></svg>
+</section>
+
+<section class="cif-scene cif-scene--frameless" data-scene-id="s3" data-bg-scrim="light" style="background:#F8FAFC;color:#0F172A;">
+  <h2 style="position:absolute;left:84px;top:60px;font-size:44px;line-height:1.2;margin:0;" data-cif-role="standard-headline">Tiêu đề lặp vị trí số 3</h2>
+  <p style="position:absolute;left:84px;top:150px;font-size:24px;line-height:1.5;margin:0;" data-cif-role="body">Đoạn văn ngắn để trống 60% phía dưới sân khấu.</p>
+  <canvas id="fake-wave" width="400" height="120" style="position:absolute;left:84px;top:240px;width:400px;height:120px;background:#0F172A;"></canvas>
+</section>
+
+<section class="cif-scene cif-scene--frameless" data-scene-id="s4" data-bg-scrim="light" style="background:#F8FAFC;color:#0F172A;">
+  <h2 style="position:absolute;left:84px;top:60px;font-size:44px;line-height:1.2;margin:0;" data-cif-role="standard-headline">Tiêu đề lặp vị trí số 4</h2>
+  <p style="position:absolute;left:84px;top:150px;font-size:24px;line-height:1.5;margin:0;" data-cif-role="body">Đoạn văn ngắn để trống 60% phía dưới sân khấu.</p>
+  
+</section>
+
+<section class="cif-scene cif-scene--frameless" data-scene-id="s5" data-bg-scrim="light" style="background:#F8FAFC;color:#0F172A;">
+  <h2 style="position:absolute;left:84px;top:60px;font-size:44px;line-height:1.2;margin:0;" data-cif-role="standard-headline">Tiêu đề lặp vị trí số 5</h2>
+  <p style="position:absolute;left:84px;top:150px;font-size:24px;line-height:1.5;margin:0;" data-cif-role="body">Đoạn văn ngắn để trống 60% phía dưới sân khấu.</p>
+  
+</section>
+    </div>
+  </main>
+  <script id="cif-deck-manifest" type="application/json">
+{
+  "schema_version": "cif-deck/v0.1",
+  "project_id": "rc11-mediocrity-negative",
+  "slug": "rc11-mediocrity-negative",
+  "title": "Fixture Kiểm Thử Lỗi Tầm Thường RC.11",
+  "language": "vi",
+  "profile": "STANDARD",
+  "quality_contract": "rc11",
+  "workflow_gate": "GATE_4_PRODUCTION",
+  "status": "AWAITING_OWNER_ACCEPTANCE",
+  "fonts": {
+    "display": "be-vietnam-pro",
+    "body": "be-vietnam-pro",
+    "mono": "jetbrains-mono"
+  },
+  "addons": [],
+  "tokens_file": "tokens.css",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "file": "scenes/s1.html",
+      "title": "Cảnh 1",
+      "narrative_role": "Evidence",
+      "modality": "Statement",
+      "pattern": "left_box",
+      "transition": "cut",
+      "speaker_notes": "Ghi chú cho cảnh kiểm thử lỗi tầm thường RC.11."
+    },
+    {
+      "scene_id": "s2",
+      "file": "scenes/s2.html",
+      "title": "Cảnh 2",
+      "narrative_role": "Evidence",
+      "modality": "Statement",
+      "pattern": "left_box",
+      "transition": "cut",
+      "speaker_notes": "Ghi chú cho cảnh kiểm thử lỗi tầm thường RC.11."
+    },
+    {
+      "scene_id": "s3",
+      "file": "scenes/s3.html",
+      "title": "Cảnh 3",
+      "narrative_role": "Evidence",
+      "modality": "Interactive",
+      "pattern": "left_box",
+      "transition": "cut",
+      "speaker_notes": "Ghi chú cho cảnh kiểm thử lỗi tầm thường RC.11."
+    },
+    {
+      "scene_id": "s4",
+      "file": "scenes/s4.html",
+      "title": "Cảnh 4",
+      "narrative_role": "Evidence",
+      "modality": "Statement",
+      "pattern": "left_box",
+      "transition": "cut",
+      "speaker_notes": "Ghi chú cho cảnh kiểm thử lỗi tầm thường RC.11."
+    },
+    {
+      "scene_id": "s5",
+      "file": "scenes/s5.html",
+      "title": "Cảnh 5",
+      "narrative_role": "Evidence",
+      "modality": "Statement",
+      "pattern": "left_box",
+      "transition": "cut",
+      "speaker_notes": "Ghi chú cho cảnh kiểm thử lỗi tầm thường RC.11."
+    }
+  ]
+}
+  </script>
+  <script id="cif-runtime-engine">
+/* ==========================================================================
+   CIF Slides — Portable Web Experience Runtime Engine (v1.1.0)
+   ES2022 Authoritative Orchestrator: Beat Lifecycle State Machine,
+   Persistent World & World-Space Anchor Projection ([data-world-pin]),
+   Dual-Window Presenter Console w/ Remote Action Relay, Zero-Flash WebGL Exit
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  // 0. Idempotent Frame-Pacing & WebGL Context Telemetry Hooks
+  if (!window.__CIF_TELEMETRY__) {
+    const glRecords = [];
+    const frameDeltas = [];
+    let lastRafTs = 0;
+    let totalRafFrames = 0;
+
+    if (typeof HTMLCanvasElement !== "undefined" && HTMLCanvasElement.prototype.getContext) {
+      const origGetCtx = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (type, attrs) {
+        const ctx = origGetCtx.call(this, type, attrs);
+        if (ctx && (type === "webgl" || type === "webgl2" || type === "experimental-webgl")) {
+          if (!glRecords.some((r) => r.gl === ctx)) {
+            glRecords.push({ canvas: this, gl: ctx });
+          }
+        }
+        return ctx;
+      };
+    }
+
+    if (typeof window.requestAnimationFrame === "function") {
+      const origRaf = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = function (cb) {
+        return origRaf(function (ts) {
+          totalRafFrames++;
+          if (lastRafTs > 0) {
+            const dt = ts - lastRafTs;
+            if (dt > 0 && dt < 2000) {
+              frameDeltas.push(dt);
+              if (frameDeltas.length > 240) frameDeltas.shift();
+            }
+          }
+          lastRafTs = ts;
+          return cb(ts);
+        });
+      };
+    }
+
+    window.__CIF_TELEMETRY__ = {
+      glRecords,
+      frameDeltas,
+      getTotalFrames: () => totalRafFrames,
+      getLastRafTs: () => lastRafTs,
+      resetSamples() {
+        frameDeltas.length = 0;
+        lastRafTs = 0;
+      }
+    };
+  }
+
+  const STAGE_W = 1600;
+  const STAGE_H = 900;
+
+  const stage = document.querySelector(".cif-stage");
+  const scenes = Array.from(document.querySelectorAll(".cif-scene"));
+  if (!stage || scenes.length === 0) return;
+  const worldEl = stage.querySelector("[data-cif-world]");
+  const worldCam = worldEl ? worldEl.querySelector("[data-cif-world-camera]") : null;
+  let currentWorldSnapshot = { worldState: "", sceneId: "", step: 0, camera: { tx: 0, ty: 0, scale: 1 } };
+
+  const manifestEl = document.getElementById("cif-deck-manifest");
+  let manifest = { title: document.title, scenes: [] };
+  if (manifestEl) {
+    try {
+      manifest = JSON.parse(manifestEl.textContent || "{}");
+    } catch (_) {
+      /* ignore malformed inline manifest */
+    }
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const isPresenterConsoleRole = params.get("role") === "presenter-console";
+  const isPreviewEmbed = params.get("previewRole") === "1";
+
+  // Decouple ?chrome=0 (clean Audience chrome) from ?allSteps=1 (static contact-sheet reveal)
+  const revealAllSteps = params.get("allSteps") === "1";
+  let reducedMotion =
+    params.get("reducedMotion") === "1" ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let experienceMode = "audience"; // audience | presenter | review | autoplay
+  if (params.get("mode") === "review") experienceMode = "review";
+  else if (params.get("autoplay") === "1" || params.get("mode") === "autoplay") experienceMode = "autoplay";
+  else if (params.get("presenter") === "1" || params.get("chrome") === "1" || params.get("mode") === "presenter") {
+    experienceMode = "presenter";
+  }
+
+  let advancePolicy = params.get("advancePolicy") || "snap"; // snap | snap-all | guard | immediate
+  let currentIndex = 0;
+  let currentStep = 0;
+  let overviewOpen = false;
+  let notesOpen = false;
+  let readerMode = false;
+  let motionPaused = false;
+  let dockCollapsed = false;
+  let chromeState = experienceMode === "presenter" ? "visible" : "hidden";
+  let chromeTimer = null;
+  let chromeRaf = null;
+  let startTime = Date.now();
+  let leaveTimer = null;
+  let pendingLeaveCleanup = null;
+  let pendingExitCancel = null;
+  let navGeneration = 0;
+  let lastAddressWarning = null;
+
+  // Beat Lifecycle State Machine variables
+  let beatState = "READY"; // READY | PLAYING | HOLDING | COMPLETED | PAUSED | INTERRUPTED | EXITING | FAILED
+  let prePauseBeatState = "COMPLETED";
+  let beatTimer = null;
+  let autoPlayTimer = null;
+  let beatStartedAt = 0;
+  let beatElapsedPrior = 0;
+  let currentBeatSpec = {
+    id: "beat-0",
+    mandatoryMs: 0,
+    hasExplicitMandatory: false,
+    settleMode: "still",
+    motionClass: "stillness",
+    cueLabel: "",
+    seekCapability: true
+  };
+
+  const sceneHooks = new Map();
+
+  // BroadcastChannel for Dual-Window Synced Presenter Console (works on file:// & http://; disabled inside preview embeds)
+  const channelName = "cif-deck-sync:" + (manifest.project_id || manifest.slug || document.title || "default");
+  let syncChannel = null;
+  if (!isPreviewEmbed && typeof BroadcastChannel !== "undefined") {
+    try {
+      syncChannel = new BroadcastChannel(channelName);
+    } catch (_) {
+      syncChannel = null;
+    }
+  }
+
+  if (revealAllSteps) document.body.classList.add("cif-all-steps");
+  if (reducedMotion) document.body.classList.add("cif-reduced-motion");
+  document.body.setAttribute("data-cif-mode", experienceMode);
+  if (isPreviewEmbed) {
+    document.body.setAttribute("data-cif-preview", "1");
+  }
+  if (isPresenterConsoleRole) {
+    document.body.setAttribute("data-cif-role", "presenter-console");
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function cancelPendingExit(notifyCancelled) {
+    if (typeof pendingExitCancel === "function") {
+      const fn = pendingExitCancel;
+      pendingExitCancel = null;
+      try { fn(); } catch (_) {}
+      if (notifyCancelled) {
+        const sid = scenes[currentIndex].getAttribute("data-scene-id") || "";
+        window.dispatchEvent(new CustomEvent("cif:exitCancelled", { detail: { sceneId: sid, index: currentIndex } }));
+      }
+    }
+  }
+
+  function clearBeatTimers() {
+    if (beatTimer !== null) {
+      clearTimeout(beatTimer);
+      beatTimer = null;
+    }
+    if (autoPlayTimer !== null) {
+      clearTimeout(autoPlayTimer);
+      autoPlayTimer = null;
+    }
+  }
+
+  // Persistent Cross-Scene Narrative State Bus (window.CIFState)
+  const stateStore = Object.assign(
+    Object.create(null),
+    window.CIFState && typeof window.CIFState.snapshot === "function"
+      ? window.CIFState.snapshot()
+      : {}
+  );
+  const stateListeners = new Set();
+  function syncDeclarativeStateDom() {
+    document.querySelectorAll("[data-cif-state-text]").forEach((el) => {
+      const key = el.getAttribute("data-cif-state-text");
+      if (key && key in stateStore) {
+        el.textContent = String(stateStore[key]);
+      }
+    });
+  }
+  const CIFState = {
+    get(key, fallbackVal) {
+      return key in stateStore ? stateStore[key] : fallbackVal;
+    },
+    set(key, val) {
+      const prev = stateStore[key];
+      stateStore[key] = val;
+      syncDeclarativeStateDom();
+      if (prev !== val) {
+        stateListeners.forEach((fn) => {
+          try { fn(key, val, { ...stateStore }); } catch (_) {}
+        });
+        window.dispatchEvent(
+          new CustomEvent("cif:stateChanged", { detail: { key, value: val, state: { ...stateStore } } })
+        );
+        publishSyncState();
+      }
+      return val;
+    },
+    patch(obj) {
+      if (!obj || typeof obj !== "object") return;
+      Object.keys(obj).forEach((k) => CIFState.set(k, obj[k]));
+    },
+    snapshot() {
+      return { ...stateStore };
+    },
+    reset(nextObj) {
+      Object.keys(stateStore).forEach((k) => { delete stateStore[k]; });
+      if (nextObj && typeof nextObj === "object") {
+        Object.keys(nextObj).forEach((k) => { stateStore[k] = nextObj[k]; });
+      }
+      syncDeclarativeStateDom();
+      stateListeners.forEach((fn) => {
+        try { fn("*", null, { ...stateStore }); } catch (_) {}
+      });
+      window.dispatchEvent(new CustomEvent("cif:stateReset", { detail: { state: { ...stateStore } } }));
+      publishSyncState();
+    },
+    subscribe(fn) {
+      if (typeof fn === "function") stateListeners.add(fn);
+      return () => stateListeners.delete(fn);
+    }
+  };
+  window.CIFState = CIFState;
+
+  // Build accessible live region + runtime UI
+  const liveRegion = document.createElement("div");
+  liveRegion.setAttribute("aria-live", "polite");
+  liveRegion.style.cssText =
+    "position:fixed;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);";
+  document.body.appendChild(liveRegion);
+
+  const progressTrack = document.createElement("div");
+  progressTrack.className = "cif-progress-track";
+  progressTrack.innerHTML = '<div class="cif-progress-bar"></div>';
+  document.body.appendChild(progressTrack);
+  const progressBar = progressTrack.querySelector(".cif-progress-bar");
+
+  // Compact Presenter Cockpit / Dock (decoupled Pause vs Reduced Motion, truthful Beat Pill)
+  const dock = document.createElement("nav");
+  dock.className = "cif-dock";
+  dock.setAttribute("aria-label", "Điều khiển trình chiếu");
+  dock.innerHTML = [
+    '<button type="button" data-act="prev" title="Nhịp / Slide trước (←)">←</button>',
+    '<span class="cif-counter" data-role="counter">1/' + scenes.length + "</span>",
+    '<span class="cif-beat-pill" data-role="beat-pill" data-beat-state="COMPLETED">✓ Ready</span>',
+    '<button type="button" data-act="next" title="Tiếp theo (→)">→</button>',
+    '<button type="button" class="cif-dock-secondary" data-act="replay-beat" title="Phát lại nhịp hiện tại (Alt+R)">↺B</button>',
+    '<button type="button" class="cif-dock-secondary" data-act="replay" title="Phát lại toàn cảnh (Shift+R)">↺</button>',
+    '<button type="button" class="cif-dock-secondary" data-act="pause" title="Tạm dừng / Tiếp tục chuyển động (P)" aria-pressed="false">⏸</button>',
+    '<button type="button" class="cif-dock-secondary" data-act="reduced-motion" title="Giảm chuyển động (M)" aria-pressed="false">M</button>',
+    '<button type="button" class="cif-dock-secondary" data-act="overview" title="Toàn cảnh Storyboard (G)">G</button>',
+    '<button type="button" class="cif-dock-secondary" data-act="notes" title="Ghi chú diễn giả (N)">N</button>',
+    '<button type="button" class="cif-dock-secondary" data-act="review-mode" title="Chế độ Review đạo diễn (V)">Review</button>',
+    '<button type="button" class="cif-dock-secondary" data-act="presenter-window" title="Mở cửa sổ Diễn giả đồng bộ (W)">↗</button>',
+    '<button type="button" data-act="collapse-dock" title="Thu gọn thanh điều khiển">▾</button>',
+    '<button type="button" data-act="hide-chrome" title="Ẩn về Audience Mode sạch (H)">H</button>'
+  ].join("");
+  document.body.appendChild(dock);
+
+  // Director Review Mode UI (?mode=review or 'V')
+  const reviewBar = document.createElement("header");
+  reviewBar.className = "cif-review-bar";
+  reviewBar.setAttribute("aria-label", "Thanh công cụ Review Đạo diễn");
+  reviewBar.innerHTML = [
+    '<div><strong>KHÔNG GIAN DUYỆT ĐẠO DIỄN</strong> · <span data-rv-title></span> <span data-rv-warn style="color:#FBBF24;margin-left:8px;"></span></div>',
+    '<div style="display:flex;gap:6px;align-items:center;">',
+    '<button type="button" data-rv-act="toggle-pin" title="Ghim nhận xét vào đúng cảnh & nhịp hiện tại">📌 Ghim nhận xét</button>',
+    '<button type="button" data-rv-act="copy-address" title="Sao chép địa chỉ trạng thái để phản hồi">Sao chép vị trí</button>',
+    '<button type="button" data-rv-act="preview-transition" title="Kiểm tra chuyển cảnh sang slide kế">Thử chuyển cảnh →</button>',
+    '<button type="button" data-rv-act="exit-review" title="Trở về chế độ trình chiếu (V)">Đóng Review (V)</button>',
+    "</div>"
+  ].join("");
+  document.body.appendChild(reviewBar);
+
+  const reviewPinPanel = document.createElement("aside");
+  reviewPinPanel.className = "cif-rv-pin-panel";
+  reviewPinPanel.setAttribute("aria-label", "Ghim nhận xét tại cảnh & nhịp hiện tại");
+  reviewPinPanel.innerHTML = [
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">',
+    '<strong style="font-size:14px;">📌 Ghim góp ý cho AI Agent</strong>',
+    '<button type="button" data-rv-pin-close style="background:none;border:none;color:#94A3B8;cursor:pointer;font-size:14px;">✕</button>',
+    "</div>",
+    '<div data-rv-pin-loc style="font-family:var(--cif-font-mono);font-size:11.5px;color:#7DD3FC;margin-bottom:8px;"></div>',
+    '<textarea data-rv-pin-text rows="3" placeholder="Mô tả điều cần chỉnh ngay tại cảnh/nhịp này..." style="width:100%;background:#080C14;color:#F8FAFC;border:1px solid #2D3F59;border-radius:6px;padding:8px 10px;font-family:inherit;font-size:13px;margin-bottom:8px;"></textarea>',
+    '<div style="display:flex;gap:8px;align-items:center;">',
+    '<button type="button" data-rv-pin-copy style="background:#2563EB;border:1px solid #60A5FA;color:#fff;padding:6px 12px;border-radius:5px;font-size:12.5px;font-weight:600;cursor:pointer;">Sao chép gói góp ý</button>',
+    '<span data-rv-pin-msg style="font-size:12px;color:#6EE7B7;"></span>',
+    "</div>"
+  ].join("");
+  document.body.appendChild(reviewPinPanel);
+
+  const reviewRail = document.createElement("aside");
+  reviewRail.className = "cif-review-rail";
+  reviewRail.setAttribute("aria-label", "Danh sách cảnh Review");
+  document.body.appendChild(reviewRail);
+
+  const reviewBottom = document.createElement("section");
+  reviewBottom.className = "cif-review-bottom";
+  reviewBottom.setAttribute("aria-label", "Kiểm soát Beat & Trạng thái trung gian");
+  reviewBottom.innerHTML = [
+    '<div class="cif-rv-beats-strip" data-rv-beats></div>',
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">',
+    '<div style="display:flex;gap:6px;align-items:center;">',
+    '<button type="button" data-rv-act="state-entry">Đầu nhịp (t=0)</button>',
+    '<button type="button" data-rv-act="state-mid">Giữa nhịp (50%)</button>',
+    '<button type="button" data-rv-act="state-settled">Ổn định cuối nhịp</button>',
+    '<button type="button" data-rv-act="replay-beat">Phát lại nhịp</button>',
+    '<button type="button" data-rv-act="pause">Tạm dừng / Tiếp</button>',
+    "</div>",
+    '<div style="display:flex;gap:8px;align-items:center;min-width:260px;">',
+    '<input type="range" data-rv-scrub min="0" max="1000" value="0" style="width:160px;accent-color:#38BDF8;" aria-label="Thanh tua thời gian Beat" />',
+    '<span data-rv-scrub-label style="color:#94A3B8;">0ms</span>',
+    "</div>",
+    '<code data-rv-addr style="color:#7DD3FC;font-size:11px;"></code>',
+    "</div>"
+  ].join("");
+  document.body.appendChild(reviewBottom);
+
+  // Standalone Dual-Window Presenter Console Root (?role=presenter-console) — v0.9 w/ Live Current & Next Slide Previews
+  const consoleRoot = document.createElement("main");
+  consoleRoot.className = "cif-console-root";
+  consoleRoot.setAttribute("aria-label", "Bảng điều khiển Diễn giả độc lập");
+  consoleRoot.innerHTML = [
+    '<div class="cif-console-topbar">',
+    '<div><strong style="font-size:20px;" data-cs-deck></strong> <span style="color:#94A3B8;font-size:13.5px;margin-left:10px;">BẢNG ĐIỀU KHIỂN DIỄN GIẢ · MÀN HÌNH KHÁN GIẢ SẠCH</span></div>',
+    '<div style="display:flex;align-items:center;gap:14px;">',
+    '<span style="font-size:14px;color:#CBD5E1;font-weight:600;" data-cs-pos>Cảnh 1 / 1</span>',
+    '<div style="font-family:var(--cif-font-mono);font-size:26px;font-weight:700;color:#38BDF8;letter-spacing:0.03em;" data-cs-timer>00:00</div>',
+    "</div>",
+    "</div>",
+    '<div class="cif-console-previews">',
+    '<div class="cif-console-preview-card">',
+    '<div class="cif-console-preview-label"><span style="color:#E2E8F0;">ĐANG CHIẾU TRÊN MÀN HÌNH KHÁN GIẢ</span><span data-cs-cur-caption style="color:#7DD3FC;"></span></div>',
+    '<div class="cif-console-frame-wrap"><iframe data-cs-current-frame title="Xem trước cảnh đang chiếu"></iframe></div>',
+    "</div>",
+    '<div class="cif-console-preview-card">',
+    '<div class="cif-console-preview-label"><span>CẢNH KẾ TIẾP</span><span data-cs-next-caption style="color:#94A3B8;"></span></div>',
+    '<div class="cif-console-frame-wrap"><iframe data-cs-next-frame title="Xem trước cảnh kế tiếp"></iframe><div class="cif-console-end-mask" data-cs-end-mask>Đã ở cảnh cuối cùng của bài trình chiếu</div></div>',
+    "</div>",
+    "</div>",
+    '<div class="cif-console-grid">',
+    '<div class="cif-console-card">',
+    '<h2 style="margin:0 0 12px;font-size:25px;line-height:1.3;" data-cs-title></h2>',
+    '<div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap;">',
+    '<span class="cif-beat-pill" style="font-size:13px;padding:4px 11px;" data-cs-pill data-beat-state="COMPLETED">✓ Sẵn sàng</span>',
+    '<span style="font-size:14px;color:#CBD5E1;font-weight:600;" data-cs-remaining>Không còn nhịp chờ trong cảnh</span>',
+    '<span style="font-size:14px;color:#FCD34D;font-weight:600;" data-cs-next-action></span>',
+    "</div>",
+    '<div style="padding:12px 15px;background:#090F1A;border-left:4px solid #38BDF8;border-radius:6px;margin-bottom:18px;font-size:16px;line-height:1.5;color:#F1F5F9;" data-cs-cue></div>',
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">',
+    '<button type="button" data-cs-act="prev">← Lùi lại</button>',
+    '<button type="button" data-cs-act="next">Tiếp theo →</button>',
+    '<button type="button" data-cs-act="snap" title="Hoàn tất ngay hiệu ứng đang chạy">Hoàn tất nhịp</button>',
+    '<button type="button" data-cs-act="pause">⏸ Tạm dừng / Tiếp</button>',
+    '<button type="button" data-cs-act="replay-beat">↺ Phát lại nhịp</button>',
+    '<button type="button" data-cs-act="replay">↺ Phát lại cảnh</button>',
+    '<button type="button" data-cs-act="skip-scene">Bỏ qua cảnh ⏭</button>',
+    "</div>",
+    "</div>",
+    '<div class="cif-console-card">',
+    '<div style="font-size:13px;font-weight:700;letter-spacing:0.05em;color:#93C5FD;margin-bottom:10px;text-transform:uppercase;">Điểm nhấn &amp; Ghi chú Diễn giả</div>',
+    '<div style="font-size:18.5px;line-height:1.64;white-space:pre-line;color:#F1F5F9;" data-cs-notes></div>',
+    "</div>",
+    "</div>"
+  ].join("");
+  document.body.appendChild(consoleRoot);
+
+  let consolePreviewsBooted = false;
+  let lastPreviewKey = "";
+  let latestPreviewTargets = { curIdx: 0, curStep: 0, nextIdx: -1 };
+
+  function pushPreviewFramePositions() {
+    const curFrame = consoleRoot.querySelector("[data-cs-current-frame]");
+    const nxtFrame = consoleRoot.querySelector("[data-cs-next-frame]");
+    if (curFrame && curFrame.contentWindow) {
+      curFrame.contentWindow.postMessage(
+        { type: "cif:goToIndex", index: latestPreviewTargets.curIdx, step: latestPreviewTargets.curStep, settled: true },
+        "*"
+      );
+    }
+    if (nxtFrame && nxtFrame.contentWindow && latestPreviewTargets.nextIdx >= 0) {
+      nxtFrame.contentWindow.postMessage(
+        { type: "cif:goToIndex", index: latestPreviewTargets.nextIdx, step: 0, settled: true },
+        "*"
+      );
+    }
+  }
+
+  function ensureConsolePreviewFrames() {
+    if (!isPresenterConsoleRole || consolePreviewsBooted) return;
+    consolePreviewsBooted = true;
+    const base = new URL(window.location.href);
+    base.searchParams.delete("role");
+    base.searchParams.delete("presenter");
+    base.searchParams.delete("mode");
+    base.searchParams.set("chrome", "0");
+    base.searchParams.set("reducedMotion", "1");
+    base.searchParams.set("forceStage", "1");
+    base.searchParams.set("previewRole", "1");
+    base.hash = "";
+    const curFrame = consoleRoot.querySelector("[data-cs-current-frame]");
+    const nxtFrame = consoleRoot.querySelector("[data-cs-next-frame]");
+    if (curFrame) {
+      curFrame.addEventListener("load", pushPreviewFramePositions);
+      curFrame.src = base.toString();
+    }
+    if (nxtFrame) {
+      nxtFrame.addEventListener("load", pushPreviewFramePositions);
+      nxtFrame.src = base.toString();
+    }
+  }
+
+  function clearChromeTimers() {
+    if (chromeTimer !== null) {
+      clearTimeout(chromeTimer);
+      chromeTimer = null;
+    }
+    if (chromeRaf !== null) {
+      cancelAnimationFrame(chromeRaf);
+      chromeRaf = null;
+    }
+  }
+
+  function commitChromeHidden() {
+    clearChromeTimers();
+    chromeState = "hidden";
+    document.body.setAttribute("data-chrome-state", "hidden");
+    document.body.classList.add("cif-hide-chrome");
+    dock.hidden = true;
+    dock.inert = true;
+    dock.setAttribute("aria-hidden", "true");
+    progressTrack.hidden = true;
+    progressTrack.setAttribute("aria-hidden", "true");
+    updateScale();
+  }
+
+  function commitChromeVisible() {
+    clearChromeTimers();
+    chromeState = "visible";
+    document.body.classList.remove("cif-hide-chrome");
+    dock.hidden = false;
+    dock.inert = false;
+    dock.removeAttribute("aria-hidden");
+    progressTrack.hidden = false;
+    progressTrack.removeAttribute("aria-hidden");
+    document.body.setAttribute("data-chrome-state", "visible");
+    updateScale();
+  }
+
+  function setChromeMode(target, immediate) {
+    const wantVisible = target === "visible" || target === true;
+    clearChromeTimers();
+    if (wantVisible) {
+      if (experienceMode === "audience") {
+        experienceMode = "presenter";
+        document.body.setAttribute("data-cif-mode", "presenter");
+      }
+      if (chromeState === "visible") return;
+      document.body.classList.remove("cif-hide-chrome");
+      dock.hidden = false;
+      dock.inert = false;
+      dock.removeAttribute("aria-hidden");
+      progressTrack.hidden = false;
+      progressTrack.removeAttribute("aria-hidden");
+      if (immediate || reducedMotion) {
+        commitChromeVisible();
+        return;
+      }
+      chromeState = "showing";
+      document.body.setAttribute("data-chrome-state", "showing");
+      void dock.offsetWidth;
+      chromeRaf = requestAnimationFrame(() => {
+        chromeRaf = null;
+        commitChromeVisible();
+      });
+    } else {
+      if (experienceMode === "presenter") {
+        experienceMode = "audience";
+        document.body.setAttribute("data-cif-mode", "audience");
+      }
+      if (chromeState === "hidden") return;
+      if (document.activeElement && dock.contains(document.activeElement)) {
+        try { document.activeElement.blur(); } catch (_) {}
+      }
+      dock.inert = true;
+      dock.setAttribute("aria-hidden", "true");
+      progressTrack.setAttribute("aria-hidden", "true");
+      if (immediate || reducedMotion) {
+        commitChromeHidden();
+        return;
+      }
+      chromeState = "hiding";
+      document.body.setAttribute("data-chrome-state", "hiding");
+      chromeTimer = setTimeout(() => {
+        if (chromeState === "hiding") commitChromeHidden();
+      }, 170);
+    }
+  }
+
+  function toggleChrome() {
+    const isVisible = chromeState === "visible" || chromeState === "showing";
+    setChromeMode(isVisible ? "hidden" : "visible", false);
+  }
+
+  function setMode(nextMode) {
+    const allowed = ["audience", "presenter", "review", "autoplay"];
+    if (!allowed.includes(nextMode)) return experienceMode;
+    clearTimeout(autoPlayTimer);
+    autoPlayTimer = null;
+    experienceMode = nextMode;
+    document.body.setAttribute("data-cif-mode", experienceMode);
+    if (experienceMode === "audience") {
+      commitChromeHidden();
+    } else if (experienceMode === "presenter") {
+      commitChromeVisible();
+    } else if (experienceMode === "review") {
+      commitChromeHidden();
+      renderReviewWorkspace();
+    } else if (experienceMode === "autoplay") {
+      commitChromeHidden();
+      scheduleAutoPlayIfReady();
+    }
+    updateScale();
+    updateControlSurfaces();
+    publishSyncState();
+    return experienceMode;
+  }
+
+  const overview = document.createElement("section");
+  overview.className = "cif-overview";
+  overview.setAttribute("aria-label", "Tổng quan các cảnh trình chiếu");
+  overview.innerHTML =
+    '<div class="cif-overview-header">' +
+    "<div><strong>" +
+    escapeHtml(manifest.title || document.title) +
+    '</strong> <span style="color:#94A3B8;margin-left:10px;font-size:13px;">Nhấn ESC hoặc G để đóng</span></div>' +
+    '<button type="button" data-close-overview style="background:#334155;color:#fff;border:none;padding:6px 14px;border-radius:4px;cursor:pointer;">Đóng (ESC)</button>' +
+    '</div><div class="cif-overview-grid"></div>';
+  document.body.appendChild(overview);
+  const overviewGrid = overview.querySelector(".cif-overview-grid");
+
+  const notesDrawer = document.createElement("aside");
+  notesDrawer.className = "cif-notes-drawer";
+  notesDrawer.setAttribute("aria-label", "Ghi chú diễn giả");
+  notesDrawer.innerHTML =
+    '<div class="cif-notes-header">' +
+    '<span data-notes-title>GHI CHÚ DIỄN GIẢ</span>' +
+    '<span data-notes-timer>00:00</span>' +
+    "</div>" +
+    '<p class="cif-notes-body" data-notes-body></p>' +
+    '<div class="cif-notes-sources" data-notes-sources></div>';
+  document.body.appendChild(notesDrawer);
+
+  function updateScale() {
+    if (isPresenterConsoleRole) return;
+    if (window.innerWidth < 760 && !isPreviewEmbed && !params.has("forceStage") && experienceMode !== "review") {
+      document.body.classList.add("cif-reader-mode");
+      return;
+    }
+    if (!readerMode) {
+      document.body.classList.remove("cif-reader-mode");
+    }
+    if (experienceMode === "review") {
+      const availW = Math.max(280, window.innerWidth - 256 - 24);
+      const availH = Math.max(180, window.innerHeight - 46 - 108 - 24);
+      const scale = Math.min(availW / STAGE_W, availH / STAGE_H);
+      document.documentElement.style.setProperty("--cif-stage-scale", scale.toFixed(5));
+      return;
+    }
+    const pad = isPreviewEmbed || chromeState === "hidden" || params.get("chrome") === "0" ? 0 : 16;
+    const availW = Math.max(160, window.innerWidth - pad);
+    const availH = Math.max(90, window.innerHeight - pad);
+    const scale = Math.min(availW / STAGE_W, availH / STAGE_H);
+    document.documentElement.style.setProperty("--cif-stage-scale", scale.toFixed(5));
+  }
+
+  function manageSceneMedia(activeScene) {
+    scenes.forEach((scn) => {
+      const mediaList = scn.querySelectorAll("video, audio");
+      mediaList.forEach((m) => {
+        if (scn === activeScene && !reducedMotion && !motionPaused) {
+          if (m.hasAttribute("data-autoplay")) {
+            m.play().catch(() => {});
+          }
+        } else {
+          try { m.pause(); } catch (_) {}
+        }
+      });
+    });
+  }
+
+  function getChapters() {
+    const seen = new Map();
+    const list = [];
+    scenes.forEach((scn, idx) => {
+      const meta = (manifest.scenes && manifest.scenes[idx]) || {};
+      const ch = (meta.chapter || scn.getAttribute("data-chapter") || "").trim();
+      if (ch && !seen.has(ch)) {
+        const entry = {
+          chapterIndex: list.length + 1,
+          chapter: ch,
+          startIndex: idx,
+          sceneId: scn.getAttribute("data-scene-id") || meta.scene_id || "scn-" + (idx + 1)
+        };
+        seen.set(ch, entry);
+        list.push(entry);
+      }
+    });
+    return list;
+  }
+
+  function jumpToChapter(chapterNum) {
+    const chapters = getChapters();
+    const found = chapters.find((c) => c.chapterIndex === Number(chapterNum));
+    if (!found) return false;
+    goTo(found.startIndex, true, 0);
+    return true;
+  }
+
+  function getMaxStep(sceneEl) {
+    if (!sceneEl) return 0;
+    const sid = sceneEl.getAttribute("data-scene-id") || "";
+    const hooks = sceneHooks.get(sid);
+    let hookMax = 0;
+    if (hooks && Array.isArray(hooks.beats) && hooks.beats.length > 0) {
+      hookMax = hooks.beats.length - 1;
+    }
+    const stepNodes = Array.from(sceneEl.querySelectorAll("[data-step]"));
+    const domMax =
+      stepNodes.length === 0
+        ? 0
+        : Math.max(...stepNodes.map((n) => parseInt(n.getAttribute("data-step") || "1", 10)));
+    return Math.max(hookMax, domMax);
+  }
+
+  function parseCameraSpec(raw) {
+    if (!raw) return null;
+    const parts = String(raw)
+      .split(",")
+      .map((x) => parseFloat(x.trim()));
+    if (parts.length < 3 || parts.some((n) => Number.isNaN(n))) return null;
+    return { tx: parts[0], ty: parts[1], scale: parts[2] };
+  }
+
+  function projectWorldPoint(wx, wy, cam = currentWorldSnapshot.camera) {
+    const c = cam || { tx: 0, ty: 0, scale: 1 };
+    const cx = STAGE_W * 0.5;
+    const cy = STAGE_H * 0.5;
+    return {
+      x: Math.round(((wx - cx) * c.scale + cx + c.tx) * 100) / 100,
+      y: Math.round(((wy - cy) * c.scale + cy + c.ty) * 100) / 100
+    };
+  }
+
+  function parseXY(raw) {
+    if (!raw) return null;
+    const parts = String(raw).split(",").map((x) => parseFloat(x.trim()));
+    if (parts.length < 2 || Number.isNaN(parts[0]) || Number.isNaN(parts[1])) return null;
+    return { x: parts[0], y: parts[1] };
+  }
+
+  function syncWorldPins(sceneEl, camSpec) {
+    if (!sceneEl) return;
+    sceneEl.querySelectorAll("[data-world-pin]").forEach((el) => {
+      const pt = parseXY(el.getAttribute("data-world-pin"));
+      if (!pt) return;
+      const proj = projectWorldPoint(pt.x, pt.y, camSpec);
+      const tag = el.tagName.toLowerCase();
+      if (tag === "circle" || tag === "ellipse") {
+        el.setAttribute("cx", String(proj.x));
+        el.setAttribute("cy", String(proj.y));
+      } else if (el instanceof SVGElement) {
+        el.setAttribute("transform", `translate(${proj.x}, ${proj.y})`);
+      } else {
+        el.style.left = `${proj.x}px`;
+        el.style.top = `${proj.y}px`;
+      }
+    });
+    sceneEl.querySelectorAll("[data-world-target]").forEach((el) => {
+      const pt = parseXY(el.getAttribute("data-world-target"));
+      if (!pt) return;
+      const proj = projectWorldPoint(pt.x, pt.y, camSpec);
+      if (el.tagName.toLowerCase() === "line") {
+        el.setAttribute("x2", String(proj.x));
+        el.setAttribute("y2", String(proj.y));
+      }
+    });
+    sceneEl.querySelectorAll("[data-world-from]").forEach((el) => {
+      const pt = parseXY(el.getAttribute("data-world-from"));
+      if (!pt) return;
+      const proj = projectWorldPoint(pt.x, pt.y, camSpec);
+      if (el.tagName.toLowerCase() === "line") {
+        el.setAttribute("x1", String(proj.x));
+        el.setAttribute("y1", String(proj.y));
+      }
+    });
+  }
+
+  function syncWorldStage(sceneEl, stepVal, instant = false) {
+    if (!worldEl || !sceneEl) return;
+    const sid = sceneEl.getAttribute("data-scene-id") || "";
+    let wState = sceneEl.getAttribute("data-world-state") || sid;
+    let camSpec = parseCameraSpec(sceneEl.getAttribute("data-world-camera")) || { tx: 0, ty: 0, scale: 1 };
+    const worldBg = sceneEl.getAttribute("data-world-bg");
+
+    const effStep = revealAllSteps || reducedMotion ? 99 : stepVal;
+    let bestReq = -1;
+    // Support declarative data-step-camera="1:tx,ty,scale;2:tx,ty,scale" directly on <section>
+    const stepCamAttr = sceneEl.getAttribute("data-step-camera");
+    if (stepCamAttr) {
+      stepCamAttr.split(";").forEach((entry) => {
+        const kv = entry.split(":");
+        if (kv.length !== 2) return;
+        const req = parseInt(kv[0].trim(), 10);
+        const parsed = parseCameraSpec(kv[1]);
+        if (!Number.isNaN(req) && parsed && req <= effStep && req >= bestReq) {
+          bestReq = req;
+          camSpec = parsed;
+        }
+      });
+    }
+
+    const stepNodes = Array.from(sceneEl.querySelectorAll("[data-step]"));
+    stepNodes.forEach((n) => {
+      const req = parseInt(n.getAttribute("data-step") || "1", 10);
+      if (req <= effStep && req >= bestReq) {
+        const bCam = parseCameraSpec(n.getAttribute("data-beat-camera"));
+        const bState = n.getAttribute("data-beat-world-state");
+        if (bCam || bState) {
+          bestReq = req;
+          if (bCam) camSpec = bCam;
+          if (bState) wState = bState;
+        }
+      }
+    });
+
+    const forceInstant = Boolean(instant || reducedMotion || revealAllSteps);
+    if (forceInstant) {
+      worldEl.classList.add("cif-world-instant");
+    }
+    worldEl.setAttribute("data-active-world-state", wState);
+    worldEl.setAttribute("data-active-scene", sid);
+    worldEl.setAttribute("data-active-step", String(stepVal));
+    if (worldBg) {
+      worldEl.style.backgroundColor = worldBg;
+      stage.style.backgroundColor = worldBg;
+    }
+    if (worldCam) {
+      worldCam.style.transform =
+        `translate3d(${camSpec.tx}px, ${camSpec.ty}px, 0) scale(${camSpec.scale})`;
+    }
+    syncWorldPins(sceneEl, camSpec);
+    if (forceInstant) {
+      void worldEl.offsetWidth;
+      requestAnimationFrame(() => worldEl.classList.remove("cif-world-instant"));
+    }
+
+    currentWorldSnapshot = { worldState: wState, sceneId: sid, step: stepVal, camera: camSpec };
+    window.dispatchEvent(
+      new CustomEvent("cif:worldTransition", {
+        detail: {
+          sceneId: sid,
+          index: currentIndex,
+          step: stepVal,
+          worldState: wState,
+          camera: camSpec,
+          instant: forceInstant
+        }
+      })
+    );
+  }
+
+  function syncSteps(sceneEl, stepVal) {
+    const stepNodes = Array.from(sceneEl.querySelectorAll("[data-step]"));
+    const maxStep = getMaxStep(sceneEl);
+    stepNodes.forEach((n) => {
+      const req = parseInt(n.getAttribute("data-step") || "1", 10);
+      n.classList.toggle("is-step-visible", revealAllSteps || reducedMotion || req <= stepVal);
+    });
+    if (worldEl && sceneEl === scenes[currentIndex]) {
+      syncWorldStage(sceneEl, stepVal, false);
+    }
+    return maxStep;
+  }
+
+  function parseCssMaxMs(el) {
+    const cs = getComputedStyle(el);
+    const parseList = (raw) =>
+      String(raw || "0s")
+        .split(",")
+        .map((t) => {
+          const s = t.trim();
+          if (s.endsWith("ms")) return parseFloat(s) || 0;
+          if (s.endsWith("s")) return (parseFloat(s) || 0) * 1000;
+          return 0;
+        });
+    const tDurs = parseList(cs.transitionDuration);
+    const tDels = parseList(cs.transitionDelay);
+    const aDurs = parseList(cs.animationDuration);
+    const aDels = parseList(cs.animationDelay);
+    const tMax = Math.max(0, ...tDurs.map((d, i) => (d > 0 ? d + (tDels[i % tDels.length] || 0) : 0)));
+    const aMax = Math.max(0, ...aDurs.map((d, i) => (d > 0 ? d + (aDels[i % aDels.length] || 0) : 0)));
+    return Math.round(Math.max(tMax, aMax));
+  }
+
+  function resolveBeatSpec(sceneEl, stepIdx) {
+    const sid = sceneEl.getAttribute("data-scene-id") || "";
+    const hooks = sceneHooks.get(sid);
+    const hookBeat = hooks && Array.isArray(hooks.beats) ? hooks.beats[stepIdx] : null;
+    const stepNodes = Array.from(sceneEl.querySelectorAll(`[data-step="${stepIdx}"]`));
+    const primaryNode = stepNodes[0] || (stepIdx === 0 ? sceneEl : null);
+
+    const attrMs = primaryNode ? parseInt(primaryNode.getAttribute("data-beat-ms") || "0", 10) : 0;
+    const attrSettle = primaryNode ? primaryNode.getAttribute("data-settle-mode") : null;
+    const attrClass = primaryNode ? primaryNode.getAttribute("data-motion-class") : null;
+    const attrCue = primaryNode ? primaryNode.getAttribute("data-cue-label") : null;
+
+    let autoCssMs = 0;
+    if (!hookBeat && !attrMs && stepIdx > 0 && stepNodes.length > 0 && !reducedMotion && !revealAllSteps) {
+      autoCssMs = Math.max(0, ...stepNodes.map(parseCssMaxMs));
+    }
+
+    const hasExplicitMandatory = Boolean((hookBeat && hookBeat.mandatoryMs > 0) || attrMs > 0);
+    const mandatoryMs = hookBeat && typeof hookBeat.mandatoryMs === "number"
+      ? hookBeat.mandatoryMs
+      : attrMs > 0
+        ? attrMs
+        : autoCssMs;
+
+    const settleMode =
+      (hookBeat && hookBeat.settleMode) ||
+      attrSettle ||
+      "still";
+
+    const motionClass =
+      (hookBeat && hookBeat.motionClass) ||
+      attrClass ||
+      (mandatoryMs === 0 ? (settleMode === "ambient" ? "ambient" : "stillness") : settleMode === "ambient" ? "ambient" : "finite");
+
+    const seekCapability = hooks
+      ? Boolean(typeof hooks.onSeek === "function" || hooks.seekCapability === true || (hookBeat && hookBeat.seekCapability === true))
+      : true;
+
+    return {
+      id: (hookBeat && hookBeat.id) || `beat-${stepIdx}`,
+      mandatoryMs: Math.max(0, mandatoryMs),
+      hasExplicitMandatory,
+      settleMode: settleMode === "ambient" ? "ambient" : "still",
+      motionClass,
+      cueLabel: (hookBeat && hookBeat.cueLabel) || attrCue || "",
+      seekCapability
+    };
+  }
+
+  function getElapsedBeatMs() {
+    if (beatState === "COMPLETED" || beatState === "HOLDING") {
+      return currentBeatSpec.mandatoryMs;
+    }
+    if (beatState === "PAUSED") {
+      return Math.min(currentBeatSpec.mandatoryMs, Math.round(beatElapsedPrior));
+    }
+    if (beatState === "PLAYING") {
+      const live = beatElapsedPrior + (performance.now() - beatStartedAt);
+      return Math.min(currentBeatSpec.mandatoryMs || Math.round(live), Math.max(0, Math.round(live)));
+    }
+    return 0;
+  }
+
+  function computeNextAction() {
+    if (pendingExitCancel || beatState === "EXITING") return "FAST_CUT_EXIT";
+    const maxStep = getMaxStep(scenes[currentIndex]);
+    if (beatState === "PLAYING") {
+      if (advancePolicy === "snap-all" || (advancePolicy === "snap" && currentBeatSpec.hasExplicitMandatory)) {
+        return "SNAP_COMPLETE";
+      }
+      if (advancePolicy === "guard" && currentBeatSpec.hasExplicitMandatory) {
+        return "WAIT_GUARD";
+      }
+    }
+    if (!revealAllSteps && !reducedMotion && currentStep < maxStep) return "NEXT_BEAT";
+    if (currentIndex + 1 < scenes.length) return "NEXT_SCENE";
+    return "END_OF_DECK";
+  }
+
+  function getBeatStateSnapshot() {
+    const activeScene = scenes[currentIndex];
+    const sceneId = activeScene ? activeScene.getAttribute("data-scene-id") || "" : "";
+    const maxStep = getMaxStep(activeScene);
+    const remainingBeats = revealAllSteps || reducedMotion ? 0 : Math.max(0, maxStep - currentStep);
+    const nextAction = computeNextAction();
+    const canAdvance =
+      beatState === "HOLDING" ||
+      beatState === "COMPLETED" ||
+      beatState === "READY" ||
+      beatState === "PAUSED" ||
+      beatState === "FAILED" ||
+      nextAction === "NEXT_BEAT" ||
+      nextAction === "NEXT_SCENE";
+    const tel = window.__CIF_TELEMETRY__;
+    const gpuSleeping = tel ? performance.now() - tel.getLastRafTs() > 120 : true;
+    return {
+      sceneId,
+      index: currentIndex,
+      totalScenes: scenes.length,
+      step: currentStep,
+      maxStep,
+      remainingBeats,
+      beatId: currentBeatSpec.id,
+      state: beatState,
+      motionClass: currentBeatSpec.motionClass,
+      settleMode: currentBeatSpec.settleMode,
+      elapsedMs: getElapsedBeatMs(),
+      mandatoryMs: currentBeatSpec.mandatoryMs,
+      canAdvance: beatState !== "PLAYING" && beatState !== "EXITING" ? true : canAdvance && !currentBeatSpec.hasExplicitMandatory && advancePolicy === "immediate",
+      readyForPresenter: beatState === "HOLDING" || beatState === "COMPLETED",
+      isAmbient: beatState === "HOLDING" && currentBeatSpec.settleMode === "ambient",
+      seekCapability: currentBeatSpec.seekCapability,
+      cueLabel: currentBeatSpec.cueLabel,
+      nextAction,
+      mode: experienceMode,
+      advancePolicy,
+      gpuSleeping
+    };
+  }
+
+  // Refine canAdvance strictly: PLAYING is false; HOLDING/COMPLETED/READY/PAUSED/FAILED is true
+  function getAuthoritativeBeatState() {
+    const snap = getBeatStateSnapshot();
+    snap.canAdvance =
+      beatState === "HOLDING" ||
+      beatState === "COMPLETED" ||
+      beatState === "READY" ||
+      beatState === "PAUSED" ||
+      beatState === "INTERRUPTED" ||
+      beatState === "FAILED";
+    return snap;
+  }
+
+  function scheduleAutoPlayIfReady() {
+    clearTimeout(autoPlayTimer);
+    autoPlayTimer = null;
+    if (experienceMode !== "autoplay" || motionPaused) return;
+    if (beatState !== "HOLDING" && beatState !== "COMPLETED") return;
+    const gen = navGeneration;
+    autoPlayTimer = setTimeout(() => {
+      if (gen !== navGeneration || experienceMode !== "autoplay" || motionPaused) return;
+      const maxStep = getMaxStep(scenes[currentIndex]);
+      if (currentStep < maxStep || currentIndex + 1 < scenes.length) {
+        stepNext({ force: true });
+      }
+    }, 1600);
+  }
+
+  function transitionBeatState(nextState, extra = {}) {
+    const prevState = beatState;
+    beatState = nextState;
+    const detail = { ...getAuthoritativeBeatState(), prevState, ...extra };
+    updateControlSurfaces();
+    window.dispatchEvent(new CustomEvent("cif:beatStateChanged", { detail }));
+    if ((nextState === "HOLDING" || nextState === "COMPLETED") && prevState !== nextState) {
+      window.dispatchEvent(
+        new CustomEvent("cif:beatCompleted", {
+          detail: {
+            sceneId: detail.sceneId,
+            index: detail.index,
+            step: detail.step,
+            beatId: detail.beatId,
+            settleMode: detail.settleMode,
+            state: nextState
+          }
+        })
+      );
+      scheduleAutoPlayIfReady();
+    }
+    notifyParentFrame();
+    publishSyncState();
+  }
+
+  function startBeatLifecycle(sceneEl, stepIdx, opts = {}) {
+    clearBeatTimers();
+    const gen = navGeneration;
+    currentBeatSpec = resolveBeatSpec(sceneEl, stepIdx);
+    beatElapsedPrior = 0;
+    beatStartedAt = performance.now();
+
+    if (opts.settled || reducedMotion || revealAllSteps || currentBeatSpec.mandatoryMs <= 0) {
+      beatElapsedPrior = currentBeatSpec.mandatoryMs;
+      transitionBeatState("READY");
+      const targetSettled =
+        !reducedMotion && currentBeatSpec.settleMode === "ambient" ? "HOLDING" : "COMPLETED";
+      transitionBeatState(targetSettled);
+      return;
+    }
+
+    transitionBeatState("READY");
+    if (motionPaused) {
+      prePauseBeatState = "PLAYING";
+      transitionBeatState("PAUSED");
+      return;
+    }
+
+    transitionBeatState("PLAYING");
+
+    const settleTarget = currentBeatSpec.settleMode === "ambient" ? "HOLDING" : "COMPLETED";
+    const finishIfCurrent = () => {
+      if (gen !== navGeneration || beatState !== "PLAYING") return;
+      clearBeatTimers();
+      beatElapsedPrior = currentBeatSpec.mandatoryMs;
+      transitionBeatState(settleTarget);
+    };
+
+    // Listen to real CSS transitionend/animationend on declarative [data-step] nodes when applicable
+    const sid = sceneEl.getAttribute("data-scene-id") || "";
+    if (!sceneHooks.has(sid) && stepIdx > 0) {
+      const stepNodes = Array.from(sceneEl.querySelectorAll(`[data-step="${stepIdx}"]`));
+      if (stepNodes.length > 0) {
+        let remaining = stepNodes.length;
+        const onEnd = (ev) => {
+          if (!stepNodes.includes(ev.target)) return;
+          ev.target.removeEventListener("transitionend", onEnd);
+          ev.target.removeEventListener("animationend", onEnd);
+          remaining--;
+          if (remaining <= 0) finishIfCurrent();
+        };
+        stepNodes.forEach((n) => {
+          n.addEventListener("transitionend", onEnd);
+          n.addEventListener("animationend", onEnd);
+        });
+      }
+    }
+
+    beatTimer = setTimeout(finishIfCurrent, currentBeatSpec.mandatoryMs + 25);
+  }
+
+  function buildHookContext(sceneEl, stepIdx, extra = {}) {
+    const gen = navGeneration;
+    const sceneId = sceneEl.getAttribute("data-scene-id") || "";
+    return {
+      sceneId,
+      index: currentIndex,
+      sceneEl,
+      step: stepIdx,
+      state: CIFState.snapshot(),
+      reducedMotion,
+      completeBeat(settleOverride) {
+        if (gen !== navGeneration) return;
+        clearBeatTimers();
+        const mode = settleOverride || currentBeatSpec.settleMode;
+        beatElapsedPrior = currentBeatSpec.mandatoryMs;
+        transitionBeatState(mode === "ambient" && !reducedMotion ? "HOLDING" : "COMPLETED");
+      },
+      reportBeatState(stateName, info) {
+        if (gen !== navGeneration) return;
+        if (stateName === "HOLDING" || stateName === "COMPLETED") clearBeatTimers();
+        transitionBeatState(stateName, info || {});
+      },
+      ...extra
+    };
+  }
+
+  function invokeHook(sceneEl, hookName, payload) {
+    if (!sceneEl) return undefined;
+    const sid = sceneEl.getAttribute("data-scene-id") || "";
+    const hooks = sceneHooks.get(sid);
+    if (hooks && typeof hooks[hookName] === "function") {
+      try {
+        const res = hooks[hookName](payload);
+        if (res && typeof res.then === "function" && (hookName === "onEnter" || hookName === "onStep")) {
+          const gen = navGeneration;
+          res.then(
+            () => {
+              if (gen === navGeneration && beatState === "PLAYING") {
+                clearBeatTimers();
+                transitionBeatState(currentBeatSpec.settleMode === "ambient" ? "HOLDING" : "COMPLETED");
+              }
+            },
+            (err) => {
+              if (gen === navGeneration) {
+                clearBeatTimers();
+                transitionBeatState("FAILED", { error: String(err && err.message ? err.message : err) });
+              }
+            }
+          );
+        }
+        return res;
+      } catch (err) {
+        clearBeatTimers();
+        transitionBeatState("FAILED", { error: String(err && err.message ? err.message : err) });
+      }
+    }
+    return undefined;
+  }
+
+  function formatBeatPillLabel(snap) {
+    if (snap.state === "PLAYING") return "▶ Playing";
+    if (snap.state === "HOLDING") return "✦ Ready (Ambient)";
+    if (snap.state === "COMPLETED") return "✓ Ready";
+    if (snap.state === "PAUSED") return "⏸ Paused";
+    if (snap.state === "EXITING") return "⇄ Transition";
+    if (snap.state === "FAILED") return "⚠ Degraded (Ready)";
+    return "● Ready";
+  }
+
+  function getReviewAddress() {
+    const activeScene = scenes[currentIndex];
+    const sid = activeScene ? activeScene.getAttribute("data-scene-id") || "scn-01" : "scn-01";
+    const phase = beatState === "PLAYING" ? "playing" : "settled";
+    return `#scene=${encodeURIComponent(sid)}&step=${currentStep}&phase=${phase}`;
+  }
+
+  function updateControlSurfaces() {
+    const activeScene = scenes[currentIndex];
+    if (!activeScene) return;
+    const snap = getAuthoritativeBeatState();
+    const meta = (manifest.scenes && manifest.scenes[currentIndex]) || {};
+
+    // 1. Dock Counter, Beat Pill, Next Intent & Split Pause / Reduced-Motion buttons
+    const counterEl = dock.querySelector('[data-role="counter"]');
+    if (counterEl) {
+      const beatTag =
+        snap.maxStep > 0 && !revealAllSteps
+          ? ` <span class="cif-counter-beat" style="color:#94A3B8;">· ${Math.min(snap.step, snap.maxStep)}/${snap.maxStep} (${snap.remainingBeats} left)</span>`
+          : "";
+      counterEl.innerHTML = `${snap.index + 1}/${snap.totalScenes}${beatTag}`;
+    }
+
+    const pillEl = dock.querySelector('[data-role="beat-pill"]');
+    if (pillEl) {
+      pillEl.setAttribute("data-beat-state", snap.state);
+      pillEl.textContent = formatBeatPillLabel(snap);
+    }
+
+    const nextBtn = dock.querySelector('[data-act="next"]');
+    if (nextBtn) {
+      nextBtn.setAttribute("data-next-intent", snap.nextAction);
+      nextBtn.title =
+        snap.nextAction === "SNAP_COMPLETE"
+          ? "Hoàn tất ngay hiệu ứng hiện tại (→)"
+          : snap.nextAction === "NEXT_BEAT"
+            ? "Chuyển sang Beat tiếp theo (→)"
+            : snap.nextAction === "NEXT_SCENE"
+              ? "Chuyển sang Cảnh tiếp theo (→)"
+              : "Cuối bài trình chiếu";
+    }
+
+    const pauseBtn = dock.querySelector('[data-act="pause"]');
+    if (pauseBtn) {
+      pauseBtn.setAttribute("aria-pressed", String(motionPaused));
+      pauseBtn.textContent = motionPaused ? "▶" : "⏸";
+    }
+    const rmBtn = dock.querySelector('[data-act="reduced-motion"]');
+    if (rmBtn) {
+      rmBtn.setAttribute("aria-pressed", String(reducedMotion));
+    }
+
+    // 2. Review Workspace updates
+    if (experienceMode === "review") {
+      reviewBar.querySelector("[data-rv-title]").textContent =
+        `${snap.index + 1}/${snap.totalScenes} · ${snap.sceneId} · Beat ${snap.step}/${snap.maxStep} [${snap.state}]`;
+      reviewBar.querySelector("[data-rv-warn]").textContent = lastAddressWarning
+        ? `⚠ Không tìm thấy '${lastAddressWarning.requested}' — đã chuyển về cảnh hợp lệ`
+        : "";
+      reviewBottom.querySelector("[data-rv-addr]").textContent = getReviewAddress();
+
+      const midBtn = reviewBottom.querySelector('[data-rv-act="state-mid"]');
+      const scrubInput = reviewBottom.querySelector("[data-rv-scrub]");
+      const scrubLabel = reviewBottom.querySelector("[data-rv-scrub-label]");
+      const canScrub = snap.seekCapability && snap.mandatoryMs > 0;
+      if (midBtn) midBtn.disabled = !canScrub;
+      if (scrubInput) {
+        scrubInput.disabled = !canScrub;
+        scrubInput.max = String(Math.max(100, snap.mandatoryMs || 1000));
+        scrubInput.value = String(snap.elapsedMs);
+      }
+      if (scrubLabel) {
+        scrubLabel.textContent = snap.seekCapability
+          ? snap.mandatoryMs > 0
+            ? `${snap.elapsedMs}/${snap.mandatoryMs}ms`
+            : "Static (0ms)"
+          : "Seek unavailable (discrete states)";
+      }
+
+      const beatsWrap = reviewBottom.querySelector("[data-rv-beats]");
+      if (beatsWrap) {
+        beatsWrap.innerHTML = "";
+        for (let b = 0; b <= snap.maxStep; b++) {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "cif-rv-beat-chip" + (b === snap.step ? " is-active" : "");
+          const bSpec = resolveBeatSpec(activeScene, b);
+          chip.textContent = `Beat ${b}${bSpec.cueLabel ? ": " + bSpec.cueLabel.slice(0, 22) : ""}`;
+          chip.addEventListener("click", () => {
+            goTo(currentIndex, true, b, "cut", true);
+          });
+          beatsWrap.appendChild(chip);
+        }
+      }
+      reviewRail.querySelectorAll(".cif-rv-scene-btn").forEach((b, i) => {
+        b.classList.toggle("is-active", i === currentIndex);
+      });
+    }
+
+    // 3. Standalone Presenter Console (if self-hosted in same window)
+    if (isPresenterConsoleRole) {
+      renderPresenterConsolePayload({
+        deckTitle: manifest.title || document.title,
+        sceneTitle: meta.title || snap.sceneId,
+        speakerNotes: meta.speaker_notes || activeScene.getAttribute("data-notes") || "",
+        beat: snap
+      });
+    }
+  }
+
+  function renderReviewWorkspace() {
+    reviewRail.innerHTML = "";
+    scenes.forEach((scn, idx) => {
+      const meta = (manifest.scenes && manifest.scenes[idx]) || {};
+      const sid = scn.getAttribute("data-scene-id") || meta.scene_id || "scn-" + (idx + 1);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cif-rv-scene-btn" + (idx === currentIndex ? " is-active" : "");
+      btn.innerHTML =
+        `<div style="font-family:var(--cif-font-mono);font-size:10.5px;color:#94A3B8;">${idx + 1}. ${escapeHtml(sid)}</div>` +
+        `<div style="font-weight:600;margin-top:2px;">${escapeHtml(meta.title || sid)}</div>`;
+      btn.addEventListener("click", () => goTo(idx, true, 0, "cut", true));
+      reviewRail.appendChild(btn);
+    });
+    updateControlSurfaces();
+  }
+
+  function formatHumanConsoleBeatLabel(snap) {
+    if (snap.state === "PLAYING") return "▶ Đang diễn hoạt nhịp";
+    if (snap.state === "HOLDING") return "✦ Sẵn sàng · Nền sống động";
+    if (snap.state === "COMPLETED") return "✓ Sẵn sàng chuyển tiếp";
+    if (snap.state === "PAUSED") return "⏸ Đang tạm dừng";
+    if (snap.state === "EXITING") return "⇄ Đang chuyển cảnh";
+    if (snap.state === "FAILED") return "⚠ Chế độ dự phòng (Sẵn sàng)";
+    return "✓ Sẵn sàng";
+  }
+
+  function formatHumanNextAction(action) {
+    if (action === "SNAP_COMPLETE") return "Nhấp Tiếp theo → Hoàn tất ngay hiệu ứng hiện tại";
+    if (action === "WAIT_GUARD") return "Đang khóa nhịp bắt buộc — chờ hiệu ứng hoàn tất";
+    if (action === "NEXT_BEAT") return "Nhấp Tiếp theo → Mở nhịp kế tiếp trong cảnh";
+    if (action === "NEXT_SCENE") return "Nhấp Tiếp theo → Chuyển sang cảnh kế tiếp";
+    if (action === "FAST_CUT_EXIT") return "Nhấp Tiếp theo → Chuyển nhanh sang cảnh kế";
+    return "Đã ở nhịp cuối của bài trình chiếu";
+  }
+
+  function renderPresenterConsolePayload(data) {
+    if (!data || !data.beat) return;
+    ensureConsolePreviewFrames();
+    const b = data.beat;
+    const nextIdx = b.index + 1 < b.totalScenes ? b.index + 1 : -1;
+    const nextMeta = nextIdx >= 0 && manifest.scenes ? manifest.scenes[nextIdx] || {} : null;
+
+    consoleRoot.querySelector("[data-cs-deck]").textContent = data.deckTitle || "";
+    consoleRoot.querySelector("[data-cs-pos]").textContent =
+      `Cảnh ${b.index + 1} / ${b.totalScenes} · Nhịp ${b.step} / ${b.maxStep}`;
+    consoleRoot.querySelector("[data-cs-title]").textContent = data.sceneTitle || b.sceneId;
+
+    const curCap = consoleRoot.querySelector("[data-cs-cur-caption]");
+    if (curCap) {
+      curCap.textContent = `${b.index + 1}/${b.totalScenes} · ${data.sceneTitle || b.sceneId}`;
+    }
+    const nxtCap = consoleRoot.querySelector("[data-cs-next-caption]");
+    if (nxtCap) {
+      nxtCap.textContent = nextMeta
+        ? `${nextIdx + 1}/${b.totalScenes} · ${nextMeta.title || nextMeta.scene_id || ""}`
+        : "Kết thúc bài";
+    }
+    const endMask = consoleRoot.querySelector("[data-cs-end-mask]");
+    if (endMask) {
+      endMask.style.display = nextIdx < 0 ? "flex" : "none";
+    }
+
+    latestPreviewTargets = { curIdx: b.index, curStep: b.step, nextIdx };
+    const previewKey = `${b.index}:${b.step}:${b.totalScenes}`;
+    if (previewKey !== lastPreviewKey) {
+      lastPreviewKey = previewKey;
+      pushPreviewFramePositions();
+      setTimeout(pushPreviewFramePositions, 160);
+    }
+
+    const pill = consoleRoot.querySelector("[data-cs-pill]");
+    pill.setAttribute("data-beat-state", b.state);
+    pill.textContent = formatHumanConsoleBeatLabel(b);
+    consoleRoot.querySelector("[data-cs-remaining]").textContent =
+      b.remainingBeats > 0 ? `Còn ${b.remainingBeats} nhịp trong cảnh này` : "Đã mở trọn các nhịp trong cảnh";
+    consoleRoot.querySelector("[data-cs-next-action]").textContent = formatHumanNextAction(b.nextAction);
+    consoleRoot.querySelector("[data-cs-cue]").textContent =
+      b.cueLabel ? `Chỉ dẫn nhịp hiện tại: ${b.cueLabel}` : `Nhịp ${b.step} đang hiển thị ổn định`;
+    consoleRoot.querySelector("[data-cs-notes]").textContent =
+      data.speakerNotes || "Chưa có ghi chú riêng cho cảnh này.";
+  }
+
+  function publishSyncState() {
+    if (!syncChannel || isPresenterConsoleRole) return;
+    const activeScene = scenes[currentIndex];
+    const meta = (manifest.scenes && manifest.scenes[currentIndex]) || {};
+    try {
+      syncChannel.postMessage({
+        type: "cif:syncState",
+        deckTitle: manifest.title || document.title,
+        sceneTitle: meta.title || "",
+        speakerNotes: meta.speaker_notes || (activeScene && activeScene.getAttribute("data-notes")) || "",
+        beat: getAuthoritativeBeatState()
+      });
+    } catch (_) {}
+  }
+
+  function notifyParentFrame() {
+    if (window.parent && window.parent !== window) {
+      const activeScene = scenes[currentIndex];
+      const meta = (manifest.scenes && manifest.scenes[currentIndex]) || {};
+      const snap = getAuthoritativeBeatState();
+      window.parent.postMessage(
+        {
+          type: "cif:sceneChanged",
+          index: currentIndex,
+          total: scenes.length,
+          scene_id: snap.sceneId,
+          step: currentStep,
+          max_step: snap.maxStep,
+          remaining_beats: snap.remainingBeats,
+          title: meta.title || "",
+          beat_state: snap,
+          state: CIFState.snapshot()
+        },
+        "*"
+      );
+    }
+  }
+
+  function renderOverview() {
+    overviewGrid.innerHTML = "";
+    scenes.forEach((scn, idx) => {
+      const meta = (manifest.scenes && manifest.scenes[idx]) || {};
+      const sceneId = scn.getAttribute("data-scene-id") || meta.scene_id || "scn-" + (idx + 1);
+      const title = meta.title || scn.getAttribute("data-title") || "Slide " + (idx + 1);
+      const role = meta.narrative_role || scn.getAttribute("data-role") || "Scene";
+      const chapterLabel = meta.chapter ? meta.chapter : "Cảnh " + (idx + 1);
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "cif-overview-card" + (idx === currentIndex ? " is-current" : "");
+      card.innerHTML =
+        '<span class="cif-overview-meta">' +
+        escapeHtml(chapterLabel + " · " + role) +
+        "</span>" +
+        '<strong style="font-size:16px;line-height:1.35;">' +
+        escapeHtml(title) +
+        "</strong>" +
+        '<span style="font-size:13px;color:#CBD5E1;line-height:1.45;">' +
+        escapeHtml(meta.main_message || "") +
+        "</span>";
+      card.addEventListener("click", () => {
+        goTo(idx);
+        toggleOverview(false);
+      });
+      overviewGrid.appendChild(card);
+    });
+  }
+
+  function updateNotes() {
+    const meta = (manifest.scenes && manifest.scenes[currentIndex]) || {};
+    const scn = scenes[currentIndex];
+    const sceneId = scn.getAttribute("data-scene-id") || meta.scene_id || "";
+    const notesText =
+      meta.speaker_notes ||
+      scn.getAttribute("data-notes") ||
+      "Chưa có ghi chú riêng cho cảnh này.";
+    const sources = Array.isArray(meta.sources) ? meta.sources : [];
+    notesDrawer.querySelector("[data-notes-title]").textContent =
+      "GHI CHÚ · " + (currentIndex + 1) + "/" + scenes.length + " (" + sceneId + ")";
+    notesDrawer.querySelector("[data-notes-body]").textContent = notesText;
+    notesDrawer.querySelector("[data-notes-sources]").textContent =
+      sources.length > 0 ? "Nguồn & Dữ kiện: " + sources.join(" | ") : "";
+  }
+
+  function flushPendingLeaveCleanup() {
+    if (pendingLeaveCleanup) {
+      const item = pendingLeaveCleanup;
+      pendingLeaveCleanup = null;
+      invokeHook(item.sceneEl, "onExit", item.payload);
+    }
+  }
+
+  function clearTransitionClasses() {
+    if (leaveTimer) {
+      clearTimeout(leaveTimer);
+      leaveTimer = null;
+    }
+    scenes.forEach((s) => {
+      s.classList.remove(
+        "is-leaving",
+        "is-leaving-fade",
+        "is-entering-crossfade",
+        "is-entering-chapter-wipe",
+        "is-entering-depth-zoom",
+        "is-entering-cut",
+        "cif-beat-settled"
+      );
+    });
+    flushPendingLeaveCleanup();
+  }
+
+  function applySceneSwitch(index, updateHash = true, initialStep = null, transitionOverride = null, settleImmediately = false) {
+    navGeneration++;
+    clearBeatTimers();
+    const clamped = Math.max(0, Math.min(scenes.length - 1, index));
+    const prevScene = scenes[currentIndex];
+    const isSceneChange = clamped !== currentIndex;
+    currentIndex = clamped;
+    const activeScene = scenes[currentIndex];
+    const meta = (manifest.scenes && manifest.scenes[currentIndex]) || {};
+    const sceneId = activeScene.getAttribute("data-scene-id") || "slide-" + (currentIndex + 1);
+
+    clearTransitionClasses();
+
+    const trName =
+      transitionOverride ||
+      activeScene.getAttribute("data-transition") ||
+      meta.transition ||
+      "crossfade";
+    const animateTransition = isSceneChange && !reducedMotion && !revealAllSteps && trName !== "cut";
+
+    const exitPayload =
+      isSceneChange && prevScene
+        ? {
+            sceneId: prevScene.getAttribute("data-scene-id") || "",
+            nextSceneId: sceneId
+          }
+        : null;
+
+    if (exitPayload && prevScene) {
+      invokeHook(prevScene, "onLeaveStart", exitPayload);
+    }
+
+    const nextBg = getComputedStyle(activeScene).backgroundColor;
+    const hasOpaqueSceneBg = nextBg && nextBg !== "rgba(0, 0, 0, 0)" && nextBg !== "transparent";
+    if (hasOpaqueSceneBg && !animateTransition) {
+      stage.style.backgroundColor = nextBg;
+    }
+
+    scenes.forEach((scn, idx) => {
+      const active = idx === currentIndex;
+      scn.classList.toggle("is-active", active);
+      scn.setAttribute("aria-hidden", active ? "false" : "true");
+    });
+
+    if (settleImmediately) {
+      activeScene.classList.add("cif-beat-settled");
+    }
+
+    if (animateTransition && prevScene) {
+      prevScene.classList.add("is-leaving");
+      if (trName !== "chapter-wipe" || !hasOpaqueSceneBg) {
+        prevScene.classList.add("is-leaving-fade");
+      }
+      const enterCls =
+        trName === "chapter-wipe"
+          ? "is-entering-chapter-wipe"
+          : trName === "depth-zoom"
+            ? "is-entering-depth-zoom"
+            : "is-entering-crossfade";
+      activeScene.classList.add(enterCls);
+      if (exitPayload) {
+        pendingLeaveCleanup = { sceneEl: prevScene, payload: exitPayload };
+      }
+      leaveTimer = setTimeout(() => {
+        prevScene.classList.remove("is-leaving", "is-leaving-fade");
+        activeScene.classList.remove(enterCls);
+        if (hasOpaqueSceneBg) {
+          stage.style.backgroundColor = nextBg;
+        }
+        leaveTimer = null;
+        flushPendingLeaveCleanup();
+      }, 520);
+    } else if (exitPayload && prevScene) {
+      invokeHook(prevScene, "onExit", exitPayload);
+    }
+
+    const maxStep = getMaxStep(activeScene);
+    if (revealAllSteps || reducedMotion || maxStep === 0) {
+      currentStep = maxStep > 0 ? maxStep : 0;
+      syncSteps(activeScene, 99);
+    } else {
+      currentStep = initialStep !== null ? Math.min(initialStep, maxStep) : 0;
+      syncSteps(activeScene, currentStep);
+    }
+    if (worldEl) {
+      syncWorldStage(activeScene, currentStep, !animateTransition || settleImmediately);
+    }
+
+    const pct = scenes.length === 1 ? 100 : ((currentIndex + 1) / scenes.length) * 100;
+    progressBar.style.width = pct.toFixed(2) + "%";
+
+    liveRegion.textContent =
+      "Slide " + (currentIndex + 1) + " trên " + scenes.length + ": " + (meta.title || sceneId);
+
+    if (updateHash) {
+      const newHash =
+        experienceMode === "review"
+          ? getReviewAddress()
+          : "#scene=" + encodeURIComponent(sceneId);
+      if (window.location.hash !== newHash) {
+        history.replaceState(null, "", newHash);
+      }
+    }
+
+    syncDeclarativeStateDom();
+    manageSceneMedia(activeScene);
+    updateNotes();
+    if (overviewOpen) renderOverview();
+
+    startBeatLifecycle(activeScene, currentStep, { settled: settleImmediately });
+    if (window.__CIF_TELEMETRY__ && Array.isArray(window.__CIF_TELEMETRY__.glRecords)) {
+      const recs = window.__CIF_TELEMETRY__.glRecords;
+      for (let i = recs.length - 1; i >= 0; i--) {
+        const r = recs[i];
+        if (r.canvas && activeScene.contains(r.canvas) && r.gl && r.gl.isContextLost()) {
+          if (r.canvas.parentNode) {
+            const fresh = r.canvas.cloneNode(false);
+            r.canvas.parentNode.replaceChild(fresh, r.canvas);
+          }
+          recs.splice(i, 1);
+        }
+      }
+    }
+    const ctx = buildHookContext(activeScene, currentStep, { settled: settleImmediately });
+    invokeHook(activeScene, "onEnter", ctx);
+    if (settleImmediately && currentStep > 0) {
+      const sid = activeScene.getAttribute("data-scene-id") || "";
+      const hooks = sceneHooks.get(sid);
+      if (hooks && typeof hooks.onSeek === "function") {
+        invokeHook(activeScene, "onSeek", { ...ctx, timeMs: currentBeatSpec.mandatoryMs, timeSec: currentBeatSpec.mandatoryMs / 1000, settled: true });
+      } else if (hooks && typeof hooks.onStep === "function") {
+        invokeHook(activeScene, "onStep", { ...ctx, settled: true });
+      }
+    }
+
+    window.dispatchEvent(
+      new CustomEvent("cif:sceneActivated", {
+        detail: { sceneId, index: currentIndex, sceneEl: activeScene, step: currentStep }
+      })
+    );
+    updateControlSurfaces();
+    notifyParentFrame();
+    publishSyncState();
+  }
+
+  /* WAAPI Shared-Element FLIP Morph Engine (data-cif-morph) */
+  let activeMorphLayer = null;
+  let activeMorphAnims = [];
+  let morphSafetyTimer = null;
+
+  function cleanupMorph() {
+    if (morphSafetyTimer) {
+      clearTimeout(morphSafetyTimer);
+      morphSafetyTimer = null;
+    }
+    activeMorphAnims.forEach((a) => {
+      try { a.cancel(); } catch (_) {}
+    });
+    activeMorphAnims = [];
+    stage.querySelectorAll(".cif-morph-hidden").forEach((el) => el.classList.remove("cif-morph-hidden"));
+    if (activeMorphLayer && activeMorphLayer.parentNode) {
+      activeMorphLayer.parentNode.removeChild(activeMorphLayer);
+    }
+    activeMorphLayer = null;
+  }
+
+  function measureStageRect(el) {
+    const stRect = stage.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    const sx = stRect.width / STAGE_W || 1;
+    const sy = stRect.height / STAGE_H || 1;
+    return {
+      left: (r.left - stRect.left) / sx,
+      top: (r.top - stRect.top) / sy,
+      width: r.width / sx,
+      height: r.height / sy
+    };
+  }
+
+  function runMorphTransition(fromScene, toScene, commitSwitch) {
+    cleanupMorph();
+    const fromMap = new Map();
+    fromScene.querySelectorAll("[data-cif-morph]").forEach((el) => {
+      const id = el.getAttribute("data-cif-morph");
+      if (id && !fromMap.has(id)) fromMap.set(id, el);
+    });
+    if (fromMap.size === 0) {
+      commitSwitch();
+      return false;
+    }
+
+    const pairs = [];
+    toScene.querySelectorAll("[data-cif-morph]").forEach((toEl) => {
+      const id = toEl.getAttribute("data-cif-morph");
+      if (id && fromMap.has(id)) {
+        pairs.push({ id, fromEl: fromMap.get(id), toEl });
+      }
+    });
+    if (pairs.length === 0) {
+      commitSwitch();
+      return false;
+    }
+
+    const snapshots = pairs.map((p) => {
+      const cs = getComputedStyle(p.fromEl);
+      return {
+        ...p,
+        fromRect: measureStageRect(p.fromEl),
+        fromBg: cs.backgroundColor,
+        fromColor: cs.color,
+        fromRadius: cs.borderRadius
+      };
+    });
+
+    commitSwitch();
+
+    const layer = document.createElement("div");
+    layer.className = "cif-morph-layer";
+    stage.appendChild(layer);
+    activeMorphLayer = layer;
+
+    let maxDur = 0;
+    snapshots.forEach((snap) => {
+      const toRect = measureStageRect(snap.toEl);
+      if (snap.fromRect.width < 1 || snap.fromRect.height < 1 || toRect.width < 1 || toRect.height < 1) {
+        return;
+      }
+      const toCs = getComputedStyle(snap.toEl);
+      let clone;
+      if (snap.toEl.namespaceURI === "http://www.w3.org/2000/svg") {
+        const wrapSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        const vbW = Math.max(1, Math.round(toRect.width));
+        const vbH = Math.max(1, Math.round(toRect.height));
+        wrapSvg.setAttribute("viewBox", `0 0 ${vbW} ${vbH}`);
+        wrapSvg.setAttribute("width", String(toRect.width));
+        wrapSvg.setAttribute("height", String(toRect.height));
+        const inner = snap.toEl.cloneNode(true);
+        inner.removeAttribute("id");
+        wrapSvg.appendChild(inner);
+        clone = wrapSvg;
+      } else {
+        clone = snap.toEl.cloneNode(true);
+        clone.removeAttribute("id");
+      }
+      clone.style.position = "absolute";
+      clone.style.margin = "0";
+      clone.style.left = toRect.left + "px";
+      clone.style.top = toRect.top + "px";
+      clone.style.width = toRect.width + "px";
+      clone.style.height = toRect.height + "px";
+      clone.style.transformOrigin = "top left";
+      clone.style.willChange = "transform, opacity";
+      layer.appendChild(clone);
+
+      snap.toEl.classList.add("cif-morph-hidden");
+
+      const dx = snap.fromRect.left - toRect.left;
+      const dy = snap.fromRect.top - toRect.top;
+      const sx = snap.fromRect.width / toRect.width;
+      const sy = snap.fromRect.height / toRect.height;
+      const dur = parseInt(snap.toEl.getAttribute("data-morph-duration") || "620", 10);
+      if (dur > maxDur) maxDur = dur;
+
+      const anim = clone.animate(
+        [
+          {
+            transform: `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`,
+            borderRadius: snap.fromRadius,
+            backgroundColor: snap.fromBg,
+            color: snap.fromColor
+          },
+          {
+            transform: "translate(0px, 0px) scale(1, 1)",
+            borderRadius: toCs.borderRadius,
+            backgroundColor: toCs.backgroundColor,
+            color: toCs.color
+          }
+        ],
+        {
+          duration: dur,
+          easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+          fill: "both"
+        }
+      );
+      activeMorphAnims.push(anim);
+    });
+
+    if (activeMorphAnims.length === 0) {
+      cleanupMorph();
+      return false;
+    }
+
+    morphSafetyTimer = setTimeout(() => cleanupMorph(), maxDur + 120);
+    Promise.all(activeMorphAnims.map((a) => a.finished.catch(() => {}))).then(() => {
+      cleanupMorph();
+    });
+    return true;
+  }
+
+  function goTo(index, updateHash = true, initialStep = null, transitionOverride = null, settleImmediately = false) {
+    cancelPendingExit(true);
+    cleanupMorph();
+    const clamped = Math.max(0, Math.min(scenes.length - 1, index));
+    if (clamped === currentIndex && !transitionOverride) {
+      applySceneSwitch(clamped, updateHash, initialStep, transitionOverride, settleImmediately);
+      return;
+    }
+    const fromScene = scenes[currentIndex];
+    const toScene = scenes[clamped];
+
+    if (!reducedMotion && !revealAllSteps && fromScene !== toScene && transitionOverride !== "cut") {
+      runMorphTransition(fromScene, toScene, () =>
+        applySceneSwitch(clamped, updateHash, initialStep, transitionOverride, settleImmediately)
+      );
+      return;
+    }
+    applySceneSwitch(clamped, updateHash, initialStep, transitionOverride, settleImmediately);
+  }
+
+  function snapComplete() {
+    const activeScene = scenes[currentIndex];
+    if (!activeScene) return false;
+    clearBeatTimers();
+    activeScene.classList.add("cif-beat-settled");
+    if (typeof document.getAnimations === "function") {
+      try {
+        document.getAnimations().forEach((anim) => {
+          const target = anim.effect && anim.effect.target;
+          if (target && activeScene.contains(target)) anim.finish();
+        });
+      } catch (_) {}
+    }
+    const sid = activeScene.getAttribute("data-scene-id") || "";
+    const hooks = sceneHooks.get(sid);
+    const ctx = buildHookContext(activeScene, currentStep, {
+      timeMs: currentBeatSpec.mandatoryMs,
+      timeSec: currentBeatSpec.mandatoryMs / 1000,
+      settled: true
+    });
+    if (hooks && typeof hooks.onSnapComplete === "function") {
+      invokeHook(activeScene, "onSnapComplete", ctx);
+    } else if (hooks && typeof hooks.onSeek === "function") {
+      invokeHook(activeScene, "onSeek", ctx);
+    }
+    beatElapsedPrior = currentBeatSpec.mandatoryMs;
+    const targetState = !reducedMotion && currentBeatSpec.settleMode === "ambient" ? "HOLDING" : "COMPLETED";
+    transitionBeatState(targetState);
+    return true;
+  }
+
+  function stepNext(opts = {}) {
+    const force = Boolean(opts && opts.force);
+    const activeScene = scenes[currentIndex];
+    const maxStep = getMaxStep(activeScene);
+
+    if (pendingExitCancel) {
+      cancelPendingExit(false);
+      window.dispatchEvent(new CustomEvent("cif:exitCommitted", { detail: { index: currentIndex + 1, fastCut: true } }));
+      goTo(currentIndex + 1, true, 0, "cut");
+      return false;
+    }
+
+    // Smart early-Next handling while mandatory motion is PLAYING
+    if (!force && beatState === "PLAYING") {
+      if (advancePolicy === "snap-all" || (advancePolicy === "snap" && currentBeatSpec.hasExplicitMandatory)) {
+        return snapComplete();
+      }
+      if (advancePolicy === "guard" && currentBeatSpec.hasExplicitMandatory) {
+        updateControlSurfaces();
+        return false;
+      }
+    }
+
+    if (!revealAllSteps && !reducedMotion && maxStep > 0 && currentStep < maxStep) {
+      navGeneration++;
+      activeScene.classList.remove("cif-beat-settled");
+      currentStep++;
+      syncSteps(activeScene, currentStep);
+      startBeatLifecycle(activeScene, currentStep);
+      const ctx = buildHookContext(activeScene, currentStep);
+      invokeHook(activeScene, "onStep", ctx);
+      window.dispatchEvent(
+        new CustomEvent("cif:stepChanged", {
+          detail: { sceneId: ctx.sceneId, index: currentIndex, sceneEl: activeScene, step: currentStep }
+        })
+      );
+      updateControlSurfaces();
+      return true;
+    }
+
+    if (currentIndex + 1 < scenes.length && !revealAllSteps && !reducedMotion) {
+      const fromId = activeScene.getAttribute("data-scene-id") || "";
+      const toId = scenes[currentIndex + 1].getAttribute("data-scene-id") || "";
+      const hooks = sceneHooks.get(fromId);
+      if (hooks && typeof hooks.onBeforeNextScene === "function") {
+        const targetIdx = currentIndex + 1;
+        const exitGen = ++navGeneration;
+        let committed = false;
+        transitionBeatState("EXITING");
+        window.dispatchEvent(new CustomEvent("cif:exitStarted", { detail: { fromSceneId: fromId, toSceneId: toId } }));
+        const cancelFn = hooks.onBeforeNextScene({
+          fromSceneId: fromId,
+          toSceneId: toId,
+          commit: (trOverride) => {
+            if (committed || exitGen !== navGeneration) return;
+            committed = true;
+            pendingExitCancel = null;
+            window.dispatchEvent(new CustomEvent("cif:exitCommitted", { detail: { fromSceneId: fromId, toSceneId: toId } }));
+            goTo(targetIdx, true, 0, trOverride || "cut");
+          }
+        });
+        if (typeof cancelFn === "function" && !committed) {
+          pendingExitCancel = cancelFn;
+          return false;
+        }
+        if (committed) return false;
+      }
+    }
+
+    if (currentIndex + 1 < scenes.length) {
+      goTo(currentIndex + 1, true, 0);
+    }
+    return false;
+  }
+
+  function stepPrev() {
+    const activeScene = scenes[currentIndex];
+    if (pendingExitCancel) {
+      navGeneration++;
+      cancelPendingExit(true);
+      transitionBeatState("INTERRUPTED");
+      transitionBeatState(!reducedMotion && currentBeatSpec.settleMode === "ambient" ? "HOLDING" : "COMPLETED");
+      return true;
+    }
+    const maxStep = getMaxStep(activeScene);
+    if (!revealAllSteps && !reducedMotion && maxStep > 0 && currentStep > 0) {
+      navGeneration++;
+      clearBeatTimers();
+      currentStep--;
+      activeScene.classList.add("cif-beat-settled");
+      syncSteps(activeScene, currentStep);
+      startBeatLifecycle(activeScene, currentStep, { settled: true });
+      const sid = activeScene.getAttribute("data-scene-id") || "";
+      const hooks = sceneHooks.get(sid);
+      const ctx = buildHookContext(activeScene, currentStep, {
+        timeMs: currentBeatSpec.mandatoryMs,
+        timeSec: currentBeatSpec.mandatoryMs / 1000,
+        settled: true
+      });
+      if (hooks && typeof hooks.onSeek === "function") {
+        invokeHook(activeScene, "onSeek", ctx);
+      } else {
+        invokeHook(activeScene, "onStep", ctx);
+      }
+      window.dispatchEvent(
+        new CustomEvent("cif:stepChanged", {
+          detail: { sceneId: sid, index: currentIndex, sceneEl: activeScene, step: currentStep, settled: true }
+        })
+      );
+      updateControlSurfaces();
+      return true;
+    }
+    if (currentIndex > 0) {
+      const prevMax = getMaxStep(scenes[currentIndex - 1]);
+      goTo(currentIndex - 1, true, prevMax, null, true);
+    }
+    return false;
+  }
+
+  function replayBeat() {
+    cancelPendingExit(true);
+    navGeneration++;
+    clearBeatTimers();
+    const activeScene = scenes[currentIndex];
+    const sid = activeScene.getAttribute("data-scene-id") || "";
+    activeScene.classList.remove("cif-beat-settled");
+
+    if (currentStep > 0) {
+      const stepNodes = Array.from(activeScene.querySelectorAll(`[data-step="${currentStep}"]`));
+      stepNodes.forEach((el) => {
+        el.style.transition = "none";
+        el.classList.remove("is-step-visible");
+      });
+      void activeScene.offsetWidth;
+      stepNodes.forEach((el) => {
+        el.style.transition = "";
+        el.classList.add("is-step-visible");
+      });
+    } else {
+      const animated = Array.from(activeScene.querySelectorAll("[data-animate]"));
+      animated.forEach((el) => {
+        el.style.transition = "none";
+        el.style.opacity = "0";
+        el.style.transform = "translateY(14px)";
+      });
+      void activeScene.offsetWidth;
+      animated.forEach((el) => {
+        el.style.transition = "";
+        el.style.opacity = "";
+        el.style.transform = "";
+      });
+    }
+
+    startBeatLifecycle(activeScene, currentStep);
+    const hooks = sceneHooks.get(sid);
+    const ctx = buildHookContext(activeScene, currentStep, { replay: true });
+    if (hooks && typeof hooks.onReplayBeat === "function") {
+      invokeHook(activeScene, "onReplayBeat", ctx);
+    } else if (currentStep === 0 && hooks && typeof hooks.onReplay === "function") {
+      invokeHook(activeScene, "onReplay", ctx);
+    } else {
+      invokeHook(activeScene, "onStep", ctx);
+    }
+    window.dispatchEvent(new CustomEvent("cif:beatReplayed", { detail: { sceneId: sid, index: currentIndex, step: currentStep } }));
+    updateControlSurfaces();
+    return true;
+  }
+
+  function replayScene() {
+    cancelPendingExit(true);
+    cleanupMorph();
+    navGeneration++;
+    clearBeatTimers();
+    const activeScene = scenes[currentIndex];
+    const sceneId = activeScene.getAttribute("data-scene-id") || "";
+    activeScene.classList.remove("cif-beat-settled");
+    const animated = Array.from(activeScene.querySelectorAll("[data-animate]"));
+    animated.forEach((el) => {
+      el.style.transition = "none";
+      el.style.opacity = "0";
+      el.style.transform = "translateY(14px)";
+    });
+    activeScene.classList.remove("is-active");
+    void activeScene.offsetWidth;
+    animated.forEach((el) => {
+      el.style.transition = "";
+      el.style.opacity = "";
+      el.style.transform = "";
+    });
+    activeScene.classList.add("is-active");
+    currentStep = 0;
+    syncSteps(activeScene, 0);
+    startBeatLifecycle(activeScene, 0);
+    const ctx = buildHookContext(activeScene, 0);
+    invokeHook(activeScene, "onReplay", ctx);
+    window.dispatchEvent(new CustomEvent("cif:sceneReplayed", { detail: { sceneId, index: currentIndex } }));
+    updateControlSurfaces();
+  }
+
+  function seekBeat(stepIdx, timeSec) {
+    const activeScene = scenes[currentIndex];
+    if (!activeScene) return { ok: false, reason: "NO_ACTIVE_SCENE" };
+    const maxStep = getMaxStep(activeScene);
+    const clampedStep = Math.max(0, Math.min(maxStep, Number(stepIdx) || 0));
+    const spec = resolveBeatSpec(activeScene, clampedStep);
+
+    // Capability honesty: never fake continuous scrubbing on imperative scenes without onSeek
+    if (!spec.seekCapability) {
+      return {
+        ok: false,
+        reason: "SEEK_UNSUPPORTED_BY_SCENE",
+        capability: "discrete-states-only"
+      };
+    }
+
+    cancelPendingExit(true);
+    navGeneration++;
+    clearBeatTimers();
+    currentStep = clampedStep;
+    currentBeatSpec = spec;
+    const reqMs = Math.max(0, Math.round((Number(timeSec) || 0) * 1000));
+    const clampedMs = spec.mandatoryMs > 0 ? Math.min(spec.mandatoryMs, reqMs) : 0;
+    const isSettled = spec.mandatoryMs === 0 || clampedMs >= spec.mandatoryMs;
+
+    activeScene.classList.toggle("cif-beat-settled", isSettled);
+    syncSteps(activeScene, currentStep);
+
+    const sid = activeScene.getAttribute("data-scene-id") || "";
+    const hooks = sceneHooks.get(sid);
+    if (!hooks && typeof document.getAnimations === "function") {
+      try {
+        document.getAnimations().forEach((anim) => {
+          const target = anim.effect && anim.effect.target;
+          if (target && activeScene.contains(target)) {
+            anim.pause();
+            anim.currentTime = clampedMs;
+          }
+        });
+      } catch (_) {}
+    }
+
+    const ctx = buildHookContext(activeScene, currentStep, {
+      timeMs: clampedMs,
+      timeSec: clampedMs / 1000,
+      settled: isSettled
+    });
+    if (hooks && typeof hooks.onSeek === "function") {
+      invokeHook(activeScene, "onSeek", ctx);
+    }
+
+    beatElapsedPrior = clampedMs;
+    if (isSettled) {
+      transitionBeatState(!reducedMotion && spec.settleMode === "ambient" ? "HOLDING" : "COMPLETED");
+    } else {
+      motionPaused = true;
+      document.body.classList.add("cif-motion-paused");
+      prePauseBeatState = "PLAYING";
+      transitionBeatState("PAUSED");
+    }
+    updateControlSurfaces();
+    return { ok: true, sceneId: sid, step: currentStep, timeMs: clampedMs, settled: isSettled };
+  }
+
+  function pauseMotion(force) {
+    const nextPaused = typeof force === "boolean" ? force : !motionPaused;
+    if (nextPaused === motionPaused) return motionPaused;
+    motionPaused = nextPaused;
+    document.body.classList.toggle("cif-motion-paused", motionPaused);
+    const activeScene = scenes[currentIndex];
+
+    if (motionPaused) {
+      if (beatState === "PLAYING") {
+        beatElapsedPrior += performance.now() - beatStartedAt;
+        prePauseBeatState = "PLAYING";
+      } else {
+        prePauseBeatState = beatState;
+      }
+      clearBeatTimers();
+      transitionBeatState("PAUSED");
+    } else {
+      if (prePauseBeatState === "PLAYING" && !reducedMotion) {
+        const remaining = Math.max(20, currentBeatSpec.mandatoryMs - beatElapsedPrior);
+        beatStartedAt = performance.now();
+        transitionBeatState("PLAYING");
+        const gen = navGeneration;
+        const settleTarget = currentBeatSpec.settleMode === "ambient" ? "HOLDING" : "COMPLETED";
+        beatTimer = setTimeout(() => {
+          if (gen !== navGeneration || beatState !== "PLAYING") return;
+          beatElapsedPrior = currentBeatSpec.mandatoryMs;
+          transitionBeatState(settleTarget);
+        }, remaining);
+      } else {
+        transitionBeatState(
+          !reducedMotion && currentBeatSpec.settleMode === "ambient" ? "HOLDING" : "COMPLETED"
+        );
+      }
+    }
+
+    if (typeof document.getAnimations === "function") {
+      try {
+        document.getAnimations().forEach((anim) => {
+          const target = anim.effect && anim.effect.target;
+          if (target && activeScene.contains(target)) {
+            if (motionPaused) anim.pause();
+            else anim.play();
+          }
+        });
+      } catch (_) {}
+    }
+    manageSceneMedia(activeScene);
+    const sid = activeScene.getAttribute("data-scene-id") || "";
+    invokeHook(activeScene, motionPaused ? "onPause" : "onResume", { sceneId: sid, paused: motionPaused });
+    updateControlSurfaces();
+    return motionPaused;
+  }
+
+  function toggleMotion(force) {
+    reducedMotion = typeof force === "boolean" ? force : !reducedMotion;
+    document.body.classList.toggle("cif-reduced-motion", reducedMotion);
+    const activeScene = scenes[currentIndex];
+    syncSteps(activeScene, currentStep);
+    manageSceneMedia(activeScene);
+    if (reducedMotion && beatState === "PLAYING") {
+      clearBeatTimers();
+      beatElapsedPrior = currentBeatSpec.mandatoryMs;
+      transitionBeatState("COMPLETED");
+    }
+    updateControlSurfaces();
+    return reducedMotion;
+  }
+
+  function resetDeck() {
+    cancelPendingExit(true);
+    cleanupMorph();
+    clearTransitionClasses();
+    navGeneration++;
+    clearBeatTimers();
+    motionPaused = false;
+    document.body.classList.remove("cif-motion-paused");
+    startTime = Date.now();
+    CIFState.reset();
+    scenes.forEach((scn) => {
+      invokeHook(scn, "onReset", { sceneId: scn.getAttribute("data-scene-id") || "" });
+    });
+    goTo(0, true, 0, "cut");
+  }
+
+  function resolveHashTarget() {
+    lastAddressWarning = null;
+    const raw = (window.location.hash || "").replace(/^#/, "");
+    if (!raw) return { index: 0, step: null, settled: false };
+    if (raw.includes("scene=") || raw.includes("&")) {
+      const hp = new URLSearchParams(raw);
+      const targetId = hp.get("scene");
+      const reqStep = hp.has("step") ? parseInt(hp.get("step") || "0", 10) : null;
+      const settled = hp.get("phase") === "settled";
+      if (targetId) {
+        const found = scenes.findIndex((s) => s.getAttribute("data-scene-id") === targetId);
+        if (found >= 0) {
+          return { index: found, step: Number.isNaN(reqStep) ? null : reqStep, settled };
+        }
+        lastAddressWarning = { requested: targetId, fallbackIndex: 0 };
+        return { index: 0, step: 0, settled: false };
+      }
+    }
+    const asNum = parseInt(raw, 10);
+    if (!Number.isNaN(asNum) && asNum >= 1 && asNum <= scenes.length) {
+      return { index: asNum - 1, step: null, settled: false };
+    }
+    return { index: 0, step: null, settled: false };
+  }
+
+  function toggleOverview(force) {
+    overviewOpen = typeof force === "boolean" ? force : !overviewOpen;
+    overview.classList.toggle("is-open", overviewOpen);
+    const btn = dock.querySelector('[data-act="overview"]');
+    if (btn) btn.setAttribute("aria-pressed", String(overviewOpen));
+    if (overviewOpen) renderOverview();
+  }
+
+  function toggleNotes(force) {
+    notesOpen = typeof force === "boolean" ? force : !notesOpen;
+    notesDrawer.classList.toggle("is-open", notesOpen);
+    const btn = dock.querySelector('[data-act="notes"]');
+    if (btn) btn.setAttribute("aria-pressed", String(notesOpen));
+    updateNotes();
+  }
+
+  function toggleReader(force) {
+    readerMode = typeof force === "boolean" ? force : !readerMode;
+    document.body.classList.toggle("cif-reader-mode", readerMode);
+    updateScale();
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  function openPresenterConsole() {
+    const u = new URL(window.location.href);
+    u.searchParams.set("role", "presenter-console");
+    u.searchParams.delete("presenter");
+    u.searchParams.delete("mode");
+    const win = window.open(u.toString(), "cif_presenter_console", "width=1120,height=740");
+    // Ensure audience surface stays clean when dual-window console opens
+    setChromeMode("hidden", true);
+    setTimeout(publishSyncState, 250);
+    return Boolean(win);
+  }
+
+  function getPerfReport() {
+    const tel = window.__CIF_TELEMETRY__;
+    const samples = tel ? tel.frameDeltas.slice().sort((a, b) => a - b) : [];
+    const n = samples.length;
+    const sum = samples.reduce((a, b) => a + b, 0);
+    const avg = n > 0 ? Math.round((sum / n) * 100) / 100 : 0;
+    const p50 = n > 0 ? Math.round(samples[Math.floor(n * 0.5)] * 100) / 100 : 0;
+    const p95 = n > 0 ? Math.round(samples[Math.min(n - 1, Math.floor(n * 0.95))] * 100) / 100 : 0;
+    const max = n > 0 ? Math.round(samples[n - 1] * 100) / 100 : 0;
+    const spikesOver33ms = samples.filter((d) => d > 33.4).length;
+    const activeGl = tel
+      ? tel.glRecords.filter(
+          (r) => r.gl && typeof r.gl.isContextLost === "function" && !r.gl.isContextLost() && r.canvas && r.canvas.isConnected
+        ).length
+      : 0;
+    const gpuSleeping = tel ? performance.now() - tel.getLastRafTs() > 120 : true;
+    return {
+      sampleCount: n,
+      avgFrameMs: avg,
+      p50FrameMs: p50,
+      p95FrameMs: p95,
+      maxFrameMs: max,
+      spikesOver33ms,
+      estFps: avg > 0 ? Math.round((1000 / avg) * 10) / 10 : 0,
+      totalRafFrames: tel ? tel.getTotalFrames() : 0,
+      activeWebGLContexts: activeGl,
+      gpuSleeping
+    };
+  }
+
+  // Dock button handlers
+  dock.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-act]");
+    if (!btn) return;
+    const act = btn.getAttribute("data-act");
+    if (act === "prev") stepPrev();
+    else if (act === "next") stepNext();
+    else if (act === "replay-beat") replayBeat();
+    else if (act === "replay") replayScene();
+    else if (act === "pause") pauseMotion();
+    else if (act === "reduced-motion") toggleMotion();
+    else if (act === "overview") toggleOverview();
+    else if (act === "notes") toggleNotes();
+    else if (act === "review-mode") setMode(experienceMode === "review" ? "presenter" : "review");
+    else if (act === "presenter-window") openPresenterConsole();
+    else if (act === "collapse-dock") {
+      dockCollapsed = !dockCollapsed;
+      dock.classList.toggle("is-collapsed", dockCollapsed);
+      btn.textContent = dockCollapsed ? "▴" : "▾";
+    } else if (act === "hide-chrome") {
+      setChromeMode("hidden", false);
+    }
+  });
+
+  // Review Workspace handlers
+  reviewBar.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-rv-act]");
+    if (!btn) return;
+    const act = btn.getAttribute("data-rv-act");
+    if (act === "toggle-pin") {
+      const open = !reviewPinPanel.classList.contains("is-open");
+      reviewPinPanel.classList.toggle("is-open", open);
+      if (open) {
+        reviewPinPanel.querySelector("[data-rv-pin-loc]").textContent = getReviewAddress();
+        reviewPinPanel.querySelector("[data-rv-pin-msg]").textContent = "";
+      }
+    } else if (act === "copy-address") {
+      const addr = getReviewAddress();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).catch(() => {});
+      }
+      btn.textContent = "Đã chép!";
+      setTimeout(() => { btn.textContent = "Sao chép vị trí"; }, 1000);
+    } else if (act === "preview-transition") {
+      if (currentIndex + 1 < scenes.length) {
+        goTo(currentIndex + 1, true, 0);
+      }
+    } else if (act === "exit-review") {
+      reviewPinPanel.classList.remove("is-open");
+      setMode("presenter");
+    }
+  });
+
+  reviewPinPanel.querySelector("[data-rv-pin-close]").addEventListener("click", () => {
+    reviewPinPanel.classList.remove("is-open");
+  });
+
+  reviewPinPanel.querySelector("[data-rv-pin-copy]").addEventListener("click", () => {
+    const snap = getAuthoritativeBeatState();
+    const note = (reviewPinPanel.querySelector("[data-rv-pin-text]").value || "").trim();
+    const pkt = {
+      schema_version: "cif-pinned-feedback/rc9",
+      created_at: new Date().toISOString(),
+      project_id: manifest.project_id || manifest.slug || "deck",
+      scene_id: snap.sceneId,
+      step: snap.step,
+      beat_state: snap.state,
+      review_address: getReviewAddress(),
+      note: note || "Cần tinh chỉnh trực quan tại nhịp này"
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(JSON.stringify(pkt, null, 2)).catch(() => {});
+    }
+    reviewPinPanel.querySelector("[data-rv-pin-msg]").textContent = "✓ Đã sao chép gói góp ý JSON";
+  });
+
+  reviewBottom.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-rv-act]");
+    if (!btn) return;
+    const act = btn.getAttribute("data-rv-act");
+    if (act === "state-entry") {
+      if (currentBeatSpec.seekCapability) seekBeat(currentStep, 0);
+      else replayBeat();
+    } else if (act === "state-mid") {
+      if (currentBeatSpec.seekCapability && currentBeatSpec.mandatoryMs > 0) {
+        seekBeat(currentStep, (currentBeatSpec.mandatoryMs * 0.5) / 1000);
+      }
+    } else if (act === "state-settled") {
+      snapComplete();
+    } else if (act === "replay-beat") {
+      replayBeat();
+    } else if (act === "pause") {
+      pauseMotion();
+    }
+  });
+
+  const rvScrub = reviewBottom.querySelector("[data-rv-scrub]");
+  if (rvScrub) {
+    rvScrub.addEventListener("input", () => {
+      if (!currentBeatSpec.seekCapability) return;
+      seekBeat(currentStep, parseFloat(rvScrub.value || "0") / 1000);
+    });
+  }
+
+  function triggerSceneAction(payload = {}) {
+    const activeScene = scenes[currentIndex];
+    if (!activeScene || !payload || typeof payload !== "object") return false;
+    if (payload.kind === "scenario" && payload.value) {
+      const target = activeScene.querySelector(`[data-scenario="${payload.value}"], [data-mode="${payload.value}"]`);
+      if (target) {
+        target.click();
+        publishSyncState();
+        return true;
+      }
+    } else if (payload.kind === "range" && payload.id && payload.value !== undefined) {
+      const inp = activeScene.querySelector(`#${CSS.escape(payload.id)}`);
+      if (inp) {
+        inp.value = String(payload.value);
+        inp.dispatchEvent(new Event("input", { bubbles: true }));
+        publishSyncState();
+        return true;
+      }
+    } else if (payload.kind === "restore") {
+      const defBtn = activeScene.querySelector("[data-default-scenario], [data-scenario]");
+      if (defBtn) defBtn.click();
+      activeScene.querySelectorAll('input[type="range"][value]').forEach((sl) => {
+        sl.value = sl.getAttribute("value");
+        sl.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+      goTo(currentIndex, true, 0);
+      publishSyncState();
+      return true;
+    }
+    return false;
+  }
+
+  // Standalone Presenter Console button handlers & BroadcastChannel bridge
+  consoleRoot.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-cs-act]");
+    if (!btn || !syncChannel) return;
+    syncChannel.postMessage({ type: "cif:remoteCmd", cmd: btn.getAttribute("data-cs-act") });
+  });
+
+  if (syncChannel) {
+    syncChannel.addEventListener("message", (ev) => {
+      const msg = ev.data;
+      if (!msg || typeof msg !== "object") return;
+      if (isPresenterConsoleRole) {
+        if (msg.type === "cif:syncState") {
+          renderPresenterConsolePayload(msg);
+        }
+      } else {
+        if (msg.type === "cif:consoleHello") {
+          publishSyncState();
+        } else if (msg.type === "cif:remoteCmd") {
+          if (msg.cmd === "prev") stepPrev();
+          else if (msg.cmd === "next") stepNext();
+          else if (msg.cmd === "snap") snapComplete();
+          else if (msg.cmd === "pause") pauseMotion();
+          else if (msg.cmd === "replay-beat") replayBeat();
+          else if (msg.cmd === "replay") replayScene();
+          else if (msg.cmd === "skip-scene") goTo(currentIndex + 1, true, 0);
+          else if (msg.cmd === "restore-scene") triggerSceneAction({ kind: "restore" });
+        } else if (msg.type === "cif:sceneAction") {
+          triggerSceneAction(msg.payload);
+        }
+      }
+    });
+    if (isPresenterConsoleRole) {
+      syncChannel.postMessage({ type: "cif:consoleHello" });
+    }
+  }
+
+  overview.querySelector("[data-close-overview]").addEventListener("click", () => {
+    toggleOverview(false);
+  });
+
+  // Keyboard navigation (with repeat-key guard, Alt+R replayBeat, Alt+1..9 chapters)
+  window.addEventListener("keydown", (e) => {
+    if (isPresenterConsoleRole || isPreviewEmbed) return;
+    const tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target && e.target.isContentEditable)) {
+      if (e.key === "Escape") e.target.blur();
+      return;
+    }
+    if (e.metaKey || e.ctrlKey) return;
+
+    if (e.altKey) {
+      if (e.key === "r" || e.key === "R") {
+        e.preventDefault();
+        replayBeat();
+        return;
+      }
+      if (/^[1-9]$/.test(e.key)) {
+        if (jumpToChapter(parseInt(e.key, 10))) {
+          e.preventDefault();
+        }
+      }
+      return;
+    }
+
+    if (e.shiftKey && e.key === "ArrowRight") {
+      e.preventDefault();
+      goTo(currentIndex + 1, true, 0);
+      return;
+    }
+    if (e.shiftKey && e.key === "ArrowLeft") {
+      e.preventDefault();
+      goTo(currentIndex - 1, true, 0);
+      return;
+    }
+    if (e.shiftKey && (e.key === "r" || e.key === "R")) {
+      e.preventDefault();
+      replayScene();
+      return;
+    }
+
+    switch (e.key) {
+      case "ArrowRight":
+      case "PageDown":
+      case " ":
+        if (!overviewOpen && !readerMode) {
+          e.preventDefault();
+          if (e.repeat) return; // Prevent held clicker/key burst skipping beats
+          stepNext();
+        }
+        break;
+      case "ArrowLeft":
+      case "PageUp":
+        if (!overviewOpen && !readerMode) {
+          e.preventDefault();
+          if (e.repeat) return;
+          stepPrev();
+        }
+        break;
+      case "]":
+        e.preventDefault();
+        goTo(currentIndex + 1, true, 0);
+        break;
+      case "[":
+        e.preventDefault();
+        goTo(currentIndex - 1, true, 0);
+        break;
+      case "Home":
+        e.preventDefault();
+        goTo(0, true, 0);
+        break;
+      case "End":
+        e.preventDefault();
+        goTo(scenes.length - 1, true, 0);
+        break;
+      case "g":
+      case "G":
+        e.preventDefault();
+        toggleOverview();
+        break;
+      case "n":
+      case "N":
+        e.preventDefault();
+        toggleNotes();
+        break;
+      case "d":
+      case "D":
+        e.preventDefault();
+        toggleReader();
+        break;
+      case "m":
+      case "M":
+        e.preventDefault();
+        toggleMotion();
+        break;
+      case "p":
+      case "P":
+        e.preventDefault();
+        pauseMotion();
+        break;
+      case "f":
+      case "F":
+        e.preventDefault();
+        toggleFullscreen();
+        break;
+      case "r":
+      case "R":
+        e.preventDefault();
+        resetDeck();
+        break;
+      case "h":
+      case "H":
+        e.preventDefault();
+        toggleChrome();
+        break;
+      case "v":
+      case "V":
+        e.preventDefault();
+        setMode(experienceMode === "review" ? "presenter" : "review");
+        break;
+      case "w":
+      case "W":
+        e.preventDefault();
+        openPresenterConsole();
+        break;
+      case "Escape":
+        if (overviewOpen) toggleOverview(false);
+        else if (notesOpen) toggleNotes(false);
+        else if (experienceMode === "review") setMode("presenter");
+        break;
+    }
+  });
+
+  window.addEventListener("hashchange", () => {
+    const t = resolveHashTarget();
+    goTo(t.index, false, t.step, null, t.settled);
+  });
+
+  window.addEventListener("resize", updateScale);
+  document.addEventListener("fullscreenchange", updateScale);
+
+  // Studio / Harness postMessage control bridge
+  window.addEventListener("message", (ev) => {
+    const msg = ev.data;
+    if (!msg || typeof msg !== "object") return;
+    if (msg.type === "cif:goToIndex" && typeof msg.index === "number") {
+      goTo(msg.index, true, typeof msg.step === "number" ? msg.step : null, null, Boolean(msg.settled));
+    } else if (msg.type === "cif:goToScene" && typeof msg.scene_id === "string") {
+      const idx = scenes.findIndex((s) => s.getAttribute("data-scene-id") === msg.scene_id);
+      if (idx >= 0) goTo(idx, true, typeof msg.step === "number" ? msg.step : null, null, Boolean(msg.settled));
+    } else if (msg.type === "cif:stepNext") {
+      stepNext({ force: Boolean(msg.force) });
+    } else if (msg.type === "cif:snapComplete") {
+      snapComplete();
+    } else if (msg.type === "cif:stepPrev") {
+      stepPrev();
+    } else if (msg.type === "cif:replayBeat") {
+      replayBeat();
+    } else if (msg.type === "cif:replayScene") {
+      replayScene();
+    } else if (msg.type === "cif:seekBeat" && typeof msg.step === "number") {
+      seekBeat(msg.step, Number(msg.timeSec) || 0);
+    } else if (msg.type === "cif:pauseMotion") {
+      pauseMotion(typeof msg.value === "boolean" ? msg.value : undefined);
+    } else if (msg.type === "cif:togglePause") {
+      pauseMotion();
+    } else if (msg.type === "cif:resetDeck") {
+      resetDeck();
+    } else if (msg.type === "cif:previewTransition" && typeof msg.index === "number") {
+      goTo(msg.index, true, 0, msg.transition || "crossfade");
+    } else if (msg.type === "cif:setReducedMotion") {
+      toggleMotion(Boolean(msg.value));
+    } else if (msg.type === "cif:setMode" && typeof msg.mode === "string") {
+      setMode(msg.mode);
+    }
+  });
+
+  // Speaker & Presenter Console timer updater
+  setInterval(() => {
+    if (!notesOpen && !isPresenterConsoleRole) return;
+    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+    const mm = String(Math.floor(elapsed / 60)).padStart(2, "0");
+    const ss = String(elapsed % 60).padStart(2, "0");
+    const timerEl = notesDrawer.querySelector("[data-notes-timer]");
+    if (timerEl) timerEl.textContent = mm + ":" + ss;
+    const csTimer = consoleRoot.querySelector("[data-cs-timer]");
+    if (csTimer) csTimer.textContent = mm + ":" + ss;
+  }, 1000);
+
+  // Public Presentation, Review & QA Harness API (v1.1.0)
+  window.CIFDeck = {
+    version: "1.1.0",
+    hasWorldStage: () => Boolean(worldEl),
+    getWorldState: () => ({ ...currentWorldSnapshot, camera: { ...currentWorldSnapshot.camera } }),
+    projectWorldPoint,
+    triggerSceneAction,
+    count: () => scenes.length,
+    currentIndex: () => currentIndex,
+    currentStep: () => currentStep,
+    maxStep: () => getMaxStep(scenes[currentIndex]),
+    remainingBeats: () => getAuthoritativeBeatState().remainingBeats,
+    currentSceneId: () => scenes[currentIndex].getAttribute("data-scene-id"),
+    getBeatState: getAuthoritativeBeatState,
+    getChapters,
+    jumpToChapter,
+    getPerfReport,
+    resetPerfSamples: () => window.__CIF_TELEMETRY__ && window.__CIF_TELEMETRY__.resetSamples(),
+    getReviewAddress,
+    getLastAddressWarning: () => lastAddressWarning,
+    getMode: () => experienceMode,
+    setMode,
+    getAdvancePolicy: () => advancePolicy,
+    setAdvancePolicy(p) {
+      if (["snap", "snap-all", "guard", "immediate"].includes(p)) advancePolicy = p;
+      updateControlSurfaces();
+      return advancePolicy;
+    },
+    goTo,
+    nextScene: () => goTo(currentIndex + 1, true, 0),
+    prevScene: () => goTo(currentIndex - 1, true, 0),
+    stepNext,
+    stepPrev,
+    snapComplete,
+    replayBeat,
+    replayScene,
+    seekBeat,
+    pauseMotion,
+    isMotionPaused: () => motionPaused,
+    isReducedMotion: () => reducedMotion,
+    resetDeck,
+    registerScene(sceneId, hooks) {
+      if (sceneId && hooks && typeof hooks === "object") {
+        sceneHooks.set(sceneId, hooks);
+      }
+    },
+    toggleOverview,
+    toggleNotes,
+    toggleReader,
+    toggleMotion,
+    getChromeState: () => chromeState,
+    setChromeMode,
+    toggleChrome,
+    openPresenterConsole,
+    getManifest: () => manifest
+  };
+
+  if (Array.isArray(window.__CIF_PREBOOT__)) {
+    window.__CIF_PREBOOT__.forEach((entry) => {
+      if (Array.isArray(entry) && entry[0] && entry[1]) {
+        sceneHooks.set(entry[0], entry[1]);
+      }
+    });
+  }
+
+  if (experienceMode === "presenter") {
+    commitChromeVisible();
+  } else {
+    commitChromeHidden();
+  }
+  if (experienceMode === "review") {
+    renderReviewWorkspace();
+  }
+
+  const initialTarget = resolveHashTarget();
+  goTo(initialTarget.index, false, initialTarget.step, null, initialTarget.settled);
+})();
+
+  </script>
+</body>
+</html>

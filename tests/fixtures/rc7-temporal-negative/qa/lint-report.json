@@ -1,0 +1,51 @@
+{
+  "project_id": "rc7-temporal-negative",
+  "checked_at": "2026-12-03T06:10:59.908Z",
+  "passed": true,
+  "hard_failure_count": 0,
+  "warning_count": 7,
+  "findings": [
+    {
+      "rule_id": "NAR-004",
+      "severity": "STRONG_DEFAULT",
+      "location": "scn-01-bad-header",
+      "message": "Scene lacks substantive speaker_notes separating oral commentary from slide visuals."
+    },
+    {
+      "rule_id": "NAR-004",
+      "severity": "STRONG_DEFAULT",
+      "location": "scn-02-bad-steps",
+      "message": "Scene lacks substantive speaker_notes separating oral commentary from slide visuals."
+    },
+    {
+      "rule_id": "HYG-CONTENT-002",
+      "severity": "STRONG_DEFAULT",
+      "location": "scenes/scn-02-bad-steps.html",
+      "message": "Internal CIF runtime API, QA rule ID, or rubric token leaked onto visible slide. Matched: \"TMP-STEP-001\""
+    },
+    {
+      "rule_id": "NAR-004",
+      "severity": "STRONG_DEFAULT",
+      "location": "scn-03-bad-controls",
+      "message": "Scene lacks substantive speaker_notes separating oral commentary from slide visuals."
+    },
+    {
+      "rule_id": "HYG-CONTENT-002",
+      "severity": "STRONG_DEFAULT",
+      "location": "scenes/scn-03-bad-controls.html",
+      "message": "Internal CIF runtime API, QA rule ID, or rubric token leaked onto visible slide. Matched: \"CIFState\""
+    },
+    {
+      "rule_id": "NAR-004",
+      "severity": "STRONG_DEFAULT",
+      "location": "scn-04-bad-clone",
+      "message": "Scene lacks substantive speaker_notes separating oral commentary from slide visuals."
+    },
+    {
+      "rule_id": "NAR-004",
+      "severity": "STRONG_DEFAULT",
+      "location": "scn-05-bad-clone",
+      "message": "Scene lacks substantive speaker_notes separating oral commentary from slide visuals."
+    }
+  ]
+}

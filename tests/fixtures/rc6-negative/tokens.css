@@ -1,0 +1,12 @@
+:root {
+  --cif-canvas: #F5F2EA;
+  --cif-text-primary: #1A1917;
+  --cif-text-secondary: #43403A;
+  --cif-accent: #9E4726;
+  --cif-font-display: "Source Serif 4", serif;
+  --cif-font-body: "IBM Plex Sans", sans-serif;
+  --cif-lh-display: 1.20;
+  --cif-lh-body: 1.55;
+  --cif-safe-x: 84px;
+  --cif-safe-y: 52px;
+}

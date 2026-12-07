@@ -1,0 +1,80 @@
+{
+  "schema_version": "cif-creative-gates/rc12",
+  "project_id": "gate-sync-bad",
+  "profile": "FAST",
+  "evaluated_at": "2026-12-04T05:10:35.104Z",
+  "target_gate": "all",
+  "all_gates_passed": false,
+  "governance_notice": "AI_ESTIMATED_REVIEW · UNVALIDATED_BY_HUMANS · UNVALIDATED_PHYSICAL_5M",
+  "gates": {
+    "GATE_A_CONTENT_READINESS": {
+      "classification": "OBJECTIVE_HARD_GATE",
+      "passed": true,
+      "findings": []
+    },
+    "GATE_B_CONCEPT_READINESS": {
+      "classification": "OBJECTIVE_HARD_GATE",
+      "passed": true,
+      "findings": []
+    },
+    "GATE_C_REPRESENTATION_READINESS": {
+      "classification": "OBJECTIVE_HARD_GATE",
+      "passed": true,
+      "findings": []
+    },
+    "GATE_D_VISUAL_PRODUCTION": {
+      "classification": "OBJECTIVE_HARD_GATE",
+      "passed": true,
+      "findings": []
+    },
+    "GATE_E_EXPERIENCE_READINESS": {
+      "classification": "OBJECTIVE_HARD_GATE",
+      "passed": true,
+      "findings": []
+    },
+    "GATE_F_TECHNICAL_INTEGRITY": {
+      "classification": "OBJECTIVE_HARD_GATE",
+      "passed": false,
+      "technical_score_50": 50,
+      "physical_5m_verified": false,
+      "findings": [
+        {
+          "rule_id": "GATE-STALE-001",
+          "scene_id": "scn-01-main",
+          "message": "qa/technical-report.json is stale: scene 'scn-01-main' changed since last 'cif qa' run."
+        },
+        {
+          "rule_id": "GATE-SYNC-001",
+          "message": "Live lintDeck failed with 1 hard rule violation(s); Gate F cannot pass while lint fails."
+        },
+        {
+          "rule_id": "BRIEF-SYNC-001",
+          "location": "brief.json",
+          "message": "Stale starter waste-sorting brief leaked into unrelated project 'gate-sync-bad' (brief.project_id='cif-starter-001', brief.topic='phân loại rác tại khuôn viên đại học')."
+        }
+      ]
+    },
+    "GATE_G_FIRST_DELIVERY": {
+      "classification": "AI_ESTIMATED_ASSESSMENT",
+      "human_acceptance_required": true,
+      "passed": false,
+      "calibrated_band": null,
+      "findings": [
+        {
+          "rule_id": "CRIT-12-001",
+          "severity": "HARD_RULE",
+          "gate": "GATE_G",
+          "location": "qa/creative-review.json",
+          "message": "Missing qa/creative-review.json for RC.11/RC.12 12-axis evaluation."
+        },
+        {
+          "rule_id": "DELIV-001",
+          "severity": "HARD_RULE",
+          "gate": "GATE_G",
+          "location": "first-pass/",
+          "message": "Missing untouched first-pass snapshot for honest First-Pass vs First-Delivery verification."
+        }
+      ]
+    }
+  }
+}

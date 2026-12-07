@@ -1,0 +1,99 @@
+{
+  "project_id": "rc11-mediocrity-negative",
+  "checked_at": "2026-12-04T06:26:20.783Z",
+  "passed": false,
+  "hard_failure_count": 12,
+  "warning_count": 1,
+  "findings": [
+    {
+      "rule_id": "AGD-003",
+      "severity": "STRONG_DEFAULT",
+      "location": "deck.manifest.json",
+      "message": "All scenes use the exact same layout pattern; whole-deck rhythm lacks variety."
+    },
+    {
+      "rule_id": "SEARCH-002",
+      "severity": "HARD_RULE",
+      "gate": "GATE_B",
+      "location": "creative-search.json#c1.concept_id",
+      "message": "Concept candidate missing required field 'concept_id'."
+    },
+    {
+      "rule_id": "SEARCH-002",
+      "severity": "HARD_RULE",
+      "gate": "GATE_B",
+      "location": "creative-search.json#c1.headline_art_direction",
+      "message": "Concept candidate missing required field 'headline_art_direction'."
+    },
+    {
+      "rule_id": "SEARCH-002",
+      "severity": "HARD_RULE",
+      "gate": "GATE_B",
+      "location": "creative-search.json#c1.feasibility_cost",
+      "message": "Concept candidate missing required field 'feasibility_cost'."
+    },
+    {
+      "rule_id": "SEARCH-002",
+      "severity": "HARD_RULE",
+      "gate": "GATE_B",
+      "location": "creative-search.json#c2.concept_id",
+      "message": "Concept candidate missing required field 'concept_id'."
+    },
+    {
+      "rule_id": "SEARCH-002",
+      "severity": "HARD_RULE",
+      "gate": "GATE_B",
+      "location": "creative-search.json#c2.headline_art_direction",
+      "message": "Concept candidate missing required field 'headline_art_direction'."
+    },
+    {
+      "rule_id": "SEARCH-002",
+      "severity": "HARD_RULE",
+      "gate": "GATE_B",
+      "location": "creative-search.json#c2.feasibility_cost",
+      "message": "Concept candidate missing required field 'feasibility_cost'."
+    },
+    {
+      "rule_id": "SEARCH-002",
+      "severity": "HARD_RULE",
+      "gate": "GATE_B",
+      "location": "creative-search.json#c3.concept_id",
+      "message": "Concept candidate missing required field 'concept_id'."
+    },
+    {
+      "rule_id": "SEARCH-002",
+      "severity": "HARD_RULE",
+      "gate": "GATE_B",
+      "location": "creative-search.json#c3.headline_art_direction",
+      "message": "Concept candidate missing required field 'headline_art_direction'."
+    },
+    {
+      "rule_id": "SEARCH-002",
+      "severity": "HARD_RULE",
+      "gate": "GATE_B",
+      "location": "creative-search.json#c3.feasibility_cost",
+      "message": "Concept candidate missing required field 'feasibility_cost'."
+    },
+    {
+      "rule_id": "SEARCH-DIV-001",
+      "severity": "HARD_RULE",
+      "gate": "GATE_B",
+      "location": "creative-search.json#candidates",
+      "message": "Cosmetic concept cloning detected: 3 candidates collapsed into only 1 unique (narrative_engine + central_visual_subject + primary_representation_method) signatures. Palette swaps are NOT distinct concepts."
+    },
+    {
+      "rule_id": "SEARCH-PROTO-001",
+      "severity": "HARD_RULE",
+      "gate": "GATE_B",
+      "location": "creative-search.json#prototype_artifacts",
+      "message": "Profile 'STANDARD' requires >= 2 rendered 1600x900 visual keyframe prototypes before full deck commitment."
+    },
+    {
+      "rule_id": "REP-SEM-001",
+      "severity": "HARD_RULE",
+      "gate": "GATE_C",
+      "location": "representation-contract.json#s3.visual_encoding_map",
+      "message": "Unmapped visual/canvas encoding on 's3': scenes with canvas/WebGL/charts MUST declare meaningful non-decorative x_domain and y_domain physical/quantitative semantics."
+    }
+  ]
+}

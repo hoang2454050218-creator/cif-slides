@@ -1,0 +1,24 @@
+{
+  "schema_version": "cif-creative-review/v0.1",
+  "project_id": "cif-vs-library-247",
+  "reviewed_at": "2026-11-25T11:18:00+07:00",
+  "reviewer_role": "cif-slides-critic",
+  "creative_score_50": 45,
+  "taste_tier": "Tier 4 — Exceptional (Workshop FAST Profile)",
+  "dimensions": {
+    "narrative_clarity_10": 9,
+    "subject_and_room_appropriateness_10": 9,
+    "typography_and_hierarchy_10": 9,
+    "number_honesty_and_clarity_10": 9,
+    "whole_deck_coherence_and_anti_slop_10": 9
+  },
+  "summary": "Bài trình bày 3 slide đi thẳng vào bài toán thực tế của sinh viên và nỗi lo ngân sách/an ninh của Ban Giám hiệu. Bản sửa v2 của Slide 2 giải quyết triệt để lỗi văn bản dày của v1 mà không làm xê dịch các slide đã khóa.",
+  "strengths": [
+    "Mạch Before–After–Bridge chặt chẽ: Nhu cầu 81% -> Cơ chế giảm 76% điện -> Quy chế 3 chốt an ninh.",
+    "Cặp font Noto Serif + Be Vietnam Pro tạo sắc thái thư viện điềm đạm, tương phản vượt ngưỡng 5,1:1 cho máy chiếu sáng đèn.",
+    "Tách bạch minh bạch số khảo sát (n = 680) và giả định dự toán (200 lượt/đêm -> ~3.500 ₫/lượt)."
+  ],
+  "improvement_notes": [
+    "Nếu trình bày mở rộng lên 10 phút, có thể bổ sung thêm 1 slide phụ lục sơ đồ mặt bằng lối thoát hiểm Tầng 1."
+  ]
+}

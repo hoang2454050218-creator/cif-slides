@@ -1,0 +1,6 @@
+{
+  "scene_id": "scn-01-opening",
+  "pre_unlock_png": "starter/qa/locks/scn-01-opening.pre-unlock.png",
+  "post_fix_png": "starter/qa/screenshots/scn-01-opening.png",
+  "pixel_diff_pct": 6.9267
+}

@@ -1,0 +1,55 @@
+{
+  "candidates": [
+    {
+      "concept_id": "c1",
+      "big_idea": "Dark theme",
+      "opening_hook": "Title dark",
+      "visual_world": "Dark",
+      "narrative_engine": "slide_list",
+      "central_visual_subject": "generic_box",
+      "primary_representation_method": "cards",
+      "headline_art_direction": "top",
+      "interaction_strategy": "none",
+      "motion_philosophy": "fade",
+      "closing_resolution": "summary",
+      "feasibility_cost": "low"
+    },
+    {
+      "concept_id": "c2",
+      "big_idea": "Light theme",
+      "opening_hook": "Title light",
+      "visual_world": "Light",
+      "narrative_engine": "slide_list",
+      "central_visual_subject": "generic_box",
+      "primary_representation_method": "cards",
+      "headline_art_direction": "top",
+      "interaction_strategy": "none",
+      "motion_philosophy": "fade",
+      "closing_resolution": "summary",
+      "feasibility_cost": "low"
+    },
+    {
+      "concept_id": "c3",
+      "big_idea": "Blue theme",
+      "opening_hook": "Title blue",
+      "visual_world": "Blue",
+      "narrative_engine": "slide_list",
+      "central_visual_subject": "generic_box",
+      "primary_representation_method": "cards",
+      "headline_art_direction": "top",
+      "interaction_strategy": "none",
+      "motion_philosophy": "fade",
+      "closing_resolution": "summary",
+      "feasibility_cost": "low"
+    }
+  ],
+  "rejected_concepts": [
+    {
+      "concept_id": "c1",
+      "rejection_reason": "Quá tối cho phòng học ban ngày"
+    }
+  ],
+  "selected_concept": "c2",
+  "selection_rationale": "Chọn nền sáng cơ bản vì dễ triển khai nhanh.",
+  "prototype_artifacts": []
+}

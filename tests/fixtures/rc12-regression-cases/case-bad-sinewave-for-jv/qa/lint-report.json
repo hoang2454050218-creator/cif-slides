@@ -1,0 +1,23 @@
+{
+  "project_id": "jv-bad-sine",
+  "checked_at": "2026-12-04T06:26:21.485Z",
+  "passed": false,
+  "hard_failure_count": 2,
+  "warning_count": 0,
+  "findings": [
+    {
+      "rule_id": "REP-SEM-002",
+      "severity": "HARD_RULE",
+      "gate": "GATE_C",
+      "location": "scenes/scn-01-main.html",
+      "message": "Rendered visual mismatch on 'scn-01-main': contract declares a physical/quantitative plot (Mật độ dòng điện (mA/cm²) vs Điện áp tế bào (V)) but scene code draws an oscillating Math.sin wave without matching domain axis/data semantics."
+    },
+    {
+      "rule_id": "REP-SEM-002",
+      "severity": "HARD_RULE",
+      "gate": "GATE_C",
+      "location": "scenes/scn-01-main.html",
+      "message": "Unit mismatch on 'scn-01-main': representation-contract declares axis unit(s) [mA/cm², V] absent from the rendered scene."
+    }
+  ]
+}

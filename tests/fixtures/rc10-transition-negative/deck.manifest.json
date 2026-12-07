@@ -1,0 +1,44 @@
+{
+  "schema_version": "cif-deck/v0.1",
+  "project_id": "rc10-transition-negative",
+  "slug": "rc10-transition-negative",
+  "title": "RC.10 Đàn Bầu Mid-Transition WebGL Loss & Wipe Bleed Negative Fixture",
+  "language": "vi",
+  "profile": "STANDARD",
+  "quality_contract": "rc10",
+  "workflow_gate": "GATE_5_TECHNICAL_QA",
+  "status": "DRAFT",
+  "fonts": {
+    "display": "be-vietnam-pro",
+    "body": "be-vietnam-pro"
+  },
+  "tokens_file": "tokens.css",
+  "scenes": [
+    {
+      "scene_id": "scn-01-premature-gl-kill",
+      "file": "scenes/scn-01-premature-gl-kill.html",
+      "title": "Premature T=0ms WebGL Disposal White Rectangle",
+      "narrative_role": "Mechanism",
+      "main_message": "Replays RC.9 Đàn Bầu scn-03 -> scn-04 synchronous loseContext() while is-leaving remains visible.",
+      "modality": "Canvas",
+      "pattern": "full_bleed_overlay",
+      "transition": "crossfade",
+      "duration_sec": 20,
+      "locked": false,
+      "speaker_notes": "Negative test reproducing premature T=0ms WebGL context disposal causing white crashed-canvas flash."
+    },
+    {
+      "scene_id": "scn-02-bleed-wipe",
+      "file": "scenes/scn-02-bleed-wipe.html",
+      "title": "Semi-Transparent Chapter Wipe Bleed Overlap",
+      "narrative_role": "Evidence",
+      "main_message": "Replays RC.9 Đàn Bầu semi-transparent chapter-wipe allowing outgoing scene text to collide.",
+      "modality": "Chart",
+      "pattern": "editorial_split",
+      "transition": "chapter-wipe",
+      "duration_sec": 20,
+      "locked": false,
+      "speaker_notes": "Negative test reproducing semi-transparent chapter-wipe text bleed."
+    }
+  ]
+}

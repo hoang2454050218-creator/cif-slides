@@ -1,0 +1,54 @@
+{
+  "schema_version": "cif-deck/v0.1",
+  "project_id": "rc8-temporal-negative",
+  "slug": "rc8-temporal-negative",
+  "title": "RC.8 Real-World Failure Replay Negative Fixture",
+  "language": "vi",
+  "profile": "STANDARD",
+  "quality_contract": "rc8",
+  "workflow_gate": "GATE_5_TECHNICAL_QA",
+  "status": "DRAFT",
+  "fonts": {
+    "display": "be-vietnam-pro",
+    "body": "be-vietnam-pro"
+  },
+  "tokens_file": "tokens.css",
+  "scenes": [
+    {
+      "scene_id": "scn-01-dummy-marker",
+      "file": "scenes/scn-01-dummy-marker.html",
+      "title": "Dummy Zero-Size Step Marker Spoofing",
+      "narrative_role": "Opening",
+      "main_message": "Replays Maersk FR-07 0x0 dummy data-step span with zero visual mutation.",
+      "modality": "Diagram",
+      "pattern": "full_bleed_overlay",
+      "duration_sec": 30,
+      "locked": false,
+      "speaker_notes": "Negative test reproducing 0x0 hidden data-step marker span with static stage."
+    },
+    {
+      "scene_id": "scn-02-infinite-uncompleted",
+      "file": "scenes/scn-02-infinite-uncompleted.html",
+      "title": "Unsettled Beat & Drifting Reference Frame",
+      "narrative_role": "Evidence",
+      "main_message": "Replays Maersk FR-01/EL-019 infinite unsettled beat and drifting reference base.",
+      "modality": "Map",
+      "pattern": "side_rail_header",
+      "duration_sec": 30,
+      "locked": false,
+      "speaker_notes": "Negative test reproducing unsettled PLAYING state and drifting data-cif-lock-hold."
+    },
+    {
+      "scene_id": "scn-03-webgl-leak",
+      "file": "scenes/scn-03-webgl-leak.html",
+      "title": "Leaked WebGL Context & Fallback Occlusion",
+      "narrative_role": "Mechanism",
+      "main_message": "Replays Maersk FR-02/FR-08 undisposed WebGL context and fallback occlusion.",
+      "modality": "Canvas",
+      "pattern": "editorial_split",
+      "duration_sec": 30,
+      "locked": false,
+      "speaker_notes": "Negative test reproducing undisposed WebGL context on exit and fallback occlusion."
+    }
+  ]
+}

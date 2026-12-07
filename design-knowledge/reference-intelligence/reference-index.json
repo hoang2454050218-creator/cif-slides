@@ -1,0 +1,116 @@
+{
+  "schema_version": "cif-reference-index/rc9",
+  "description": "Curated context-aware reference index connecting external excellence principles directly to CIF Director & Craft retrieval without prompt bloat.",
+  "references": [
+    {
+      "id": "REF-APPLE",
+      "title": "Apple Keynote — Single-Stat Monumentalism & Asymmetric Hero Focus",
+      "domains": ["product", "technology", "pitch", "executive", "medical-urgency"],
+      "modalities": ["Statement", "Typography", "Product"],
+      "scene_roles": ["Opening", "Climax", "Resolution"],
+      "eye_lock": "One dominant 96–144px metric or full-bleed hero object with >=55% intentional negative space.",
+      "asset_method": "Macro studio plate or precision sculptural typography without card borders.",
+      "anti_patterns": ["3 equal bullet boxes", "running bureaucratic header/footer on opening hook"],
+      "reusable_rule": "Strip outer card boxes on Opening/Climax; give one focal anchor 6:1+ scale contrast."
+    },
+    {
+      "id": "REF-FT",
+      "title": "Financial Times Visual Journalism — Boxless Annotated Evidence",
+      "domains": ["economics", "science", "policy", "agriculture", "hydrology", "acoustics", "healthcare"],
+      "modalities": ["Chart", "Data", "Evidence"],
+      "scene_roles": ["Evidence", "Contrast", "Simulation"],
+      "eye_lock": "Takeaway statement headline -> highlighted focal series -> direct in-chart causal callout.",
+      "asset_method": "Boxless ECharts/SVG directly on paper/canvas tone with muted baseline series and endpoint labels.",
+      "anti_patterns": ["heavy bordered chart cards", "unexplained inflection points", "non-linear misleading axes"],
+      "reusable_rule": "Place chart directly on canvas tone, mute secondary series, and annotate the exact physical threshold."
+    },
+    {
+      "id": "REF-PENTAGRAM",
+      "title": "Pentagram & Ordinary People — Edge-Bleed Editorial Tension",
+      "domains": ["architecture", "urban", "culture", "education", "environment", "strategy"],
+      "modalities": ["Image", "Editorial", "Split"],
+      "scene_roles": ["Opening", "Immersion", "Problem"],
+      "eye_lock": "Edge-bleed photography/artwork meeting top/bottom/side stage edge opposite structured display type.",
+      "asset_method": "Full-bleed photography or bespoke editorial illustration (padding: 0 on bleed edges).",
+      "anti_patterns": ["small floating thumbnail inside padded rounded rectangle"],
+      "reusable_rule": "Bleed hero imagery to 3 canvas edges rather than trapping images inside padded boxes."
+    },
+    {
+      "id": "REF-STRIPE",
+      "title": "Studio Dumbar & Stripe Sessions — Layered Causal Process Anatomy",
+      "domains": ["engineering", "systems", "medical", "protocol", "infrastructure", "water"],
+      "modalities": ["Diagram", "Process", "Mechanism"],
+      "scene_roles": ["Mechanism", "Explanation", "Triage"],
+      "eye_lock": "Left-to-right or top-to-bottom physical cutaway with active stage luminance elevation.",
+      "asset_method": "Multi-layer cross-sectional technical illustration with progressive [data-step] disclosure.",
+      "anti_patterns": ["3 generic rectangles connected by arrows", "stick-figure clip-art icons"],
+      "reusable_rule": "Show real physical cross-sections, strata, or anatomical silhouettes unfolding one causal beat at a time."
+    },
+    {
+      "id": "REF-VN-MONOGRAPH",
+      "title": "Contemporary Vietnamese Cultural Monograph — Pigment & Tactile Silence",
+      "domains": ["culture", "heritage", "music", "ceramics", "craft", "history", "art"],
+      "modalities": ["Typography", "Immersion", "Stillness"],
+      "scene_roles": ["Opening", "Stillness Pause", "Resolution"],
+      "eye_lock": "Tactile physical pigment/material plate paired with phrase-sculpted Vietnamese display typography.",
+      "asset_method": "Bespoke material plate (lacquer, ceramic glaze, Dó paper, mangrove twilight) + provenance caption.",
+      "anti_patterns": ["generic corporate blue/grey palette on cultural heritage", "framework jargon on slide"],
+      "reusable_rule": "Derive palette from authentic subject materials and break Vietnamese headlines by semantic meaning clusters."
+    },
+    {
+      "id": "REF-CIECHANOWSKI",
+      "title": "Bartosz Ciechanowski — Direct-Manipulation Physical & Acoustic Simulation",
+      "domains": ["physics", "acoustics", "music", "engineering", "hydrology", "stem"],
+      "modalities": ["Interactive", "WebGL", "Simulation", "Audio"],
+      "scene_roles": ["Simulation", "WebGL Simulation", "Mechanism"],
+      "eye_lock": "Live interactive physical model (standing wave, lever, fluid flow) occupying >=55% of stage.",
+      "asset_method": "Deterministic WebGL/Canvas simulation synced 1:1 with parameter controls + optional user-triggered Web Audio.",
+      "anti_patterns": ["passive decorative particle loops", "formulas disconnected from visual geometry"],
+      "reusable_rule": "Couple physical parameters (touch node, pitch bend, forest cover) directly to instant visual/acoustic response."
+    },
+    {
+      "id": "REF-CARTOGRAPHY",
+      "title": "NYT Upshot & National Geographic — Authentic Hydrographic & Spatial Storytelling",
+      "domains": ["geography", "river", "delta", "watershed", "climate", "ecology", "logistics"],
+      "modalities": ["Map", "Cartography", "Cross-Section"],
+      "scene_roles": ["Cross-Section", "Spatial", "Evidence"],
+      "eye_lock": "Geographically recognizable coastline, basin relief, and primary river/route artery.",
+      "asset_method": "High-vertex geographic SVG hydrography (>=40 segments) or relief plate with [data-cif-lock-hold] base.",
+      "anti_patterns": ["crude 6-to-10 vertex geometric polygon pretending to be a real map"],
+      "reusable_rule": "Render recognizable real-world geography locked stationary while flow/sediment deltas animate cleanly on top."
+    },
+    {
+      "id": "REF-MUSEUM-OBJECT",
+      "title": "V&A & Topkapı Sarayı — Chiaroscuro Artifact Exhibition Craft",
+      "domains": ["ceramics", "museum", "instrument", "heritage", "product", "hardware", "archaeology"],
+      "modalities": ["Artifact", "Anatomy", "Exhibition"],
+      "scene_roles": ["Opening", "Anatomy", "Artifact"],
+      "eye_lock": "Side-lit high-detail hero object showing authentic glaze, wood grain, horn, or metal craftsmanship.",
+      "asset_method": "Studio photography or high-resolution generated curatorial illustration + leader-line anatomy callouts.",
+      "anti_patterns": ["primitive SVG vase/instrument outline", "PowerPoint text boxes covering the artifact"],
+      "reusable_rule": "Make the authentic physical object the unmistakable protagonist; never substitute clip-art geometry for a hero artifact."
+    },
+    {
+      "id": "REF-PUDDING-DATA",
+      "title": "The Pudding & Our World in Data — Human-Scale Context Around Macro Numbers",
+      "domains": ["ecology", "biosphere", "healthcare", "demographics", "education", "sustainability"],
+      "modalities": ["Typography", "Data", "Stillness"],
+      "scene_roles": ["Stillness Pause", "Opening", "Contrast"],
+      "eye_lock": "Monumental metric grounded immediately in tangible spatial/biological imagery or proportional breakdown.",
+      "asset_method": "Atmospheric environmental plate or proportional unit geometry paired with dominant numeral.",
+      "anti_patterns": ["giant number stranded on flat empty background with design-theory prose"],
+      "reusable_rule": "Ground every monumental statistic in real environmental/human visual context and verified structural breakdown."
+    },
+    {
+      "id": "REF-CONTINUOUS-WORLD",
+      "title": "Linear & Stripe Launch — Whole-Deck Persistent Object Choreography",
+      "domains": ["flagship", "product", "music", "engineering", "architecture", "science"],
+      "modalities": ["Motion", "Continuity", "Synthesis"],
+      "scene_roles": ["Opening", "Anatomy", "Simulation", "Resolution"],
+      "eye_lock": "Recurring visual protagonist evolving coherently from whole object -> anatomy -> live physics -> synthesis.",
+      "asset_method": "Coordinated asset family + purposeful [data-cif-morph] or cancellable handover across acts.",
+      "anti_patterns": ["6 disconnected slides that look made by different templates", "forced morph on unrelated elements"],
+      "reusable_rule": "Evolve one central visual world across acts so each scene deepens comprehension of the same protagonist."
+    }
+  ]
+}

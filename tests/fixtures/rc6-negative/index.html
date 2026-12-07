@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="vi-VN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Negative Fixture Testing RC.6 QA Contract</title>
+  <meta name="generator" content="CIF Slides v0.1.0 (Web Build)" />
+  <style id="cif-fonts">
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 300;
+  font-display: block;
+  src: url('../../../runtime/fonts/source-serif-4/source-serif-4-vietnamese-300-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 300;
+  font-display: block;
+  src: url('../../../runtime/fonts/source-serif-4/source-serif-4-latin-ext-300-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 300;
+  font-display: block;
+  src: url('../../../runtime/fonts/source-serif-4/source-serif-4-latin-300-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../runtime/fonts/source-serif-4/source-serif-4-vietnamese-400-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../runtime/fonts/source-serif-4/source-serif-4-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../runtime/fonts/source-serif-4/source-serif-4-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../runtime/fonts/source-serif-4/source-serif-4-vietnamese-400-italic.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../runtime/fonts/source-serif-4/source-serif-4-latin-ext-400-italic.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../runtime/fonts/source-serif-4/source-serif-4-latin-400-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('../../../runtime/fonts/source-serif-4/source-serif-4-vietnamese-500-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('../../../runtime/fonts/source-serif-4/source-serif-4-latin-ext-500-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('../../../runtime/fonts/source-serif-4/source-serif-4-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url('../../../runtime/fonts/source-serif-4/source-serif-4-vietnamese-600-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url('../../../runtime/fonts/source-serif-4/source-serif-4-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url('../../../runtime/fonts/source-serif-4/source-serif-4-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('../../../runtime/fonts/source-serif-4/source-serif-4-vietnamese-700-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('../../../runtime/fonts/source-serif-4/source-serif-4-latin-ext-700-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('../../../runtime/fonts/source-serif-4/source-serif-4-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 300;
+  font-display: block;
+  src: url('../../../runtime/fonts/ibm-plex-sans/ibm-plex-sans-vietnamese-300-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 300;
+  font-display: block;
+  src: url('../../../runtime/fonts/ibm-plex-sans/ibm-plex-sans-latin-ext-300-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 300;
+  font-display: block;
+  src: url('../../../runtime/fonts/ibm-plex-sans/ibm-plex-sans-latin-300-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../runtime/fonts/ibm-plex-sans/ibm-plex-sans-vietnamese-400-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../runtime/fonts/ibm-plex-sans/ibm-plex-sans-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../runtime/fonts/ibm-plex-sans/ibm-plex-sans-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../runtime/fonts/ibm-plex-sans/ibm-plex-sans-vietnamese-400-italic.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../runtime/fonts/ibm-plex-sans/ibm-plex-sans-latin-ext-400-italic.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../runtime/fonts/ibm-plex-sans/ibm-plex-sans-latin-400-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('../../../runtime/fonts/ibm-plex-sans/ibm-plex-sans-vietnamese-500-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('../../../runtime/fonts/ibm-plex-sans/ibm-plex-sans-latin-ext-500-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('../../../runtime/fonts/ibm-plex-sans/ibm-plex-sans-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url('../../../runtime/fonts/ibm-plex-sans/ibm-plex-sans-vietnamese-600-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url('../../../runtime/fonts/ibm-plex-sans/ibm-plex-sans-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url('../../../runtime/fonts/ibm-plex-sans/ibm-plex-sans-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('../../../runtime/fonts/ibm-plex-sans/ibm-plex-sans-vietnamese-700-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('../../../runtime/fonts/ibm-plex-sans/ibm-plex-sans-latin-ext-700-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('../../../runtime/fonts/ibm-plex-sans/ibm-plex-sans-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+  </style>
+  <style id="cif-runtime-styles">
+/* ==========================================================================
+   CIF Slides — Portable Presentation Runtime Stylesheet (v0.1)
+   1600 x 900 Logical Stage | Vietnamese-First Typography | Print & Reader Ready
+   ========================================================================== */
+
+:root {
+  --cif-stage-w: 1600;
+  --cif-stage-h: 900;
+  --cif-stage-scale: 1;
+
+  /* Default Semantic Design Tokens (Overridden per project by tokens.css) */
+  --cif-canvas: #F8F7F3;
+  --cif-surface: #FFFFFF;
+  --cif-surface-elevated: #F0EEE8;
+  --cif-text-primary: #141619;
+  --cif-text-secondary: #3E434C;
+  --cif-text-muted: #68707D;
+  --cif-accent: #184E77;
+  --cif-accent-secondary: #B5542D;
+  --cif-border: #D9D5CA;
+  --cif-positive: #1B6B46;
+  --cif-negative: #A62626;
+  --cif-warning: #99620C;
+  --cif-data-1: #184E77;
+  --cif-data-2: #B5542D;
+  --cif-data-3: #2A7B6F;
+  --cif-data-4: #6D597A;
+  --cif-data-5: #8C6D1F;
+  --cif-overlay: rgba(20, 22, 25, 0.72);
+  --cif-focus: #1D6FA5;
+
+  /* Vietnamese-Safe Typography Defaults (ADR-002) */
+  --cif-font-display: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cif-font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cif-font-serif: "Lora", "Noto Serif", Georgia, serif;
+  --cif-font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --cif-lh-display: 1.22;
+  --cif-lh-heading: 1.28;
+  --cif-lh-body: 1.56;
+  --cif-safe-x: 84px;
+  --cif-safe-y: 68px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #0D0F12;
+  color: var(--cif-text-primary);
+  font-family: var(--cif-font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+
+body.cif-deck-body {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Viewport Stage Wrapper */
+.cif-viewport {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cif-stage {
+  width: calc(var(--cif-stage-w) * 1px);
+  height: calc(var(--cif-stage-h) * 1px);
+  position: relative;
+  transform: scale(var(--cif-stage-scale));
+  transform-origin: center center;
+  background: var(--cif-canvas);
+  color: var(--cif-text-primary);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Individual Scene Canvas */
+.cif-scene {
+  position: absolute;
+  inset: 0;
+  width: 1600px;
+  height: 900px;
+  background: var(--cif-canvas);
+  color: var(--cif-text-primary);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--cif-safe-y) var(--cif-safe-x);
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.cif-scene.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.cif-scene.is-bleed {
+  padding: 0;
+}
+
+/* ==========================================================================
+   Creative Recovery v0.1-rc.2 — Image-Led, Monumental, FT Boxless & Bento
+   ========================================================================== */
+
+.cif-bleed-bg {
+  position: absolute;
+  inset: 0;
+  width: 1600px;
+  height: 900px;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cif-scrim-left {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(10, 14, 20, 0.90) 0%, rgba(10, 14, 20, 0.74) 46%, rgba(10, 14, 20, 0.22) 100%);
+}
+
+.cif-scrim-bottom {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(0deg, rgba(10, 14, 20, 0.92) 0%, rgba(10, 14, 20, 0.56) 48%, rgba(10, 14, 20, 0.18) 100%);
+}
+
+.cif-scrim-warm {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(22, 14, 11, 0.93) 0%, rgba(22, 14, 11, 0.76) 50%, rgba(22, 14, 11, 0.24) 100%);
+}
+
+.cif-layer-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--cif-safe-y) var(--cif-safe-x);
+}
+
+/* Edge-Bleed Split Layouts (Pentagram / Ordinary People) */
+.cif-split-bleed-right {
+  display: grid;
+  grid-template-columns: 6.2fr 5.8fr;
+  width: 1600px;
+  height: 900px;
+}
+
+.cif-split-bleed-left {
+  display: grid;
+  grid-template-columns: 5.8fr 6.2fr;
+  width: 1600px;
+  height: 900px;
+}
+
+.cif-bleed-pad {
+  padding: 72px 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cif-bleed-media {
+  position: relative;
+  width: 100%;
+  height: 900px;
+  overflow: hidden;
+}
+
+.cif-bleed-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Extreme Typographic Scale Contrast (Apple Keynote / Monograph) */
+.cif-display-xl {
+  font-family: var(--cif-font-display);
+  font-size: 74px;
+  font-weight: 700;
+  line-height: 1.17;
+  letter-spacing: -0.022em;
+  margin: 0 0 22px 0;
+  padding-top: 0.06em;
+  overflow: visible;
+}
+
+.cif-monument-stat {
+  font-family: var(--cif-font-display);
+  font-size: 132px;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums lining-nums;
+  margin: 0;
+  overflow: visible;
+}
+
+/* Financial Times Boxless Editorial Header Rule */
+.cif-ft-kicker {
+  width: 68px;
+  height: 4px;
+  background: var(--cif-accent);
+  margin-bottom: 16px;
+}
+
+/* Asymmetric Bento Grid (Non-Uniform Hierarchy) */
+.cif-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(150px, auto);
+  gap: 22px;
+}
+
+.cif-bento-cell {
+  background: var(--cif-surface);
+  border: 1px solid var(--cif-border);
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Web-Native Progressive Step Disclosure */
+.cif-scene [data-step] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.cif-scene [data-step].is-step-visible,
+body.cif-all-steps .cif-scene [data-step],
+body.cif-reader-mode .cif-scene [data-step] {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  pointer-events: auto !important;
+}
+
+@media print {
+  .cif-scene [data-step] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Vietnamese Typography Hierarchy — Diacritic Clipping Protected */
+.cif-eyebrow {
+  font-family: var(--cif-font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cif-accent);
+  line-height: 1.45;
+  margin: 0 0 14px 0;
+}
+
+.cif-display {
+  font-family: var(--cif-font-display);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: var(--cif-lh-display);
+  letter-spacing: -0.018em;
+  margin: 0 0 22px 0;
+  padding-top: 0.06em; /* Guard room for Vietnamese stacked uppercase tones */
+  overflow: visible;
+  text-wrap: balance;
+}
+
+.cif-h1 {
+  font-family: var(--cif-font-display);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: var(--cif-lh-display);
+  letter-spacing: -0.014em;
+  margin: 0 0 18px 0;
+  padding-top: 0.05em;
+  overflow: visible;
+  text-wrap: balance;
+}
+
+.cif-h2 {
+  font-family: var(--cif-font-display);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: var(--cif-lh-heading);
+  letter-spacing: -0.008em;
+  margin: 0 0 12px 0;
+  overflow: visible;
+}
+
+.cif-h3 {
+  font-family: var(--cif-font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 8px 0;
+}
+
+.cif-lead {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--cif-text-secondary);
+  margin: 0 0 24px 0;
+  max-width: 58ch;
+}
+
+.cif-body {
+  font-size: 19px;
+  line-height: var(--cif-lh-body);
+  color: var(--cif-text-secondary);
+  margin: 0;
+}
+
+.cif-caption, .cif-footnote {
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--cif-text-muted);
+}
+
+.cif-serif {
+  font-family: var(--cif-font-serif);
+}
+
+.cif-num, [data-tabular] {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Structural Header & Footer Bars Inside Scene */
+.cif-scene-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.cif-scene-header > .cif-caption {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cif-scene-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cif-border);
+  font-size: 14px;
+  color: var(--cif-text-muted);
+}
+
+/* Layout Primitives (Editorial, Non-Slop) */
+.cif-grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.cif-split-5-7 {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 48px;
+  align-items: stretch;
+}
+
+.cif-split-7-5 {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 48px;
+  align-items: stretch;
+}
+
+.cif-split-6-6 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  align-items: stretch;
+}
+
+.cif-panel {
+  background: var(--cif-surface);
+  border: 1px solid var(--cif-border);
+  padding: 28px 32px;
+}
+
+.cif-panel-elevated {
+  background: var(--cif-surface-elevated);
+  border: 1px solid var(--cif-border);
+  padding: 28px 32px;
+}
+
+/* Hero Metric Anatomy (Mandate 4.3) */
+.cif-metric-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cif-metric-value {
+  font-family: var(--cif-font-display);
+  font-size: 62px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--cif-text-primary);
+}
+
+.cif-metric-unit {
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--cif-accent);
+  margin-left: 6px;
+}
+
+.cif-metric-context {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--cif-text-primary);
+}
+
+.cif-metric-delta {
+  font-family: var(--cif-font-mono);
+  font-size: 14px;
+  color: var(--cif-text-muted);
+}
+
+/* Clean Data Tables */
+.cif-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+}
+
+.cif-table th {
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cif-text-muted);
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--cif-text-primary);
+}
+
+.cif-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--cif-border);
+  color: var(--cif-text-secondary);
+  vertical-align: top;
+}
+
+.cif-table th.is-num, .cif-table td.is-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Motion Choreography */
+.cif-scene [data-animate] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cif-scene.is-active [data-animate] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cif-scene.is-active [data-animate="1"] { transition-delay: 40ms; }
+.cif-scene.is-active [data-animate="2"] { transition-delay: 110ms; }
+.cif-scene.is-active [data-animate="3"] { transition-delay: 180ms; }
+.cif-scene.is-active [data-animate="4"] { transition-delay: 250ms; }
+
+/* Reduced Motion Enforcement */
+@media (prefers-reduced-motion: reduce) {
+  .cif-scene, .cif-scene [data-animate] {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+body.cif-reduced-motion .cif-scene,
+body.cif-reduced-motion .cif-scene [data-animate] {
+  transition: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+/* Focus Accessibility */
+:focus-visible {
+  outline: 3px solid var(--cif-focus);
+  outline-offset: 3px;
+}
+
+/* Runtime Chrome: Progress Hairline, Control Dock, Overview, Notes Drawer */
+.cif-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  z-index: 40;
+}
+
+.cif-progress-bar {
+  height: 100%;
+  background: var(--cif-accent);
+  width: 0%;
+  transition: width 220ms ease;
+}
+
+.cif-dock {
+  position: fixed;
+  right: 20px;
+  bottom: 16px;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: rgba(18, 20, 24, 0.84);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  color: #F3F4F6;
+  font-family: var(--cif-font-mono);
+  font-size: 12px;
+  opacity: 0.35;
+  transition: opacity 180ms ease;
+}
+
+.cif-dock:hover, .cif-dock:focus-within {
+  opacity: 1;
+}
+
+body.cif-hide-chrome .cif-dock,
+body.cif-hide-chrome .cif-progress-track {
+  display: none !important;
+}
+
+.cif-dock button {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #F3F4F6;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.cif-dock button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.cif-dock button[aria-pressed="true"] {
+  background: #2563EB;
+  border-color: #60A5FA;
+}
+
+.cif-counter {
+  padding: 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Overview Modal (G) */
+.cif-overview {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(12, 14, 18, 0.94);
+  color: #F8FAFC;
+  padding: 40px 48px;
+  overflow-y: auto;
+  display: none;
+}
+
+.cif-overview.is-open {
+  display: block;
+}
+
+.cif-overview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 16px;
+}
+
+.cif-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+}
+
+.cif-overview-card {
+  background: #181C23;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 18px 20px;
+  text-align: left;
+  color: #F8FAFC;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cif-overview-card.is-current {
+  border-color: #60A5FA;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.35);
+}
+
+.cif-overview-meta {
+  font-family: var(--cif-font-mono);
+  font-size: 11px;
+  color: #94A3B8;
+  text-transform: uppercase;
+}
+
+/* Speaker Notes Drawer (N) */
+.cif-notes-drawer {
+  position: fixed;
+  left: 20px;
+  bottom: 16px;
+  width: min(560px, calc(100vw - 260px));
+  max-height: 42vh;
+  z-index: 50;
+  background: rgba(15, 18, 24, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  color: #F1F5F9;
+  padding: 18px 22px;
+  overflow-y: auto;
+  display: none;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+.cif-notes-drawer.is-open {
+  display: block;
+}
+
+.cif-notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--cif-font-mono);
+  font-size: 12px;
+  color: #93C5FD;
+  margin-bottom: 10px;
+}
+
+.cif-notes-body {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #E2E8F0;
+  margin: 0 0 10px 0;
+  white-space: pre-line;
+}
+
+.cif-notes-sources {
+  font-size: 12px;
+  color: #94A3B8;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 8px;
+}
+
+/* Reader Mode (Mobile < 760px or Manual Toggle D) */
+body.cif-reader-mode {
+  overflow-y: auto;
+  height: auto;
+  min-height: 100vh;
+  display: block;
+  background: #16191E;
+}
+
+body.cif-reader-mode .cif-viewport {
+  height: auto;
+  overflow: visible;
+  display: block;
+  padding: 24px 12px 84px;
+}
+
+body.cif-reader-mode .cif-stage {
+  width: 100%;
+  max-width: 1040px;
+  height: auto;
+  transform: none !important;
+  margin: 0 auto;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+body.cif-reader-mode .cif-scene {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 480px;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  padding: 32px 24px;
+}
+
+body.cif-reader-mode .cif-display { font-size: 36px; }
+body.cif-reader-mode .cif-h1 { font-size: 28px; }
+body.cif-reader-mode .cif-split-5-7,
+body.cif-reader-mode .cif-split-7-5,
+body.cif-reader-mode .cif-split-6-6 {
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+/* Crisp Print / PDF Export */
+@page {
+  size: 16in 9in;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    width: 16in;
+    height: auto;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cif-dock, .cif-progress-track, .cif-overview, .cif-notes-drawer {
+    display: none !important;
+  }
+  .cif-viewport, .cif-stage {
+    width: 16in !important;
+    height: auto !important;
+    transform: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+  .cif-scene {
+    position: relative !important;
+    width: 16in !important;
+    height: 9in !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    page-break-after: always;
+    break-after: page;
+  }
+}
+
+/* ==========================================================================
+   Best-of-Breed Motion Standards, WAAPI Shared-Element Morph & 3D Labels
+   Adapted from open-slide (MIT @ 69e72aa), web-design-studio (MIT @ 674f211),
+   and Moh4696/open-3d-skills (MIT @ 53beb89)
+   ========================================================================== */
+:root {
+  --cif-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --cif-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --cif-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.cif-morph-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  overflow: hidden;
+}
+
+.cif-morph-hidden {
+  visibility: hidden !important;
+}
+
+/* Pinned 2-column 3D leader-line labels (Moh4696/open-3d-skills MIT) */
+.cif-3d-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+.cif-3d-labels .label {
+  font-family: var(--cif-font-body);
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--cif-text-primary);
+  padding: 2px 4px;
+  transition: opacity 180ms var(--cif-ease-out), color 180ms var(--cif-ease-out);
+}
+.cif-3d-labels .label b {
+  display: block;
+  font-weight: 700;
+  font-size: 15px;
+}
+.cif-3d-labels .label span {
+  display: block;
+  font-size: 13px;
+  color: var(--cif-text-secondary);
+}
+.cif-3d-labels .label.focus b {
+  color: var(--cif-accent);
+}
+.cif-3d-labels .leader {
+  fill: none;
+  stroke: rgba(15, 23, 42, 0.38);
+  stroke-width: 1.25;
+  transition: stroke 180ms var(--cif-ease-out), stroke-width 180ms var(--cif-ease-out);
+}
+.cif-3d-labels .leader.focus {
+  stroke: var(--cif-accent);
+  stroke-width: 2.2;
+}
+
+  </style>
+  <style id="cif-project-tokens">
+:root {
+  --cif-canvas: #F5F2EA;
+  --cif-text-primary: #1A1917;
+  --cif-text-secondary: #43403A;
+  --cif-accent: #9E4726;
+  --cif-font-display: "Source Serif 4", serif;
+  --cif-font-body: "IBM Plex Sans", sans-serif;
+  --cif-lh-display: 1.20;
+  --cif-lh-body: 1.55;
+  --cif-safe-x: 84px;
+  --cif-safe-y: 52px;
+}
+
+  </style>
+  <script id="cif-canonical-data">window.CIF_DATA = {"schema_version":"cif-canonical-data/v0.1","project_id":"rc6-negative-fixture","model_status":"ILLUSTRATIVE","required_disclosures":["minh họa"],"scoped_metric_guards":[{"metric_pattern":"42,0\\s*tỷ","required_scope_any":["4\\s*trạm","4\\s*tủ","cụm\\s*4"],"message":"Scene cites 42,0 tỷ ₫ CapEx without specifying the 4-station pilot cluster scope!"}],"tokens":{"capex_cable":"42,0 tỷ ₫"}};</script>
+</head>
+<body class="cif-deck-body">
+  <main class="cif-viewport" aria-label="Negative Fixture Testing RC.6 QA Contract">
+    <div class="cif-stage">
+<section class="cif-scene" data-scene-id="scn-neg-01-typography-scope" data-title="Negative Typography Fixture" style="background-color:#F5F2EA; color:#1A1917;">
+  <!-- Intentional H1 too small, >14 words report headline + 1-word orphan wrap + missing 4-station scope next to 42,0 tỷ ₫ -->
+  <div style="width:460px;">
+    <h1 data-cif-role="opening-headline" style="font-size:32px; line-height:1.22; margin:0 0 18px;">
+      Hệ thống 18 trạm nội đô không cần kéo <span data-cif-bind="capex_cable">42,0 tỷ ₫</span> cáp&nbsp;ngầm mới và một từ <br/>lẻ
+    </h1>
+    <!-- Intentional small 12px body splitting number 42,0 from unit tỷ -->
+    <div style="width:205px;">
+      <p data-cif-role="body" style="font-size:12px; line-height:1.5; margin:0 0 20px;">
+        Tổng chi phí kéo tuyến cáp đạt 42,0<br/>tỷ ₫ cho toàn tuyến nội đô.
+      </p>
+    </div>
+    <!-- Intentional wrapped multi-line button -->
+    <button type="button" id="negBtnWrap" style="width:96px; padding:8px 10px; font-size:14px;">
+      Nhấn để xem thêm
+    </button>
+  </div>
+  <!-- Intentional developer/font/enum metadata leak & missing illustrative disclosure word -->
+  <footer style="font-size:14px; color:#43403A;">
+    Built with Source Serif 4 &amp; Three.js · ILLUSTRATIVE_ENGINEERING_MODEL
+  </footer>
+</section>
+
+<section class="cif-scene" data-scene-id="scn-neg-02-svg-geometry" data-title="Negative SVG Fixture" style="background-color:#F5F2EA; color:#1A1917;">
+  <h2 data-cif-role="standard-headline" style="font-size:48px; line-height:1.2; margin:0;">Biểu đồ lỗi hình học</h2>
+  <svg viewBox="0 0 1200 480" width="1200" height="480">
+    <!-- Intentional distorted non-uniform X-axis: 00:00 (100) -> 06:00 (220, 20px/h) vs 07:00 (600, 380px/h!) -->
+    <line x1="80" y1="380" x2="1120" y2="380" stroke="#1A1917" stroke-width="2" />
+    <text x="100" y="420" font-size="22" fill="#1A1917">00:00</text>
+    <text x="220" y="420" font-size="22" fill="#1A1917">06:00</text>
+    <text x="600" y="420" font-size="22" fill="#1A1917">07:00</text>
+    <text x="1000" y="420" font-size="22" fill="#1A1917">12:00</text>
+
+    <!-- Intentional SVG text-vs-stroke collision: horizontal line slices right through text + tiny 11px text -->
+    <text x="340" y="160" data-cif-role="chart-label" font-size="11" fill="#9E4726">Đỉnh phụ tải 96,4% bị cắt ngang</text>
+    <line x1="200" y1="152" x2="720" y2="152" stroke="#9E4726" stroke-width="3" />
+
+    <!-- Intentional label-on-label overlap -->
+    <text x="800" y="250" font-size="24" fill="#1A1917">Nhãn A bị đè</text>
+    <text x="820" y="254" font-size="24" fill="#1F5B45">Nhãn B đè lên A</text>
+  </svg>
+</section>
+    </div>
+  </main>
+  <script id="cif-deck-manifest" type="application/json">
+{
+  "schema_version": "cif-deck/v0.1",
+  "slug": "rc6-negative-fixture",
+  "project_id": "rc6-negative-fixture",
+  "title": "Negative Fixture Testing RC.6 QA Contract",
+  "language": "vi-VN",
+  "profile": "FAST",
+  "quality_contract": "rc6",
+  "status": "AWAITING_OWNER_ACCEPTANCE",
+  "aspect_ratio": "16:9",
+  "logical_resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "data_file": "canonical-data.json",
+  "fonts": {
+    "display": "source-serif-4",
+    "body": "ibm-plex-sans"
+  },
+  "addons": [],
+  "tokens_file": "tokens.css",
+  "scenes": [
+    {
+      "scene_id": "scn-neg-01-typography-scope",
+      "file": "scenes/scn-neg-01-typography-scope.html",
+      "title": "Negative Typography, Orphan, Meta Leak & Scope Fixture",
+      "pattern": "negative-fixture",
+      "narrative_role": "Test Fixture",
+      "duration_sec": 30,
+      "locked": false,
+      "sha256": "",
+      "speaker_notes": "Negative fixture testing TYP-ROLE-001, TYP-SCALE-001, TYP-WRAP-001, HYG-META-001, and DAT-SRC-001."
+    },
+    {
+      "scene_id": "scn-neg-02-svg-geometry",
+      "file": "scenes/scn-neg-02-svg-geometry.html",
+      "title": "Negative SVG Collision, Overlap & Non-Uniform Axis Fixture",
+      "pattern": "negative-fixture",
+      "narrative_role": "Test Fixture",
+      "duration_sec": 30,
+      "locked": false,
+      "sha256": "",
+      "speaker_notes": "Negative fixture testing GEO-SVG-001, GEO-OVL-001, and DAT-AXIS-001."
+    }
+  ]
+}
+  </script>
+  <script id="cif-runtime-engine">
+/* ==========================================================================
+   CIF Slides — Portable Presentation Runtime Engine (v0.1)
+   Zero-dependency ES2022 controller: Navigation, Scaling, Deep Links,
+   Overview Grid, Speaker Notes + Timer, Reduced Motion, Studio PostMessage
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const STAGE_W = 1600;
+  const STAGE_H = 900;
+
+  const stage = document.querySelector(".cif-stage");
+  const scenes = Array.from(document.querySelectorAll(".cif-scene"));
+  if (!stage || scenes.length === 0) return;
+
+  const manifestEl = document.getElementById("cif-deck-manifest");
+  let manifest = { title: document.title, scenes: [] };
+  if (manifestEl) {
+    try {
+      manifest = JSON.parse(manifestEl.textContent || "{}");
+    } catch (_) {
+      /* ignore malformed inline manifest */
+    }
+  }
+
+  let currentIndex = 0;
+  let currentStep = 0;
+  let overviewOpen = false;
+  let notesOpen = false;
+  let readerMode = false;
+  let reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let startTime = Date.now();
+
+  const params = new URLSearchParams(window.location.search);
+  const revealAllSteps =
+    params.get("chrome") === "0" || params.get("allSteps") === "1";
+  if (params.get("chrome") === "0") {
+    document.body.classList.add("cif-hide-chrome");
+  }
+  if (revealAllSteps) {
+    document.body.classList.add("cif-all-steps");
+  }
+  if (params.get("reducedMotion") === "1") {
+    reducedMotion = true;
+  }
+  if (reducedMotion) {
+    document.body.classList.add("cif-reduced-motion");
+  }
+
+  // Build accessible live region + runtime UI
+  const liveRegion = document.createElement("div");
+  liveRegion.setAttribute("aria-live", "polite");
+  liveRegion.style.cssText =
+    "position:fixed;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);";
+  document.body.appendChild(liveRegion);
+
+  const progressTrack = document.createElement("div");
+  progressTrack.className = "cif-progress-track";
+  progressTrack.innerHTML = '<div class="cif-progress-bar"></div>';
+  document.body.appendChild(progressTrack);
+  const progressBar = progressTrack.querySelector(".cif-progress-bar");
+
+  const dock = document.createElement("nav");
+  dock.className = "cif-dock";
+  dock.setAttribute("aria-label", "Điều khiển trình chiếu");
+  dock.innerHTML = [
+    '<button type="button" data-act="prev" title="Slide trước (←)">←</button>',
+    '<span class="cif-counter" data-role="counter">1 / ' + scenes.length + "</span>",
+    '<button type="button" data-act="next" title="Slide tiếp (→)">→</button>',
+    '<button type="button" data-act="overview" title="Toàn cảnh Storyboard (G)">Toàn cảnh</button>',
+    '<button type="button" data-act="notes" title="Ghi chú diễn giả (N)">Ghi chú</button>',
+    '<button type="button" data-act="reader" title="Chế độ đọc cuộn (D)">Đọc</button>',
+    '<button type="button" data-act="motion" title="Giảm chuyển động (M)">Motion</button>',
+    '<button type="button" data-act="fullscreen" title="Toàn màn hình (F)">⛶</button>'
+  ].join("");
+  document.body.appendChild(dock);
+
+  const overview = document.createElement("section");
+  overview.className = "cif-overview";
+  overview.setAttribute("aria-label", "Tổng quan các cảnh trình chiếu");
+  overview.innerHTML =
+    '<div class="cif-overview-header">' +
+    "<div><strong>" +
+    escapeHtml(manifest.title || document.title) +
+    '</strong> <span style="color:#94A3B8;margin-left:10px;font-size:13px;">Nhấn ESC hoặc G để đóng</span></div>' +
+    '<button type="button" data-close-overview style="background:#334155;color:#fff;border:none;padding:6px 14px;border-radius:4px;cursor:pointer;">Đóng (ESC)</button>' +
+    '</div><div class="cif-overview-grid"></div>';
+  document.body.appendChild(overview);
+  const overviewGrid = overview.querySelector(".cif-overview-grid");
+
+  const notesDrawer = document.createElement("aside");
+  notesDrawer.className = "cif-notes-drawer";
+  notesDrawer.setAttribute("aria-label", "Ghi chú diễn giả");
+  notesDrawer.innerHTML =
+    '<div class="cif-notes-header">' +
+    '<span data-notes-title>GHI CHÚ DIỄN GIẢ</span>' +
+    '<span data-notes-timer>00:00</span>' +
+    "</div>" +
+    '<p class="cif-notes-body" data-notes-body></p>' +
+    '<div class="cif-notes-sources" data-notes-sources></div>';
+  document.body.appendChild(notesDrawer);
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function updateScale() {
+    if (window.innerWidth < 760 && !params.has("forceStage")) {
+      document.body.classList.add("cif-reader-mode");
+      return;
+    }
+    if (!readerMode) {
+      document.body.classList.remove("cif-reader-mode");
+    }
+    const pad = params.get("chrome") === "0" ? 0 : 16;
+    const availW = Math.max(320, window.innerWidth - pad);
+    const availH = Math.max(200, window.innerHeight - pad);
+    const scale = Math.min(availW / STAGE_W, availH / STAGE_H);
+    document.documentElement.style.setProperty("--cif-stage-scale", scale.toFixed(5));
+  }
+
+  function manageSceneMedia(activeScene) {
+    scenes.forEach((scn) => {
+      const mediaList = scn.querySelectorAll("video, audio");
+      mediaList.forEach((m) => {
+        if (scn === activeScene && !reducedMotion) {
+          if (m.hasAttribute("data-autoplay")) {
+            m.play().catch(() => {});
+          }
+        } else {
+          try {
+            m.pause();
+          } catch (_) {}
+        }
+      });
+    });
+  }
+
+  function renderOverview() {
+    overviewGrid.innerHTML = "";
+    scenes.forEach((scn, idx) => {
+      const meta = (manifest.scenes && manifest.scenes[idx]) || {};
+      const sceneId = scn.getAttribute("data-scene-id") || meta.scene_id || "scn-" + (idx + 1);
+      const title = meta.title || scn.getAttribute("data-title") || "Slide " + (idx + 1);
+      const role = meta.narrative_role || scn.getAttribute("data-role") || "Scene";
+      const chapter = meta.chapter ? meta.chapter + " · " : "";
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "cif-overview-card" + (idx === currentIndex ? " is-current" : "");
+      card.innerHTML =
+        '<span class="cif-overview-meta">' +
+        escapeHtml(chapter + (idx + 1) + ". " + sceneId + " [" + role + "]") +
+        "</span>" +
+        '<strong style="font-size:16px;line-height:1.35;">' +
+        escapeHtml(title) +
+        "</strong>" +
+        '<span style="font-size:13px;color:#CBD5E1;line-height:1.45;">' +
+        escapeHtml(meta.main_message || "") +
+        "</span>";
+      card.addEventListener("click", () => {
+        goTo(idx);
+        toggleOverview(false);
+      });
+      overviewGrid.appendChild(card);
+    });
+  }
+
+  function updateNotes() {
+    const meta = (manifest.scenes && manifest.scenes[currentIndex]) || {};
+    const scn = scenes[currentIndex];
+    const sceneId = scn.getAttribute("data-scene-id") || meta.scene_id || "";
+    const notesText =
+      meta.speaker_notes ||
+      scn.getAttribute("data-notes") ||
+      "Chưa có ghi chú riêng cho cảnh này.";
+    const sources = Array.isArray(meta.sources) ? meta.sources : [];
+    notesDrawer.querySelector("[data-notes-title]").textContent =
+      "GHI CHÚ · " + (currentIndex + 1) + "/" + scenes.length + " (" + sceneId + ")";
+    notesDrawer.querySelector("[data-notes-body]").textContent = notesText;
+    notesDrawer.querySelector("[data-notes-sources]").textContent =
+      sources.length > 0 ? "Nguồn & Dữ kiện: " + sources.join(" | ") : "";
+  }
+
+  function syncSteps(sceneEl, stepVal) {
+    const stepNodes = Array.from(sceneEl.querySelectorAll("[data-step]"));
+    if (stepNodes.length === 0) return 0;
+    const maxStep = Math.max(
+      ...stepNodes.map((n) => parseInt(n.getAttribute("data-step") || "1", 10))
+    );
+    stepNodes.forEach((n) => {
+      const req = parseInt(n.getAttribute("data-step") || "1", 10);
+      n.classList.toggle("is-step-visible", revealAllSteps || req <= stepVal);
+    });
+    return maxStep;
+  }
+
+  function applySceneSwitch(index, updateHash = true, initialStep = null) {
+    const clamped = Math.max(0, Math.min(scenes.length - 1, index));
+    currentIndex = clamped;
+
+    scenes.forEach((scn, idx) => {
+      const active = idx === currentIndex;
+      scn.classList.toggle("is-active", active);
+      scn.setAttribute("aria-hidden", active ? "false" : "true");
+    });
+
+    const activeScene = scenes[currentIndex];
+    const stepNodes = activeScene.querySelectorAll("[data-step]");
+    if (revealAllSteps || reducedMotion || stepNodes.length === 0) {
+      currentStep = 99;
+      syncSteps(activeScene, 99);
+    } else {
+      currentStep = initialStep !== null ? initialStep : 0;
+      syncSteps(activeScene, currentStep);
+    }
+
+    const sceneId =
+      activeScene.getAttribute("data-scene-id") || "slide-" + (currentIndex + 1);
+    const meta = (manifest.scenes && manifest.scenes[currentIndex]) || {};
+
+    dock.querySelector('[data-role="counter"]').textContent =
+      currentIndex + 1 + " / " + scenes.length;
+    const pct = scenes.length === 1 ? 100 : ((currentIndex + 1) / scenes.length) * 100;
+    progressBar.style.width = pct.toFixed(2) + "%";
+
+    liveRegion.textContent =
+      "Slide " + (currentIndex + 1) + " trên " + scenes.length + ": " + (meta.title || sceneId);
+
+    if (updateHash) {
+      const newHash = "#scene=" + encodeURIComponent(sceneId);
+      if (window.location.hash !== newHash) {
+        history.replaceState(null, "", newHash);
+      }
+    }
+
+    manageSceneMedia(activeScene);
+    updateNotes();
+    if (overviewOpen) renderOverview();
+
+    window.dispatchEvent(
+      new CustomEvent("cif:sceneActivated", {
+        detail: { sceneId, index: currentIndex, sceneEl: activeScene, step: currentStep }
+      })
+    );
+
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage(
+        {
+          type: "cif:sceneChanged",
+          index: currentIndex,
+          total: scenes.length,
+          scene_id: sceneId,
+          title: meta.title || ""
+        },
+        "*"
+      );
+    }
+  }
+
+  /* WAAPI Shared-Element FLIP Morph Engine (data-cif-morph)
+     Adapted from open-slide/open-slide (MIT @ 69e72aa) & hakimel/reveal.js (MIT @ e240e17) */
+  let activeMorphLayer = null;
+  let activeMorphAnims = [];
+
+  function cleanupMorph() {
+    activeMorphAnims.forEach((a) => {
+      try { a.cancel(); } catch (_) {}
+    });
+    activeMorphAnims = [];
+    stage.querySelectorAll(".cif-morph-hidden").forEach((el) => el.classList.remove("cif-morph-hidden"));
+    if (activeMorphLayer && activeMorphLayer.parentNode) {
+      activeMorphLayer.parentNode.removeChild(activeMorphLayer);
+    }
+    activeMorphLayer = null;
+  }
+
+  function measureStageRect(el) {
+    const stRect = stage.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    const sx = stRect.width / STAGE_W || 1;
+    const sy = stRect.height / STAGE_H || 1;
+    return {
+      left: (r.left - stRect.left) / sx,
+      top: (r.top - stRect.top) / sy,
+      width: r.width / sx,
+      height: r.height / sy
+    };
+  }
+
+  function runMorphTransition(fromScene, toScene, commitSwitch) {
+    cleanupMorph();
+    const fromMap = new Map();
+    fromScene.querySelectorAll("[data-cif-morph]").forEach((el) => {
+      const id = el.getAttribute("data-cif-morph");
+      if (id && !fromMap.has(id)) fromMap.set(id, el);
+    });
+    if (fromMap.size === 0) {
+      commitSwitch();
+      return false;
+    }
+
+    const pairs = [];
+    toScene.querySelectorAll("[data-cif-morph]").forEach((toEl) => {
+      const id = toEl.getAttribute("data-cif-morph");
+      if (id && fromMap.has(id)) {
+        pairs.push({ id, fromEl: fromMap.get(id), toEl });
+      }
+    });
+    if (pairs.length === 0) {
+      commitSwitch();
+      return false;
+    }
+
+    // Measure outgoing rects & computed visual properties before scene switch
+    const snapshots = pairs.map((p) => {
+      const cs = getComputedStyle(p.fromEl);
+      return {
+        ...p,
+        fromRect: measureStageRect(p.fromEl),
+        fromBg: cs.backgroundColor,
+        fromColor: cs.color,
+        fromRadius: cs.borderRadius
+      };
+    });
+
+    commitSwitch();
+
+    const layer = document.createElement("div");
+    layer.className = "cif-morph-layer";
+    stage.appendChild(layer);
+    activeMorphLayer = layer;
+
+    let maxDur = 0;
+    snapshots.forEach((snap) => {
+      const toRect = measureStageRect(snap.toEl);
+      if (snap.fromRect.width < 1 || snap.fromRect.height < 1 || toRect.width < 1 || toRect.height < 1) {
+        return;
+      }
+      const toCs = getComputedStyle(snap.toEl);
+      const clone = snap.toEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.style.position = "absolute";
+      clone.style.margin = "0";
+      clone.style.left = toRect.left + "px";
+      clone.style.top = toRect.top + "px";
+      clone.style.width = toRect.width + "px";
+      clone.style.height = toRect.height + "px";
+      clone.style.transformOrigin = "top left";
+      clone.style.willChange = "transform, opacity";
+      layer.appendChild(clone);
+
+      snap.toEl.classList.add("cif-morph-hidden");
+
+      const dx = snap.fromRect.left - toRect.left;
+      const dy = snap.fromRect.top - toRect.top;
+      const sx = snap.fromRect.width / toRect.width;
+      const sy = snap.fromRect.height / toRect.height;
+      const dur = parseInt(snap.toEl.getAttribute("data-morph-duration") || "680", 10);
+      if (dur > maxDur) maxDur = dur;
+
+      const anim = clone.animate(
+        [
+          {
+            transform: `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`,
+            borderRadius: snap.fromRadius,
+            backgroundColor: snap.fromBg,
+            color: snap.fromColor
+          },
+          {
+            transform: "translate(0px, 0px) scale(1, 1)",
+            borderRadius: toCs.borderRadius,
+            backgroundColor: toCs.backgroundColor,
+            color: toCs.color
+          }
+        ],
+        {
+          duration: dur,
+          easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+          fill: "both"
+        }
+      );
+      activeMorphAnims.push(anim);
+    });
+
+    if (activeMorphAnims.length === 0) {
+      cleanupMorph();
+      return false;
+    }
+
+    Promise.all(activeMorphAnims.map((a) => a.finished.catch(() => {}))).then(() => {
+      cleanupMorph();
+    });
+    return true;
+  }
+
+  function goTo(index, updateHash = true, initialStep = null) {
+    const clamped = Math.max(0, Math.min(scenes.length - 1, index));
+    if (clamped === currentIndex) {
+      applySceneSwitch(clamped, updateHash, initialStep);
+      return;
+    }
+    const fromScene = scenes[currentIndex];
+    const toScene = scenes[clamped];
+
+    if (!reducedMotion && !revealAllSteps) {
+      const didMorph = runMorphTransition(fromScene, toScene, () =>
+        applySceneSwitch(clamped, updateHash, initialStep)
+      );
+      if (didMorph) return;
+      if (typeof document.startViewTransition === "function") {
+        document.startViewTransition(() => applySceneSwitch(clamped, updateHash, initialStep));
+        return;
+      }
+    }
+    applySceneSwitch(clamped, updateHash, initialStep);
+  }
+
+  function stepNext() {
+    const activeScene = scenes[currentIndex];
+    const stepNodes = Array.from(activeScene.querySelectorAll("[data-step]"));
+    if (!revealAllSteps && !reducedMotion && stepNodes.length > 0) {
+      const maxStep = Math.max(
+        ...stepNodes.map((n) => parseInt(n.getAttribute("data-step") || "1", 10))
+      );
+      if (currentStep < maxStep) {
+        currentStep++;
+        syncSteps(activeScene, currentStep);
+        window.dispatchEvent(
+          new CustomEvent("cif:stepChanged", {
+            detail: {
+              sceneId: activeScene.getAttribute("data-scene-id") || "",
+              index: currentIndex,
+              sceneEl: activeScene,
+              step: currentStep
+            }
+          })
+        );
+        return;
+      }
+    }
+    goTo(currentIndex + 1, true, 0);
+  }
+
+  function stepPrev() {
+    const activeScene = scenes[currentIndex];
+    const stepNodes = Array.from(activeScene.querySelectorAll("[data-step]"));
+    if (!revealAllSteps && !reducedMotion && stepNodes.length > 0 && currentStep > 0 && currentStep < 99) {
+      currentStep--;
+      syncSteps(activeScene, currentStep);
+      window.dispatchEvent(
+        new CustomEvent("cif:stepChanged", {
+          detail: {
+            sceneId: activeScene.getAttribute("data-scene-id") || "",
+            index: currentIndex,
+            sceneEl: activeScene,
+            step: currentStep
+          }
+        })
+      );
+      return;
+    }
+    goTo(currentIndex - 1, true, 99);
+  }
+
+  function resolveHashIndex() {
+    const raw = (window.location.hash || "").replace(/^#/, "");
+    if (!raw) return 0;
+    if (raw.startsWith("scene=")) {
+      const targetId = decodeURIComponent(raw.slice(6));
+      const found = scenes.findIndex(
+        (s) => s.getAttribute("data-scene-id") === targetId
+      );
+      if (found >= 0) return found;
+    }
+    const asNum = parseInt(raw, 10);
+    if (!Number.isNaN(asNum) && asNum >= 1 && asNum <= scenes.length) {
+      return asNum - 1;
+    }
+    return 0;
+  }
+
+  function toggleOverview(force) {
+    overviewOpen = typeof force === "boolean" ? force : !overviewOpen;
+    overview.classList.toggle("is-open", overviewOpen);
+    dock.querySelector('[data-act="overview"]').setAttribute("aria-pressed", String(overviewOpen));
+    if (overviewOpen) renderOverview();
+  }
+
+  function toggleNotes(force) {
+    notesOpen = typeof force === "boolean" ? force : !notesOpen;
+    notesDrawer.classList.toggle("is-open", notesOpen);
+    dock.querySelector('[data-act="notes"]').setAttribute("aria-pressed", String(notesOpen));
+    updateNotes();
+  }
+
+  function toggleReader(force) {
+    readerMode = typeof force === "boolean" ? force : !readerMode;
+    document.body.classList.toggle("cif-reader-mode", readerMode);
+    dock.querySelector('[data-act="reader"]').setAttribute("aria-pressed", String(readerMode));
+    updateScale();
+  }
+
+  function toggleMotion(force) {
+    reducedMotion = typeof force === "boolean" ? force : !reducedMotion;
+    document.body.classList.toggle("cif-reduced-motion", reducedMotion);
+    dock.querySelector('[data-act="motion"]').setAttribute("aria-pressed", String(!reducedMotion));
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  // Dock button handlers
+  dock.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-act]");
+    if (!btn) return;
+    const act = btn.getAttribute("data-act");
+    if (act === "prev") stepPrev();
+    else if (act === "next") stepNext();
+    else if (act === "overview") toggleOverview();
+    else if (act === "notes") toggleNotes();
+    else if (act === "reader") toggleReader();
+    else if (act === "motion") toggleMotion();
+    else if (act === "fullscreen") toggleFullscreen();
+  });
+
+  overview.querySelector("[data-close-overview]").addEventListener("click", () => {
+    toggleOverview(false);
+  });
+
+  // Keyboard navigation (ignoring interactive inputs/sliders!)
+  window.addEventListener("keydown", (e) => {
+    const tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target && e.target.isContentEditable)) {
+      if (e.key === "Escape") e.target.blur();
+      return;
+    }
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+    switch (e.key) {
+      case "ArrowRight":
+      case "PageDown":
+      case " ":
+        if (!overviewOpen && !readerMode) {
+          e.preventDefault();
+          stepNext();
+        }
+        break;
+      case "ArrowLeft":
+      case "PageUp":
+        if (!overviewOpen && !readerMode) {
+          e.preventDefault();
+          stepPrev();
+        }
+        break;
+      case "Home":
+        e.preventDefault();
+        goTo(0);
+        break;
+      case "End":
+        e.preventDefault();
+        goTo(scenes.length - 1);
+        break;
+      case "g":
+      case "G":
+        e.preventDefault();
+        toggleOverview();
+        break;
+      case "n":
+      case "N":
+        e.preventDefault();
+        toggleNotes();
+        break;
+      case "d":
+      case "D":
+        e.preventDefault();
+        toggleReader();
+        break;
+      case "m":
+      case "M":
+        e.preventDefault();
+        toggleMotion();
+        break;
+      case "f":
+      case "F":
+        e.preventDefault();
+        toggleFullscreen();
+        break;
+      case "r":
+      case "R":
+        e.preventDefault();
+        startTime = Date.now();
+        goTo(0);
+        break;
+      case "h":
+      case "H":
+        document.body.classList.toggle("cif-hide-chrome");
+        break;
+      case "Escape":
+        if (overviewOpen) toggleOverview(false);
+        else if (notesOpen) toggleNotes(false);
+        break;
+    }
+  });
+
+  window.addEventListener("hashchange", () => {
+    goTo(resolveHashIndex(), false);
+  });
+
+  window.addEventListener("resize", updateScale);
+
+  // Studio / Harness control message bridge
+  window.addEventListener("message", (ev) => {
+    const msg = ev.data;
+    if (!msg || typeof msg !== "object") return;
+    if (msg.type === "cif:goToIndex" && typeof msg.index === "number") {
+      goTo(msg.index);
+    } else if (msg.type === "cif:goToScene" && typeof msg.scene_id === "string") {
+      const idx = scenes.findIndex((s) => s.getAttribute("data-scene-id") === msg.scene_id);
+      if (idx >= 0) goTo(idx);
+    } else if (msg.type === "cif:setReducedMotion") {
+      toggleMotion(Boolean(msg.value));
+    }
+  });
+
+  // Speaker timer updater
+  setInterval(() => {
+    if (!notesOpen) return;
+    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+    const mm = String(Math.floor(elapsed / 60)).padStart(2, "0");
+    const ss = String(elapsed % 60).padStart(2, "0");
+    const timerEl = notesDrawer.querySelector("[data-notes-timer]");
+    if (timerEl) timerEl.textContent = mm + ":" + ss;
+  }, 1000);
+
+  // Expose deterministic inspection API for Playwright QA Harness
+  window.CIFDeck = {
+    version: "0.1.0",
+    count: () => scenes.length,
+    currentIndex: () => currentIndex,
+    currentSceneId: () => scenes[currentIndex].getAttribute("data-scene-id"),
+    goTo,
+    toggleOverview,
+    toggleNotes,
+    toggleReader,
+    toggleMotion,
+    getManifest: () => manifest
+  };
+
+  dock.querySelector('[data-act="motion"]').setAttribute("aria-pressed", String(!reducedMotion));
+  updateScale();
+  goTo(resolveHashIndex(), false);
+})();
+
+  </script>
+</body>
+</html>

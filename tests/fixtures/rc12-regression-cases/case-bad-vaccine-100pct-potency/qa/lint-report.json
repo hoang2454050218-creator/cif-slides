@@ -1,0 +1,16 @@
+{
+  "project_id": "vaccine-bad-overclaim",
+  "checked_at": "2026-12-04T06:26:21.497Z",
+  "passed": false,
+  "hard_failure_count": 1,
+  "warning_count": 0,
+  "findings": [
+    {
+      "rule_id": "CLAIM-SCOPE-001",
+      "severity": "HARD_RULE",
+      "gate": "GATE_C",
+      "location": "scenes/scn-01-main.html",
+      "message": "Unbacked empirical/biological overclaim \"bảo toàn 100% hiệu lực\" on 'scn-01-main' whose source_validity_status is 'ILLUSTRATIVE_PARAMETRIC_MODEL'. Scope the conclusion strictly to the measured model variable (e.g. temperature band / holdover hours) or cite an EMPIRICAL_CITED biological source."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": "cif-release-manifest/v0.2",
+  "framework_name": "cif-slides",
+  "release_version": "0.2.0-rc.5",
+  "quality_contract": "rc14",
+  "release_status": "AWAITING_OWNER_RELEASE_APPROVAL",
+  "licence_status": "UNLICENSED_PENDING_OWNER_DECISION",
+  "recommended_visibility": "PRIVATE",
+  "proposed_repository_destinations": [
+    "https://github.com/hoang2454050218-creator/cif-slides",
+    "https://github.com/Nexquote/cif-slides"
+  ],
+  "remote_configured": false,
+  "ci_status": {
+    "workflow_file": ".github/workflows/cif-ci.yml",
+    "local_verification": "PASSED",
+    "remote_ci_execution": "NOT_YET_RUN_PENDING_OWNER_REMOTE_APPROVAL"
+  },
+  "closed_rc4_release_blockers": [
+    "BLK-01: CLI ingestSourceDocument preserves negative signs (-0,5°C, -18°C, −12,4%), numerical ranges (15–20 phút), and strips inline Markdown markers",
+    "BLK-02: Single-scene multi-cue browser QA (harness/browser_qa.py) and visual forensics (harness/visual_forensics.py) step through and inspect all meaningful intermediate semantic beats and beat-scoped interactive controls",
+    "BLK-03: cif init --profile INTERACTIVE|STANDARD|FLAGSHIP scaffolds valid cif-creative-search/rc14 metadata with runnable directions/ options; cif refine-log --stage first-pass materializes first-pass/ for DELIV-001",
+    "BLK-04: design-knowledge/interaction-spatial/INTERACTION_AND_SPATIAL_CONTRACTS.md §10 includes a unit-test-verified executable CIFInteract.createStateController + CIFDeck adapter example"
+  ],
+  "toolchain_requirements": {
+    "node": ">=20.0.0",
+    "python_playwright_qa": "Optional for authoring/viewing; required for cif qa & cif forensics",
+    "blender_or_unreal_required": false
+  },
+  "version_pinned_project_init": {
+    "command": "node tools/cif.mjs init <dir> --from <source.md> --profile FAST|STANDARD|INTERACTIVE|FLAGSHIP",
+    "manifest_contract": "cif-deck/v0.1",
+    "quality_contract": "rc14",
+    "framework_version": "0.2.0-rc.5"
+  },
+  "verified_cli_commands": [
+    "init", "build", "lint", "verify-data", "lock", "unlock", "verify-locks",
+    "qa", "qa-all", "forensics", "gate", "critic-packet", "registry",
+    "capabilities", "retrieve", "memory", "flywheel", "compare-layouts",
+    "refine-log", "archive-first-pass", "retro-validate", "export-pptx",
+    "export-contribution", "promote-lesson", "rollback-lesson", "release-pack", "studio"
+  ],
+  "repository_tiers": {
+    "canonical_framework_source": ["AGENTS.md", "package.json", "package-lock.json", "RELEASE_MANIFEST.json", "LICENSE", "README.md", "README.vi.md", "QUICKSTART_VI.md", "BAT_DAU_O_DAY.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "CAPABILITY_REGISTRY.md", "CIF_LEARNING_JOURNEY_AND_CAPABILITY_GUIDE.md", "MIGRATION_RC12_TO_V0_2.md", "docs/", "schemas/", "adapters/", "patterns/"],
+    "stable_runtime": ["runtime/cif-runtime.js", "runtime/cif-runtime.css", "runtime/cif-interact.js", "runtime/fonts/"],
+    "studio_and_cli": ["tools/cif.mjs", "tools/build-release-package.mjs", "tools/verify-release-package.mjs", "studio/"],
+    "agent_skills": ["skills/", ".agents/skills/"],
+    "creative_intelligence": ["intelligence/", "design-knowledge/"],
+    "production_tools": ["harness/", "starter/"],
+    "portable_regression_tests": ["tests/cif-portable-core.test.mjs", "tests/cif-interactive-intelligence.test.mjs", "tests/cif-visual-forensics.test.mjs", "tests/cif-v0-2-0-rc5-release.test.mjs", "tests/fixtures/"],
+    "optional_capabilities": ["runtime/addons/", "third_party/"],
+    "reference_projects": ["examples/vertical-slice-workshop/", "workshop/"],
+    "excluded_research_and_private": ["research/", "projects/", "exemplars/", "design-knowledge/owner-profile/", ".cif-local/", "node_modules/", "releases/*.zip", "**/*.webm", "**/*.mp4"]
+  },
+  "preserved_freeze_tags": [
+    "v0.1.0-rc.12.1-framework-freeze",
+    "v0.2.0-rc.1-fusion-freeze",
+    "archive/nexquote-transfer-v1-rejected",
+    "v0.2.0-rc.2-phase1-freeze",
+    "v0.2.0-rc.3-phase1-stage-freeze",
+    "checkpoint/pre-final-mastering-rc3",
+    "v0.2.0-rc.4"
+  ],
+  "baseline_rc4_tag_sha": "9da621fb31315f28a8bd9d1c1be6d0ebf7298868",
+  "rollback_command": "git checkout v0.2.0-rc.4"
+}

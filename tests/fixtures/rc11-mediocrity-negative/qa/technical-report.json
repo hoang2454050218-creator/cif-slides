@@ -1,0 +1,359 @@
+{
+  "schema_version": "cif-technical-qa/v0.1",
+  "project_id": "rc11-mediocrity-negative",
+  "slug": "rc11-mediocrity-negative",
+  "inspected_at": "2026-12-03T06:56:52Z",
+  "duration_sec": 4.69,
+  "hard_gates_passed": false,
+  "hard_gates": {
+    "zero_console_and_page_errors": true,
+    "zero_network_asset_failures": true,
+    "zero_scene_overflow": true,
+    "zero_vietnamese_diacritic_clipping": true,
+    "wcag_contrast_passed": true,
+    "multi_viewport_scaling_passed": true,
+    "runtime_controls_verified": true,
+    "interactive_controls_verified": true,
+    "offline_bundle_self_contained": true,
+    "zero_locked_visual_regressions": true,
+    "zero_quality_contract_failures": false
+  },
+  "technical_score_50": 50,
+  "score_breakdown": {
+    "build_and_offline_10": 10,
+    "multi_viewport_layout_10": 10,
+    "vietnamese_typography_10": 10,
+    "contrast_and_accessibility_10": 10,
+    "runtime_and_interaction_10": 10
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "network_failures": [],
+  "viewport_checks": [
+    {
+      "viewport": "1920x1080_FHD",
+      "stage_rendered_box": {
+        "x": -6.103515625e-05,
+        "y": 0,
+        "width": 1920.0000610351562,
+        "height": 1080
+      },
+      "fits_cleanly": true
+    },
+    {
+      "viewport": "1366x768_Projector",
+      "stage_rendered_box": {
+        "x": 0.33599853515625,
+        "y": 0.001495361328125,
+        "width": 1365.3280639648438,
+        "height": 767.9970397949219
+      },
+      "fits_cleanly": true
+    },
+    {
+      "viewport": "1280x720_HD",
+      "stage_rendered_box": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 720
+      },
+      "fits_cleanly": true
+    },
+    {
+      "viewport": "1024x576_Classroom_Sim",
+      "stage_rendered_box": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 576
+      },
+      "fits_cleanly": true
+    }
+  ],
+  "mobile_reader_mode_verified": true,
+  "offline_bundle_verified": true,
+  "locked_visual_regressions": [],
+  "interactions_summary": {
+    "tested": 0,
+    "passed": 0
+  },
+  "quality_contract": {
+    "version": "rc11",
+    "enforced_as_hard_gate": true,
+    "physical_5m_verified": false,
+    "validation_notice": "UNVALIDATED_PHYSICAL_5M — Software scaling checked down to 1024x576 (0.64x); physical projector legibility requires real room verification.",
+    "classroom_sim_scale": 0.64,
+    "issues_count": 7,
+    "issues": [
+      {
+        "rule_id": "COMP-VOID-001",
+        "type": "UNINTENTIONAL_BOTTOM_DEAD_VOID",
+        "scene_id": "s1",
+        "bottom_void_pct": 79.3,
+        "threshold_pct": 42
+      },
+      {
+        "rule_id": "COMP-CLONE-001",
+        "type": "HEADLINE_84PX_SLOT_CLONING",
+        "scene_id": "s1",
+        "cloned_count": 5,
+        "total_scenes": 5,
+        "scenes": [
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5"
+        ]
+      },
+      {
+        "rule_id": "NUM-VI-001",
+        "type": "ENGLISH_THOUSANDS_COMMA_IN_VI_DECK",
+        "scene_id": "s2",
+        "source": "svg-text",
+        "sample": "1,800 m",
+        "text_sample": "Hiệu suất 10.2% và 1,800 m²"
+      },
+      {
+        "rule_id": "COMP-VOID-001",
+        "type": "UNINTENTIONAL_BOTTOM_DEAD_VOID",
+        "scene_id": "s2",
+        "bottom_void_pct": 60,
+        "threshold_pct": 42
+      },
+      {
+        "rule_id": "COMP-VOID-001",
+        "type": "UNINTENTIONAL_BOTTOM_DEAD_VOID",
+        "scene_id": "s3",
+        "bottom_void_pct": 60,
+        "threshold_pct": 42
+      },
+      {
+        "rule_id": "COMP-VOID-001",
+        "type": "UNINTENTIONAL_BOTTOM_DEAD_VOID",
+        "scene_id": "s4",
+        "bottom_void_pct": 79.3,
+        "threshold_pct": 42
+      },
+      {
+        "rule_id": "COMP-VOID-001",
+        "type": "UNINTENTIONAL_BOTTOM_DEAD_VOID",
+        "scene_id": "s5",
+        "bottom_void_pct": 79.3,
+        "threshold_pct": 42
+      }
+    ],
+    "heuristic_warnings_count": 0,
+    "heuristic_warnings": [],
+    "logged_exceptions": [],
+    "visual_review_checklist": [
+      "focal_point_200ms_gravity",
+      "visual_mass_balance_vs_empty_voids",
+      "whitespace_intentionality",
+      "headline_clarity_vs_report_prose",
+      "3d_and_vector_asset_material_craft",
+      "physical_5m_room_untested"
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "overflow_px": {
+        "x": 0,
+        "y": 0
+      },
+      "has_overflow": false,
+      "heading_issues": [],
+      "min_wcag_ratio": 16.23,
+      "min_abs_apca_lc": 98,
+      "contrast_failures": [],
+      "qc_issues": [
+        {
+          "rule_id": "COMP-VOID-001",
+          "type": "UNINTENTIONAL_BOTTOM_DEAD_VOID",
+          "scene_id": "s1",
+          "bottom_void_pct": 79.3,
+          "threshold_pct": 42
+        },
+        {
+          "rule_id": "COMP-CLONE-001",
+          "type": "HEADLINE_84PX_SLOT_CLONING",
+          "scene_id": "s1",
+          "cloned_count": 5,
+          "total_scenes": 5,
+          "scenes": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ]
+        }
+      ],
+      "qc_warnings": [],
+      "qc_exceptions": [],
+      "header_hero_skeleton": false,
+      "bottom_void_pct": 79.3,
+      "headline_slot_84": true,
+      "interactions": {
+        "tested": 0,
+        "passed": 0,
+        "details": []
+      },
+      "visual_lock_drift_pct": 0.0,
+      "visual_lock_failed": false
+    },
+    {
+      "scene_id": "s2",
+      "overflow_px": {
+        "x": 0,
+        "y": 0
+      },
+      "has_overflow": false,
+      "heading_issues": [],
+      "min_wcag_ratio": 16.23,
+      "min_abs_apca_lc": 98,
+      "contrast_failures": [],
+      "qc_issues": [
+        {
+          "rule_id": "NUM-VI-001",
+          "type": "ENGLISH_THOUSANDS_COMMA_IN_VI_DECK",
+          "scene_id": "s2",
+          "source": "svg-text",
+          "sample": "1,800 m",
+          "text_sample": "Hiệu suất 10.2% và 1,800 m²"
+        },
+        {
+          "rule_id": "COMP-VOID-001",
+          "type": "UNINTENTIONAL_BOTTOM_DEAD_VOID",
+          "scene_id": "s2",
+          "bottom_void_pct": 60,
+          "threshold_pct": 42
+        }
+      ],
+      "qc_warnings": [],
+      "qc_exceptions": [],
+      "header_hero_skeleton": false,
+      "bottom_void_pct": 60,
+      "headline_slot_84": true,
+      "interactions": {
+        "tested": 0,
+        "passed": 0,
+        "details": []
+      },
+      "visual_lock_drift_pct": 0.0,
+      "visual_lock_failed": false
+    },
+    {
+      "scene_id": "s3",
+      "overflow_px": {
+        "x": 0,
+        "y": 0
+      },
+      "has_overflow": false,
+      "heading_issues": [],
+      "min_wcag_ratio": 16.23,
+      "min_abs_apca_lc": 98,
+      "contrast_failures": [],
+      "qc_issues": [
+        {
+          "rule_id": "COMP-VOID-001",
+          "type": "UNINTENTIONAL_BOTTOM_DEAD_VOID",
+          "scene_id": "s3",
+          "bottom_void_pct": 60,
+          "threshold_pct": 42
+        }
+      ],
+      "qc_warnings": [],
+      "qc_exceptions": [],
+      "header_hero_skeleton": false,
+      "bottom_void_pct": 60,
+      "headline_slot_84": true,
+      "interactions": {
+        "tested": 0,
+        "passed": 0,
+        "details": []
+      },
+      "visual_lock_drift_pct": 0.0,
+      "visual_lock_failed": false
+    },
+    {
+      "scene_id": "s4",
+      "overflow_px": {
+        "x": 0,
+        "y": 0
+      },
+      "has_overflow": false,
+      "heading_issues": [],
+      "min_wcag_ratio": 16.23,
+      "min_abs_apca_lc": 98,
+      "contrast_failures": [],
+      "qc_issues": [
+        {
+          "rule_id": "COMP-VOID-001",
+          "type": "UNINTENTIONAL_BOTTOM_DEAD_VOID",
+          "scene_id": "s4",
+          "bottom_void_pct": 79.3,
+          "threshold_pct": 42
+        }
+      ],
+      "qc_warnings": [],
+      "qc_exceptions": [],
+      "header_hero_skeleton": false,
+      "bottom_void_pct": 79.3,
+      "headline_slot_84": true,
+      "interactions": {
+        "tested": 0,
+        "passed": 0,
+        "details": []
+      },
+      "visual_lock_drift_pct": 0.0,
+      "visual_lock_failed": false
+    },
+    {
+      "scene_id": "s5",
+      "overflow_px": {
+        "x": 0,
+        "y": 0
+      },
+      "has_overflow": false,
+      "heading_issues": [],
+      "min_wcag_ratio": 16.23,
+      "min_abs_apca_lc": 98,
+      "contrast_failures": [],
+      "qc_issues": [
+        {
+          "rule_id": "COMP-VOID-001",
+          "type": "UNINTENTIONAL_BOTTOM_DEAD_VOID",
+          "scene_id": "s5",
+          "bottom_void_pct": 79.3,
+          "threshold_pct": 42
+        }
+      ],
+      "qc_warnings": [],
+      "qc_exceptions": [],
+      "header_hero_skeleton": false,
+      "bottom_void_pct": 79.3,
+      "headline_slot_84": true,
+      "interactions": {
+        "tested": 0,
+        "passed": 0,
+        "details": []
+      },
+      "visual_lock_drift_pct": 0.0,
+      "visual_lock_failed": false
+    }
+  ],
+  "artifacts": {
+    "contact_sheet": "qa/contact-sheet.png",
+    "runtime_overview_shot": "qa/screenshots/runtime-ui-overview.png",
+    "scene_screenshots": [
+      "qa/screenshots/s1.png",
+      "qa/screenshots/s2.png",
+      "qa/screenshots/s3.png",
+      "qa/screenshots/s4.png",
+      "qa/screenshots/s5.png"
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "schema_version": "cif-asset-manifest/v0.1",
+  "project_id": "rc13-seeded-defects",
+  "built_at": "2026-12-06T09:16:28.877Z",
+  "outputs": {
+    "web_entry": "index.html",
+    "web_sha256": "0a28beda9b34add8faecd37161ac3af4341e31217b6ce03e302b4c990b9eada3",
+    "offline_bundle": "dist/rc13-seeded-defects-offline.html",
+    "offline_size_kb": 598.2,
+    "offline_sha256": "e29ad244665a4821273caee16a9bff0fa7174b5ac92644b4aa19e3612f91e76d",
+    "speaker_notes": "dist/rc13-seeded-defects-speaker-notes.md"
+  },
+  "embedded_fonts": [
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-vietnamese-300-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-ext-300-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-300-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-vietnamese-400-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-ext-400-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-400-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-vietnamese-400-italic.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-ext-400-italic.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-400-italic.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-vietnamese-500-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-ext-500-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-500-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-vietnamese-600-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-ext-600-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-600-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-vietnamese-700-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-ext-700-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-700-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-vietnamese-800-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-ext-800-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-800-normal.woff2",
+      "license": "SIL OFL-1.1"
+    }
+  ],
+  "embedded_media_assets": [],
+  "asset_provenance_file": null,
+  "scene_hashes": [
+    {
+      "scene_id": "scn-01-canvas-and-clipping",
+      "locked": false,
+      "sha256": "5a4fb96c5dda88f2d6c37be5823d32ccadec27678baf022293a0e964ca4d95cd"
+    },
+    {
+      "scene_id": "scn-02-bleed-and-leak",
+      "locked": false,
+      "sha256": "02ea5e3c0e051cfcc100df9dc6c383576517cb90e7564916ff7c0b5c80ce07b2"
+    },
+    {
+      "scene_id": "scn-03-stillness-overlaps-assets",
+      "locked": false,
+      "sha256": "94a3b0b3a65beefc5262eec0cb1270ddfbfc9aaf474260e5d7a55a7456dca43f"
+    },
+    {
+      "scene_id": "scn-04-clean-aesthetic-review",
+      "locked": false,
+      "sha256": "e6f740ccd9d315ba5d1a4d6b194a246c4216d296b2b9259644a9e142924c69e0"
+    }
+  ]
+}

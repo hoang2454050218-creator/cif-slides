@@ -1,0 +1,43 @@
+# Dependencies & Environments
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Local State, Temp & Caches
+tmp/
+.tmp-*/
+.cif-local/
+.DS_Store
+Thumbs.db
+*.log
+
+# Browser & Test Output Caches
+playwright-report/
+test-results/
+.playwright-profile/
+.chrome-profile/
+
+# Heavy 3D / Rendering Tool Caches (Never Required for Core CIF)
+*.blend1
+*.blend2
+blender_cache/
+DerivedDataCache/
+Intermediate/
+Saved/
+*.exr.tmp
+
+# Secrets, Credentials & Private Environment Files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*secret*.json
+
+# Reproducible Release Archives (Built via npm run pack:release; Manifests/Checksums Tracked)
+releases/*.zip
+releases/*.tgz

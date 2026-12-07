@@ -1,0 +1,30 @@
+{
+  "project_id": "cif-starter-001",
+  "topic": "Chuyển đổi thói quen phân loại rác tại khuôn viên đại học",
+  "audience": "Ban giám hiệu và Đoàn Thanh niên trường đại học",
+  "decision_goal": "Phê duyệt thí điểm 8 tuần đặt trạm phân loại 2 ngăn trực quan tại 3 tòa giảng đường chính",
+  "duration_minutes": 5,
+  "profile": "FAST",
+  "language": "vi",
+  "environment": "Máy chiếu giảng đường 1366x768, ánh sáng phòng họp mở đèn",
+  "facts_inventory": [
+    {
+      "id": "fact-01",
+      "claim": "78% rác thải tại thùng rác hành lang có thể tái chế hoặc ủ hữu cơ nhưng bị bỏ lẫn do nhãn thùng rác quá phức tạp (5 phân loại chữ nhỏ).",
+      "provenance": "PUBLIC_SYNTHESIS_FIXTURE",
+      "source": "Khảo sát kiểm toán rác thải sinh viên mẫu (n = 420 lượt bỏ rác, Học kỳ I)"
+    },
+    {
+      "id": "fact-02",
+      "claim": "Thời gian trung bình một sinh viên dừng trước thùng rác chỉ là 1,8 giây.",
+      "provenance": "PUBLIC_SYNTHESIS_FIXTURE",
+      "source": "Quan sát thực địa tại sảnh giảng đường B1"
+    },
+    {
+      "id": "fact-03",
+      "claim": "Thử nghiệm 2 ngăn màu tương phản cao + hình minh họa vật phẩm thực tế giúp tăng tỷ lệ bỏ đúng từ 22% lên 71% (+49 điểm %).",
+      "provenance": "EXPLICIT_ASSUMPTION",
+      "source": "Mục tiêu thí điểm dựa trên mô hình can thiệp hành vi học đường"
+    }
+  ]
+}

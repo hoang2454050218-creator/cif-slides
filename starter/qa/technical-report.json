@@ -1,0 +1,203 @@
+{
+  "schema_version": "cif-technical-qa/v0.1",
+  "project_id": "cif-starter-001",
+  "slug": "campus-waste-pilot",
+  "inspected_at": "2026-11-26T15:26:54Z",
+  "duration_sec": 4.91,
+  "hard_gates_passed": true,
+  "hard_gates": {
+    "zero_console_and_page_errors": true,
+    "zero_network_asset_failures": true,
+    "zero_scene_overflow": true,
+    "zero_vietnamese_diacritic_clipping": true,
+    "wcag_contrast_passed": true,
+    "multi_viewport_scaling_passed": true,
+    "runtime_controls_verified": true,
+    "interactive_controls_verified": true,
+    "offline_bundle_self_contained": true,
+    "zero_locked_visual_regressions": true,
+    "zero_quality_contract_failures": true,
+    "zero_temporal_experience_failures": true
+  },
+  "technical_score_50": 50,
+  "score_breakdown": {
+    "build_and_offline_10": 10,
+    "multi_viewport_layout_10": 10,
+    "vietnamese_typography_10": 10,
+    "contrast_and_accessibility_10": 10,
+    "runtime_and_interaction_10": 10
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "network_failures": [],
+  "viewport_checks": [
+    {
+      "viewport": "1920x1080_FHD",
+      "stage_rendered_box": {
+        "x": 14.2239990234375,
+        "y": 8.00103759765625,
+        "width": 1891.552001953125,
+        "height": 1063.9979858398438
+      },
+      "fits_cleanly": true
+    },
+    {
+      "viewport": "1366x768_Projector",
+      "stage_rendered_box": {
+        "x": 14.552001953125,
+        "y": 7.99798583984375,
+        "width": 1336.89599609375,
+        "height": 752.0040283203125
+      },
+      "fits_cleanly": true
+    },
+    {
+      "viewport": "1280x720_HD",
+      "stage_rendered_box": {
+        "x": 14.2239990234375,
+        "y": 8.001007080078125,
+        "width": 1251.552001953125,
+        "height": 703.9980163574219
+      },
+      "fits_cleanly": true
+    },
+    {
+      "viewport": "1024x576_Classroom_Sim",
+      "stage_rendered_box": {
+        "x": 14.224029541015625,
+        "y": 8.001007080078125,
+        "width": 995.5519714355469,
+        "height": 559.9980163574219
+      },
+      "fits_cleanly": true
+    }
+  ],
+  "mobile_reader_mode_verified": true,
+  "offline_bundle_verified": true,
+  "locked_visual_regressions": [],
+  "interactions_summary": {
+    "tested": 1,
+    "passed": 1
+  },
+  "quality_contract": {
+    "version": "rc7",
+    "enforced_as_hard_gate": true,
+    "physical_5m_verified": false,
+    "validation_notice": "UNVALIDATED_PHYSICAL_5M — Software scaling checked down to 1024x576 (0.64x); physical projector legibility requires real room verification.",
+    "classroom_sim_scale": 0.64,
+    "issues_count": 0,
+    "issues": [],
+    "heuristic_warnings_count": 0,
+    "heuristic_warnings": [],
+    "logged_exceptions": [],
+    "visual_review_checklist": [
+      "focal_point_200ms_gravity",
+      "visual_mass_balance_vs_empty_voids",
+      "whitespace_intentionality",
+      "headline_clarity_vs_report_prose",
+      "3d_and_vector_asset_material_craft",
+      "physical_5m_room_untested"
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "scn-01-opening",
+      "overflow_px": {
+        "x": 0,
+        "y": 0
+      },
+      "has_overflow": false,
+      "heading_issues": [],
+      "min_wcag_ratio": 5.14,
+      "min_abs_apca_lc": 72,
+      "contrast_failures": [],
+      "qc_issues": [],
+      "qc_warnings": [],
+      "qc_exceptions": [],
+      "header_hero_skeleton": false,
+      "interactions": {
+        "tested": 0,
+        "passed": 0,
+        "details": []
+      },
+      "visual_lock_drift_pct": 0,
+      "visual_lock_failed": false
+    },
+    {
+      "scene_id": "scn-02-evidence",
+      "overflow_px": {
+        "x": 0,
+        "y": 0
+      },
+      "has_overflow": false,
+      "heading_issues": [],
+      "min_wcag_ratio": 5.14,
+      "min_abs_apca_lc": 72,
+      "contrast_failures": [],
+      "qc_issues": [],
+      "qc_warnings": [],
+      "qc_exceptions": [],
+      "header_hero_skeleton": false,
+      "interactions": {
+        "tested": 1,
+        "passed": 1,
+        "details": [
+          {
+            "control": "old5",
+            "mutated": true
+          }
+        ]
+      },
+      "visual_lock_drift_pct": 0,
+      "visual_lock_failed": false
+    },
+    {
+      "scene_id": "scn-03-decision",
+      "overflow_px": {
+        "x": 0,
+        "y": 0
+      },
+      "has_overflow": false,
+      "heading_issues": [],
+      "min_wcag_ratio": 5.14,
+      "min_abs_apca_lc": 72,
+      "contrast_failures": [],
+      "qc_issues": [],
+      "qc_warnings": [],
+      "qc_exceptions": [],
+      "header_hero_skeleton": false,
+      "interactions": {
+        "tested": 0,
+        "passed": 0,
+        "details": []
+      },
+      "visual_lock_drift_pct": 0,
+      "visual_lock_failed": false
+    }
+  ],
+  "artifacts": {
+    "contact_sheet": "qa/contact-sheet.png",
+    "runtime_overview_shot": "qa/screenshots/runtime-ui-overview.png",
+    "scene_screenshots": [
+      "qa/screenshots/scn-01-opening.png",
+      "qa/screenshots/scn-02-evidence.png",
+      "qa/screenshots/scn-03-decision.png"
+    ]
+  },
+  "experience_contract": {
+    "version": "v0.2",
+    "issues_count": 0,
+    "issues": [],
+    "layers": {
+      "layer_a_functional": "PASS",
+      "layer_b_readability": "SEE_TECHNICAL_REPORT",
+      "layer_c_visual_craft": "PENDING_INDEPENDENT_CRITIC",
+      "layer_d_temporal_craft": "PASS",
+      "layer_e_web_native_experience": "PASS",
+      "layer_f_human_acceptance": "AWAITING_OWNER_ACCEPTANCE",
+      "ai_review_tag": "AI_ESTIMATED_REVIEW",
+      "human_validation": "UNVALIDATED_BY_HUMANS",
+      "physical_5m_verified": false
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "project_id": "tuoi-nho-giot-bad",
+  "checked_at": "2026-12-04T06:26:21.473Z",
+  "passed": false,
+  "hard_failure_count": 1,
+  "warning_count": 0,
+  "findings": [
+    {
+      "rule_id": "BRIEF-SYNC-001",
+      "severity": "HARD_RULE",
+      "location": "brief.json",
+      "message": "Stale starter waste-sorting brief leaked into unrelated project 'tuoi-nho-giot-bad' (brief.project_id='cif-starter-001', brief.topic='Tái thiết kế hệ thống phân loại rác tại khuôn viên đại học')."
+    }
+  ]
+}

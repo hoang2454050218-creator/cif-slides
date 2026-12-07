@@ -1,0 +1,27 @@
+{
+  "layers": {
+    "main_thesis": "Nội dung tóm tắt sơ bộ đã khai báo đủ độ dài tối thiểu.",
+    "key_messages": "Nội dung tóm tắt sơ bộ đã khai báo đủ độ dài tối thiểu.",
+    "supporting_evidence": "Nội dung tóm tắt sơ bộ đã khai báo đủ độ dài tối thiểu.",
+    "causal_relationships": "Nội dung tóm tắt sơ bộ đã khai báo đủ độ dài tối thiểu.",
+    "system_structure": "Nội dung tóm tắt sơ bộ đã khai báo đủ độ dài tối thiểu.",
+    "temporal_progression": "Nội dung tóm tắt sơ bộ đã khai báo đủ độ dài tối thiểu.",
+    "spatial_relationships": "Nội dung tóm tắt sơ bộ đã khai báo đủ độ dài tối thiểu.",
+    "quantitative_relationships": "Nội dung tóm tắt sơ bộ đã khai báo đủ độ dài tối thiểu.",
+    "human_relevance": "Nội dung tóm tắt sơ bộ đã khai báo đủ độ dài tối thiểu.",
+    "emotional_potential": "Nội dung tóm tắt sơ bộ đã khai báo đủ độ dài tối thiểu.",
+    "audience_knowledge_gaps": "Nội dung tóm tắt sơ bộ đã khai báo đủ độ dài tối thiểu.",
+    "expected_decisions_or_actions": "Nội dung tóm tắt sơ bộ đã khai báo đủ độ dài tối thiểu."
+  },
+  "audience_cognitive_targets": {
+    "know": "Biết mục tiêu",
+    "understand": "Hiểu cơ chế",
+    "feel": "Cảm nhận urgency",
+    "remember": "Nhớ con số chính",
+    "spoken_not_shown": "Chi tiết lịch sử nói miệng"
+  },
+  "hidden_creative_opportunities": [
+    "Góc nhìn trực quan 1",
+    "Góc nhìn tương tác 2"
+  ]
+}

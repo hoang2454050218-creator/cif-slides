@@ -1,0 +1,105 @@
+{
+  "schema_version": "cif-universal-lessons/rc10",
+  "records": [
+    {
+      "id": "UL-ASSET-HERO-01",
+      "classification": "VERIFIED_LEARNING",
+      "epistemic_state": "VERIFIED_IMPROVEMENT",
+      "domains": ["culture", "heritage", "ceramics", "music", "instrument", "product", "artifact"],
+      "modalities": ["Artifact", "Anatomy", "Opening", "Image"],
+      "principle": "Never represent a physical cultural artifact, musical instrument, or hero product with elementary geometric polygons. Produce a zero-text studio/curatorial visual plate (or rich multi-layer technical cutaway) and verify anatomical/structural accuracy at 100% scale.",
+      "anti_pattern": "Blob SVG vase on Chu Đậu or 3-string hallucination on a single-string Đàn Bầu.",
+      "origin": "RC.8 -> RC.10 Product-Driven Audit"
+    },
+    {
+      "id": "UL-GEO-MAP-02",
+      "classification": "VERIFIED_LEARNING",
+      "epistemic_state": "VERIFIED_IMPROVEMENT",
+      "domains": ["geography", "river", "delta", "watershed", "hydrology", "logistics", "climate"],
+      "modalities": ["Map", "Cartography", "Cross-Section"],
+      "principle": "Geographic claims require geographically faithful coastlines, basin boundaries, and river meanders locked via [data-cif-lock-hold] while flow/sediment deltas animate cleanly on top.",
+      "anti_pattern": "9-vertex irregular polygon with 2 dashed lines pretending to be the Mekong Delta.",
+      "origin": "RC.8 -> RC.9 Owner Reality Audit"
+    },
+    {
+      "id": "UL-CONTENT-PURITY-03",
+      "classification": "VERIFIED_LEARNING",
+      "epistemic_state": "VERIFIED_IMPROVEMENT",
+      "domains": ["all"],
+      "modalities": ["all"],
+      "principle": "Keep strict separation between Agent Instructions / Presenter Hotkey Notes and Audience-Facing Slide Copy. Never print layout rules, motion mechanics, or developer identifiers on end-user slides.",
+      "anti_pattern": "Framework design commentary or developer meta leaking onto audience slides.",
+      "origin": "RC.8 -> RC.10 Reality Audit"
+    },
+    {
+      "id": "UL-SIM-COUPLED-04",
+      "classification": "VERIFIED_LEARNING",
+      "epistemic_state": "VERIFIED_IMPROVEMENT",
+      "domains": ["physics", "acoustics", "music", "engineering", "hydrology", "medical", "stem"],
+      "modalities": ["Interactive", "WebGL", "Simulation", "Audio"],
+      "principle": "Couple interactive simulations directly to human-perceivable cause and effect across a shared spatial coordinate axis: changing an input updates physical geometry, wave/flow state, tabular .cif-num readouts, CIFState, and optional user-triggered audio.",
+      "anti_pattern": "Isolated mathematical chart disconnected from the physical object or jumping 100px in axis height between consecutive scenes.",
+      "origin": "Bartosz Ciechanowski Calibration & RC.10 Golden Experience 01"
+    },
+    {
+      "id": "UL-DATA-CONTEXT-05",
+      "classification": "VERIFIED_LEARNING",
+      "epistemic_state": "VERIFIED_IMPROVEMENT",
+      "domains": ["ecology", "biosphere", "healthcare", "economics", "sustainability"],
+      "modalities": ["Typography", "Stillness", "Data"],
+      "principle": "Anchor monumental statistics inside authentic visual/environmental context and structural breakdowns rather than stranding a big number on an empty flat rectangle.",
+      "anti_pattern": "Flat dark rectangle with giant number + design-theory paragraph.",
+      "origin": "The Pudding Calibration & Cần Giờ Recovery"
+    },
+    {
+      "id": "UL-BEAT-SOVEREIGNTY-06",
+      "classification": "VERIFIED_LEARNING",
+      "epistemic_state": "VERIFIED_IMPROVEMENT",
+      "domains": ["all"],
+      "modalities": ["Motion", "Progressive", "WebGL"],
+      "principle": "Stop rAF loops in onLeaveStart (keeping the last rendered WebGL/Canvas frame frozen during transition) and dispose WebGL contexts in post-transition onExit while remounting a fresh <canvas> on onEnter so reverse navigation never hits a lost context.",
+      "anti_pattern": "Synchronous loseContext() at T=0ms causing a white crashed-WebGL rectangle during scene transitions.",
+      "origin": "RC.10 Phase 0 Forensics & Runtime v1.0 Fix"
+    },
+    {
+      "id": "UL-RC10-WORLD-CALIPER-07",
+      "classification": "VERIFIED_LEARNING",
+      "epistemic_state": "VERIFIED_IMPROVEMENT",
+      "domains": ["all"],
+      "modalities": ["Anatomy", "Artifact", "Architecture", "Engineering"],
+      "principle": "When using [data-cif-world] with orthographic SVG callout dots, either lock world camera registration (0,0,1) for that act or place SVG callouts inside the co-transformed camera group so callout dots land dead-center on physical landmarks.",
+      "anti_pattern": "Panning [data-cif-world-camera] while leaving SVG callouts static in 1600x900 viewport coordinates.",
+      "origin": "RC.10 Golden Experience 01 Critic Round 1 -> Round 2"
+    },
+    {
+      "id": "UL-RC10-WEBGL-RIBBON-08",
+      "classification": "VERIFIED_LEARNING",
+      "epistemic_state": "VERIFIED_IMPROVEMENT",
+      "domains": ["physics", "engineering", "stem", "data", "oceanography", "aerospace"],
+      "modalities": ["WebGL", "Canvas", "Interactive"],
+      "principle": "Never rely on gl.lineWidth(>1) in WebGL (clamped to 1.0px on Windows ANGLE/DirectX); extrude normal-offset TRIANGLE_STRIP ribbons (3–4px core + soft halo) or use HiDPI 2D Canvas.",
+      "anti_pattern": "Thin 1px aliased WebGL LINE_STRIP invisible on classroom projectors.",
+      "origin": "RC.10 Golden Experience 01 Critic Round 1 -> Round 2"
+    },
+    {
+      "id": "UL-RC10-EDITORIAL-CHART-09",
+      "classification": "VERIFIED_LEARNING",
+      "epistemic_state": "VERIFIED_IMPROVEMENT",
+      "domains": ["all"],
+      "modalities": ["Chart", "Evidence", "Data"],
+      "principle": "Eliminate generic rounded white chart boxes on editorial/flagship canvases: plot trajectories directly on transparent stage ground with >=17px labels, domain-exact grid intervals (including 0 equilibrium where physical), landmark markPoints, and separate persistent [data-cif-state-text] nodes.",
+      "anti_pattern": "Tiny boxed 14px chart with odd half-interval gridlines (-150, -50, +50) and filter clicks overwriting CIFState.",
+      "origin": "Science 'Relativity's Reach' Calibration & RC.10 Act V"
+    },
+    {
+      "id": "UL-RC10-TYPO-PHRASE-10",
+      "classification": "VERIFIED_LEARNING",
+      "epistemic_state": "VERIFIED_IMPROVEMENT",
+      "domains": ["all"],
+      "modalities": ["all"],
+      "principle": "Treat typography as spatial architecture: pair contrasting weights/italics, break lines intentionally to keep 2-syllable Vietnamese compounds intact ('chia nhau', 'tiếng lòng'), bind numbers to units with non-breaking spaces, and eliminate repetitive top-rule/bottom-rule slide cages.",
+      "anti_pattern": "Uniform 42px bold headers inside identical 1px top/bottom horizontal bars across all 6 slides.",
+      "origin": "21_21 DESIGN SIGHT Calibration & RC.10 Golden Experience 01"
+    }
+  ]
+}

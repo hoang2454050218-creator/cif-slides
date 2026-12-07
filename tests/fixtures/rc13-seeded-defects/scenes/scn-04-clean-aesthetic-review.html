@@ -1,0 +1,89 @@
+<section class="cif-scene is-bleed" data-scene-id="scn-04-clean-aesthetic-review" data-still-scene="true" data-transition="crossfade">
+  <style>
+    .s4-root {
+      position: relative;
+      width: 1600px;
+      height: 900px;
+      background: #0B1220;
+      color: #F8FAFC;
+      padding: 72px 84px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s4-header {
+      max-width: 1120px;
+    }
+    .s4-eyebrow {
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #38BDF8;
+      margin: 0 0 12px 0;
+    }
+    .s4-title {
+      font-family: var(--cif-font-display);
+      font-size: 52px;
+      line-height: 1.24;
+      font-weight: 700;
+      margin: 0;
+      color: #F8FAFC;
+    }
+    .s4-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 32px;
+      margin-bottom: 72px;
+    }
+    .s4-panel {
+      background: #152036;
+      border: 1px solid #2C3E5E;
+      border-radius: 12px;
+      padding: 32px;
+    }
+    .s4-panel h3 {
+      margin: 0 0 14px 0;
+      font-size: 28px;
+      line-height: 1.3;
+      color: #E2E8F0;
+    }
+    .s4-panel p {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.5;
+      color: #CBD5E1;
+    }
+    /* Spatial focus proxy placed over panel to verify exclusion from overlap detection */
+    .s4-proxy-test {
+      position: absolute;
+      left: 84px;
+      top: 260px;
+      width: 680px;
+      height: 220px;
+      pointer-events: none;
+      opacity: 0.01;
+    }
+  </style>
+
+  <div class="s4-root">
+    <div class="s4-header">
+      <div class="s4-eyebrow">ĐỐI CHỨNG TRUNG THỰC · KHÔNG LỖI TỰ ĐỘNG</div>
+      <h2 class="s4-title">Sạch lỗi kỹ thuật vẫn bắt buộc kiểm duyệt thị giác</h2>
+    </div>
+
+    <div class="s4-grid" data-hero-crop="true">
+      <div class="cif-card s4-panel">
+        <h3>Ranh giới kiểm định tự động</h3>
+        <p>Cảnh này đạt 0 lỗi trên cả 5 họ lỗi tự động: không cắt khung, không tràn biên, không chồng lấn, tĩnh lặng chuẩn xác.</p>
+      </div>
+      <div class="cif-card s4-panel">
+        <h3>Giới hạn nhận thức thẩm mỹ</h3>
+        <p>Hệ thống vẫn gắn cờ requires_visual_review = true vì kịch bản tự động không thể tự chứng nhận thẩm mỹ hoặc duyệt thay con người.</p>
+      </div>
+    </div>
+
+    <div class="cif-spatial-focus-proxy s4-proxy-test" tabindex="-1" aria-hidden="true">Proxy kiểm thử loại trừ</div>
+  </div>
+</section>

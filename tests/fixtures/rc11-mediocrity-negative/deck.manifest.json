@@ -1,0 +1,70 @@
+{
+  "schema_version": "cif-deck/v0.1",
+  "project_id": "rc11-mediocrity-negative",
+  "slug": "rc11-mediocrity-negative",
+  "title": "Fixture Kiểm Thử Lỗi Tầm Thường RC.11",
+  "language": "vi",
+  "profile": "STANDARD",
+  "quality_contract": "rc11",
+  "workflow_gate": "GATE_4_PRODUCTION",
+  "status": "AWAITING_OWNER_ACCEPTANCE",
+  "fonts": {
+    "display": "be-vietnam-pro",
+    "body": "be-vietnam-pro",
+    "mono": "jetbrains-mono"
+  },
+  "addons": [],
+  "tokens_file": "tokens.css",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "file": "scenes/s1.html",
+      "title": "Cảnh 1",
+      "narrative_role": "Evidence",
+      "modality": "Statement",
+      "pattern": "left_box",
+      "transition": "cut",
+      "speaker_notes": "Ghi chú cho cảnh kiểm thử lỗi tầm thường RC.11."
+    },
+    {
+      "scene_id": "s2",
+      "file": "scenes/s2.html",
+      "title": "Cảnh 2",
+      "narrative_role": "Evidence",
+      "modality": "Statement",
+      "pattern": "left_box",
+      "transition": "cut",
+      "speaker_notes": "Ghi chú cho cảnh kiểm thử lỗi tầm thường RC.11."
+    },
+    {
+      "scene_id": "s3",
+      "file": "scenes/s3.html",
+      "title": "Cảnh 3",
+      "narrative_role": "Evidence",
+      "modality": "Interactive",
+      "pattern": "left_box",
+      "transition": "cut",
+      "speaker_notes": "Ghi chú cho cảnh kiểm thử lỗi tầm thường RC.11."
+    },
+    {
+      "scene_id": "s4",
+      "file": "scenes/s4.html",
+      "title": "Cảnh 4",
+      "narrative_role": "Evidence",
+      "modality": "Statement",
+      "pattern": "left_box",
+      "transition": "cut",
+      "speaker_notes": "Ghi chú cho cảnh kiểm thử lỗi tầm thường RC.11."
+    },
+    {
+      "scene_id": "s5",
+      "file": "scenes/s5.html",
+      "title": "Cảnh 5",
+      "narrative_role": "Evidence",
+      "modality": "Statement",
+      "pattern": "left_box",
+      "transition": "cut",
+      "speaker_notes": "Ghi chú cho cảnh kiểm thử lỗi tầm thường RC.11."
+    }
+  ]
+}

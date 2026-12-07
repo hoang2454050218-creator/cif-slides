@@ -1,0 +1,104 @@
+{
+  "schema_version": "cif-palettes/v0.1",
+  "note": "Reference library of 14 art-direction palettes with complete semantic roles. Adapt per project context rather than applying mechanically.",
+  "archetypes": [
+    {
+      "id": "swiss-editorial",
+      "name": "Swiss Editorial",
+      "mood": "Objective, crisp, architectural clarity",
+      "recommended_lighting": "Daylight classroom or meeting room",
+      "tokens": { "canvas": "#F5F4F0", "surface": "#FFFFFF", "surface_elevated": "#EAE8E1", "text_primary": "#111315", "text_secondary": "#373B42", "text_muted": "#636A75", "accent": "#D62828", "accent_secondary": "#1D3557", "border": "#CFCBC0", "positive": "#1B6B46", "negative": "#B81D13", "warning": "#9A5B00" }
+    },
+    {
+      "id": "academic-research",
+      "name": "Academic Research",
+      "mood": "Scholarly, rigorous, high-legibility daylight",
+      "recommended_lighting": "Bright auditorium / classroom projector",
+      "tokens": { "canvas": "#F8F7F3", "surface": "#FFFFFF", "surface_elevated": "#EFECE4", "text_primary": "#14181F", "text_secondary": "#333D4B", "text_muted": "#5E6A7A", "accent": "#184E77", "accent_secondary": "#2A7B6F", "border": "#D5D1C5", "positive": "#196748", "negative": "#A62626", "warning": "#945D0A" }
+    },
+    {
+      "id": "corporate-strategy",
+      "name": "Corporate Strategy",
+      "mood": "Decisive, board-level authority, analytical precision",
+      "recommended_lighting": "Boardroom monitor or high-lumen projector",
+      "tokens": { "canvas": "#F4F6F8", "surface": "#FFFFFF", "surface_elevated": "#E6ECF2", "text_primary": "#0F1C2E", "text_secondary": "#2C3E55", "text_muted": "#5B6E84", "accent": "#0B4F6C", "accent_secondary": "#B85D19", "border": "#CBD5E1", "positive": "#156544", "negative": "#9E2A2B", "warning": "#9C6500" }
+    },
+    {
+      "id": "contemporary-technology",
+      "name": "Technology & Industrial SaaS",
+      "mood": "High-signal engineering telemetry without neon clichés",
+      "recommended_lighting": "LED screen, pitch room, video call",
+      "tokens": { "canvas": "#0E1318", "surface": "#161E26", "surface_elevated": "#1F2A35", "text_primary": "#F1F5F9", "text_secondary": "#CBD5E1", "text_muted": "#94A3B8", "accent": "#38BDF8", "accent_secondary": "#F59E0B", "border": "#2B3948", "positive": "#34D399", "negative": "#F87171", "warning": "#FBBF24" }
+    },
+    {
+      "id": "luxury-atelier",
+      "name": "Luxury & Craftsmanship",
+      "mood": "Restrained, tactile, generous negative space",
+      "recommended_lighting": "Controlled lighting / high-DPI display",
+      "tokens": { "canvas": "#161412", "surface": "#211E1B", "surface_elevated": "#2C2824", "text_primary": "#F5EFE6", "text_secondary": "#D6CCC0", "text_muted": "#9E9386", "accent": "#C8A97E", "accent_secondary": "#8C5E47", "border": "#3A342E", "positive": "#68B684", "negative": "#E07A5F", "warning": "#E6B86A" }
+    },
+    {
+      "id": "vietnamese-heritage",
+      "name": "Vietnamese Heritage & Lacquer",
+      "mood": "Warm sơn mài vermilion, aged ivory, gilded ochre",
+      "recommended_lighting": "Exhibition hall or cultural lecture",
+      "tokens": { "canvas": "#1B1310", "surface": "#261B17", "surface_elevated": "#33241F", "text_primary": "#F6EFE2", "text_secondary": "#DECFC0", "text_muted": "#AC9A88", "accent": "#D94E34", "accent_secondary": "#D4A359", "border": "#46332C", "positive": "#6BA368", "negative": "#E26D5C", "warning": "#E0AC53" }
+    },
+    {
+      "id": "documentary-journalism",
+      "name": "Documentary & Field Report",
+      "mood": "Grounded, evidentiary, human-centered",
+      "recommended_lighting": "Mixed ambient light",
+      "tokens": { "canvas": "#F2EFE9", "surface": "#FAF8F5", "surface_elevated": "#E5E0D6", "text_primary": "#1A1917", "text_secondary": "#3D3A36", "text_muted": "#6B665F", "accent": "#9E3B24", "accent_secondary": "#2F5D62", "border": "#CEC7B9", "positive": "#2A6F4E", "negative": "#A62626", "warning": "#99620C" }
+    },
+    {
+      "id": "nature-ecological",
+      "name": "Nature & Ecological Systems",
+      "mood": "Botanical, breathable, organic clarity",
+      "recommended_lighting": "Classroom or conference hall",
+      "tokens": { "canvas": "#F4F6F0", "surface": "#FFFFFF", "surface_elevated": "#E7ECE0", "text_primary": "#16241B", "text_secondary": "#314538", "text_muted": "#5A7061", "accent": "#1E6B4B", "accent_secondary": "#B56533", "border": "#C9D4C4", "positive": "#1E6B4B", "negative": "#A63228", "warning": "#96610E" }
+    },
+    {
+      "id": "cultural-editorial-light",
+      "name": "Cultural Editorial (Ivory)",
+      "mood": "Literary monograph, museum catalog",
+      "recommended_lighting": "Daylight / print-compatible",
+      "tokens": { "canvas": "#FAF6EE", "surface": "#FFFFFF", "surface_elevated": "#EFE8DA", "text_primary": "#201A16", "text_secondary": "#4A3F37", "text_muted": "#75675C", "accent": "#8F2D1E", "accent_secondary": "#3A5A6A", "border": "#DDD3C2", "positive": "#266847", "negative": "#9E2A2B", "warning": "#945E0D" }
+    },
+    {
+      "id": "industrial-engineering",
+      "name": "Industrial & Infrastructure",
+      "mood": "Structural steel, safety amber, blueprint precision",
+      "recommended_lighting": "Site briefing / bright room",
+      "tokens": { "canvas": "#EEF1F4", "surface": "#FFFFFF", "surface_elevated": "#DFE5EB", "text_primary": "#121820", "text_secondary": "#2F3B4A", "text_muted": "#5A6878", "accent": "#C45100", "accent_secondary": "#1B4965", "border": "#C4CDD8", "positive": "#196748", "negative": "#A82020", "warning": "#9C5A00" }
+    },
+    {
+      "id": "contemporary-minimalism",
+      "name": "Contemporary Minimalism",
+      "mood": "Monochromatic discipline with one surgical accent",
+      "recommended_lighting": "Any environment",
+      "tokens": { "canvas": "#FAFAFA", "surface": "#FFFFFF", "surface_elevated": "#F0F0F0", "text_primary": "#111111", "text_secondary": "#3B3B3B", "text_muted": "#6B6B6B", "accent": "#0055FF", "accent_secondary": "#111111", "border": "#DFDFDF", "positive": "#136F47", "negative": "#B01E1E", "warning": "#945D00" }
+    },
+    {
+      "id": "bold-commercial",
+      "name": "Bold Commercial Launch",
+      "mood": "Energetic, decisive, high-contrast retail/brand impact",
+      "recommended_lighting": "Auditorium LED / pitch",
+      "tokens": { "canvas": "#FFFDF7", "surface": "#FFFFFF", "surface_elevated": "#F5EFE0", "text_primary": "#141210", "text_secondary": "#38332E", "text_muted": "#665E55", "accent": "#C93B1E", "accent_secondary": "#124E78", "border": "#DDD4C3", "positive": "#176B45", "negative": "#B02020", "warning": "#9A5E00" }
+    },
+    {
+      "id": "cinematic-keynote",
+      "name": "Cinematic Keynote",
+      "mood": "Deep theatrical stage with luminous focal contrast",
+      "recommended_lighting": "Darkened auditorium / OLED display",
+      "tokens": { "canvas": "#090B0E", "surface": "#12161C", "surface_elevated": "#1B212A", "text_primary": "#F8FAFC", "text_secondary": "#CBD5E1", "text_muted": "#8B9BB0", "accent": "#60A5FA", "accent_secondary": "#F472B6", "border": "#26303D", "positive": "#4ADE80", "negative": "#F87171", "warning": "#FACC15" }
+    },
+    {
+      "id": "experimental-monograph",
+      "name": "Experimental Art Direction",
+      "mood": "Curatorial cobalt & warm paper counterpoint",
+      "recommended_lighting": "Design critique / creative showcase",
+      "tokens": { "canvas": "#EFECE6", "surface": "#FAF8F4", "surface_elevated": "#E2DDD3", "text_primary": "#131722", "text_secondary": "#2E3548", "text_muted": "#5C647A", "accent": "#1E3A8A", "accent_secondary": "#B93829", "border": "#C9C3B6", "positive": "#196748", "negative": "#A62626", "warning": "#965D00" }
+    }
+  ]
+}

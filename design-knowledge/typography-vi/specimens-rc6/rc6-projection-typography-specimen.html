@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RC.6 Projection-First Typography &amp; Vietnamese Glyph Specimen (1600×900)</title>
+<style>
+  @font-face { font-family:'Source Serif 4'; font-weight:400; font-display:block; src:url('../../../runtime/fonts/source-serif-4/source-serif-4-vietnamese-400-normal.woff2') format('woff2'); }
+  @font-face { font-family:'Source Serif 4'; font-weight:500; font-display:block; src:url('../../../runtime/fonts/source-serif-4/source-serif-4-vietnamese-500-normal.woff2') format('woff2'); }
+  @font-face { font-family:'Source Serif 4'; font-weight:600; font-display:block; src:url('../../../runtime/fonts/source-serif-4/source-serif-4-vietnamese-600-normal.woff2') format('woff2'); }
+  @font-face { font-family:'IBM Plex Sans'; font-weight:400; font-display:block; src:url('../../../runtime/fonts/ibm-plex-sans/ibm-plex-sans-vietnamese-400-normal.woff2') format('woff2'); }
+  @font-face { font-family:'IBM Plex Sans'; font-weight:500; font-display:block; src:url('../../../runtime/fonts/ibm-plex-sans/ibm-plex-sans-vietnamese-500-normal.woff2') format('woff2'); }
+  @font-face { font-family:'IBM Plex Sans'; font-weight:600; font-display:block; src:url('../../../runtime/fonts/ibm-plex-sans/ibm-plex-sans-vietnamese-600-normal.woff2') format('woff2'); }
+  @font-face { font-family:'Inter'; font-weight:600; font-display:block; src:url('../../../runtime/fonts/inter/inter-vietnamese-600-normal.woff2') format('woff2'); }
+  @font-face { font-family:'Lora'; font-weight:500; font-display:block; src:url('../../../runtime/fonts/lora/lora-vietnamese-500-normal.woff2') format('woff2'); }
+  @font-face { font-family:'Be Vietnam Pro'; font-weight:500; font-display:block; src:url('../../../runtime/fonts/be-vietnam-pro/be-vietnam-pro-vietnamese-500-normal.woff2') format('woff2'); }
+  @font-face { font-family:'Manrope'; font-weight:600; font-display:block; src:url('../../../runtime/fonts/manrope/manrope-vietnamese-600-normal.woff2') format('woff2'); }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1600px; height: 900px; overflow: hidden;
+    background: #F4F2EA; color: #191815;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-variant-numeric: tabular-nums lining-nums;
+    padding: 36px 68px 34px;
+    display: grid; grid-template-rows: auto 1fr auto; gap: 18px;
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    padding-bottom: 12px; border-bottom: 2px solid #191815;
+  }
+  .cols { display: grid; grid-template-columns: 0.90fr 1.30fr; gap: 40px; align-items: stretch; }
+  .bad-box {
+    background: #EAE6DC; border-top: 4px solid #9E4726; padding: 24px 30px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .good-box {
+    background: #171D24; color: #F5F2EA; border-top: 4px solid #69C99C; padding: 22px 34px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .scale-row {
+    display: grid; grid-template-columns: 196px 1fr auto; align-items: baseline; gap: 16px;
+    padding: 6px 0; border-bottom: 1px solid rgba(245,242,234,0.12);
+  }
+  .glyph-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;
+    padding-top: 12px; border-top: 1.5px solid #C8C1B2;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <div style="font-size:16px; font-weight:600; color:#9E4726; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:4px;">
+        MẪU CHUẨN TYPOGRAPHY TRÌNH CHIẾU RC.6 · SO SÁNH TỶ LỆ HIỆU DỤNG
+      </div>
+      <h1 style="font-family:'Source Serif 4', serif; font-size:44px; font-weight:500; line-height:1.18; letter-spacing:-0.015em;">
+        Từ chuẩn đọc laptop <span style="color:#9E4726;">15px</span> sang chuẩn phòng họp <span style="color:#1F5B45;">22–96px</span>
+      </h1>
+    </div>
+    <div style="font-size:17px; color:#4A463F; text-align:right; line-height:1.4;">
+      Kiểm chứng dấu kép tiếng Việt: <strong style="color:#191815;">Ấ Ề Ổ Ử Ự Đ ₫</strong><br/>
+      Hiệu dụng 1024×576 (0,64×): nhãn chính phải giữ ≥ 14px
+    </div>
+  </header>
+
+  <div class="cols">
+    <!-- LEFT: Deprecated RC.5 Floor (Why 15px fails on Classroom Projectors) -->
+    <div class="bad-box">
+      <div>
+        <div style="font-size:16px; font-weight:600; color:#9E4726; margin-bottom:14px;">
+          TRƯỚC (RC.5) · SÀN CŨ ≥ 15px BỊ HỦY BỎ
+        </div>
+        <div style="font-family:'Source Serif 4', serif; font-size:38px; line-height:1.20; margin-bottom:16px;">
+          Tiêu đề báo cáo 38px dài nhiều mệnh đề thường co cụm cùng cỡ KPI 32px
+        </div>
+        <div style="font-size:19px; line-height:1.58; color:#43403A; margin-bottom:22px;">
+          Văn bản thân bài 19px trông gọn khi soi sát laptop, nhưng khi thu xuống máy chiếu lớp học 1024×576 chỉ còn ~12,2px hiệu dụng.
+        </div>
+        <div style="background:#FCFBF7; border:1px solid #C8C1B2; padding:18px 20px; display:flex; flex-direction:column; gap:10px;">
+          <div style="font-size:15px; font-weight:600; color:#191815;">Nhãn biểu đồ &amp; 3D RC.5: 15px (9,6px khi chiếu 0,64×)</div>
+          <div style="font-size:14px; color:#5F5A52;">Chú thích phụ RC.5: 14px (8,9px hiệu dụng — mờ nhòe)</div>
+          <div style="font-size:12.5px; color:#5F5A52;">Nhãn mặt bằng SVG cũ: 12,5px (8,0px — không đọc nổi)</div>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid #C4BDB0; padding-top:14px; font-size:18px; line-height:1.45; color:#9E4726; font-weight:600;">
+        Tỷ lệ phân cấp bị nén phẳng: H1 38px vs KPI 32px vs Body 19px vs Label 15px
+      </div>
+    </div>
+
+    <!-- RIGHT: RC.6 Projection-First Scale Spec -->
+    <div class="good-box">
+      <div style="font-size:16px; font-weight:600; color:#69C99C; letter-spacing:0.04em; text-transform:uppercase;">
+        CHUẨN RC.6 CÓ ĐIỀU KIỆN TRÊN CANVAS 1600×900 (TỶ LỆ HIỂN THỊ PHÒNG HỌP)
+      </div>
+
+      <div class="scale-row" style="align-items:center;">
+        <div style="font-size:15px; color:#9FAAB6;">Hero Metric · 88–180px</div>
+        <div style="font-size:92px; font-weight:600; line-height:1.0; color:#E5A078;">−21,6%</div>
+        <div style="font-size:16px; color:#69C99C; font-weight:600;">58,9px @ 0,64×</div>
+      </div>
+
+      <div class="scale-row">
+        <div style="font-size:15px; color:#9FAAB6;">Opening H1 · 64–96px</div>
+        <div style="font-family:'Source Serif 4', serif; font-size:66px; font-weight:500; line-height:1.18; color:#FFFFFF;">Cắt đỉnh chiều 3,2 giờ</div>
+        <div style="font-size:16px; color:#69C99C; font-weight:600;">42,2px @ 0,64×</div>
+      </div>
+
+      <div class="scale-row">
+        <div style="font-size:15px; color:#9FAAB6;">Standard H2 · 44–64px</div>
+        <div style="font-family:'Source Serif 4', serif; font-size:46px; font-weight:500; line-height:1.20; white-space:nowrap;">Đừng đào 42,0&nbsp;tỷ&nbsp;₫</div>
+        <div style="font-size:16px; color:#69C99C; font-weight:600;">29,4px @ 0,64×</div>
+      </div>
+
+      <div class="scale-row">
+        <div style="font-size:15px; color:#9FAAB6;">Primary Body · 26–34px</div>
+        <div style="font-size:28px; font-weight:400; line-height:1.40; color:#E7E3D9;">Pin LFP đặt gọn trong trạm cũ.</div>
+        <div style="font-size:16px; color:#69C99C; font-weight:600;">17,9px @ 0,64×</div>
+      </div>
+
+      <div class="scale-row">
+        <div style="font-size:15px; color:#9FAAB6;">Chart Label · 22–28px</div>
+        <div style="font-size:24px; font-weight:600; line-height:1.25; color:#69C99C;">Đỉnh 96,4% → 74,8%</div>
+        <div style="font-size:16px; color:#69C99C; font-weight:600;">15,4px @ 0,64×</div>
+      </div>
+
+      <div class="scale-row" style="border-bottom:none;">
+        <div style="font-size:15px; color:#9FAAB6;">Annotation · 18–22px</div>
+        <div style="font-size:19px; color:#CBD4DC;">Sạc đêm 1.146 ₫/kWh · Metadata 15–18px</div>
+        <div style="font-size:16px; color:#CBD4DC; font-weight:600;">12,2px @ 0,64×</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vietnamese Stacked-Diacritic Optical Check Across 4 Verified Families -->
+  <div class="glyph-strip">
+    <div>
+      <div style="font-size:14px; font-weight:600; color:#5F5A52;">Source Serif 4 (500) · Editorial</div>
+      <div style="font-family:'Source Serif 4', serif; font-size:26px; font-weight:500; line-height:1.25;">Ổn định điện áp 42,0 tỷ ₫</div>
+    </div>
+    <div>
+      <div style="font-size:14px; font-weight:600; color:#5F5A52;">IBM Plex Sans (500) · Industrial</div>
+      <div style="font-family:'IBM Plex Sans', sans-serif; font-size:24px; font-weight:500; line-height:1.25;">Quá tải đỉnh giữa Ễ – Ử – Ộ</div>
+    </div>
+    <div>
+      <div style="font-size:14px; font-weight:600; color:#5F5A52;">Inter (600) · Swiss Technical</div>
+      <div style="font-family:'Inter', sans-serif; font-size:24px; font-weight:600; line-height:1.25;">Chuỗi lạnh −16,6 điểm %</div>
+    </div>
+    <div>
+      <div style="font-size:14px; font-weight:600; color:#5F5A52;">Manrope (600) · Economic Tabular</div>
+      <div style="font-family:'Manrope', sans-serif; font-size:24px; font-weight:600; line-height:1.25;">Đảo chiều 2026: 18,5 tỷ USD</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "schema_version": "cif-deck/v0.1",
+  "slug": "rc7-temporal-negative",
+  "project_id": "rc7-temporal-negative",
+  "quality_contract": "rc7",
+  "title": "Negative Fixture — RC.7 Temporal, Morph, State & Dock Failures",
+  "language": "vi-VN",
+  "profile": "FAST",
+  "status": "DRAFT",
+  "aspect_ratio": "16:9",
+  "logical_resolution": { "width": 1600, "height": 900 },
+  "art_direction_archetype": "Intentional QA Failure Fixture",
+  "fonts": { "display": "be-vietnam-pro", "body": "be-vietnam-pro" },
+  "addons": [],
+  "tokens_file": "tokens.css",
+  "scenes": [
+    { "scene_id": "scn-01-bad-header", "file": "scenes/scn-01-bad-header.html", "title": "Cảnh lỗi cấu trúc và va chạm thanh điều khiển", "pattern": "Header-Hero Clone + Dock Collision", "narrative_role": "Failure 1", "duration_sec": 30, "transition": "crossfade", "locked": false, "sha256": "" },
+    { "scene_id": "scn-02-bad-steps", "file": "scenes/scn-02-bad-steps.html", "title": "Cảnh lỗi bước lộ diện không hoạt động", "pattern": "Broken Progressive Step", "narrative_role": "Failure 2", "duration_sec": 30, "transition": "crossfade", "locked": false, "sha256": "" },
+    { "scene_id": "scn-03-bad-controls", "file": "scenes/scn-03-bad-controls.html", "title": "Cảnh lỗi thanh kéo chết và giảm chuyển động", "pattern": "Dead Slider + A11y Failure", "narrative_role": "Failure 3", "duration_sec": 30, "transition": "crossfade", "locked": false, "sha256": "" },
+    { "scene_id": "scn-04-bad-clone", "file": "scenes/scn-04-bad-clone.html", "title": "Cảnh bốn lặp bộ khung đầu trang", "pattern": "Header-Hero Clone", "narrative_role": "Failure 4", "duration_sec": 30, "transition": "crossfade", "locked": false, "sha256": "" },
+    { "scene_id": "scn-05-bad-clone", "file": "scenes/scn-05-bad-clone.html", "title": "Cảnh năm khép chuỗi lặp bộ khung", "pattern": "Header-Hero Clone", "narrative_role": "Failure 5", "duration_sec": 30, "transition": "crossfade", "locked": false, "sha256": "" }
+  ]
+}

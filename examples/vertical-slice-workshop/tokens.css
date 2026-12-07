@@ -1,0 +1,24 @@
+/* Approved Direction A — Warm Library Daylight Editorial */
+:root {
+  --cif-canvas: #F7F4EC;
+  --cif-surface: #FFFFFF;
+  --cif-surface-elevated: #EDE7D9;
+  --cif-text-primary: #182026;
+  --cif-text-secondary: #38434D;
+  --cif-text-muted: #5C6875;
+  --cif-accent: #1B4D6E;
+  --cif-accent-secondary: #943B16;
+  --cif-border: #D4CDBE;
+  --cif-positive: #166544;
+  --cif-negative: #A62626;
+  --cif-warning: #965A00;
+  --cif-data-1: #1B4D6E;
+  --cif-data-2: #B4532A;
+  --cif-focus: #1B4D6E;
+
+  --cif-font-display: "Noto Serif", Georgia, serif;
+  --cif-font-body: "Be Vietnam Pro", system-ui, sans-serif;
+  --cif-font-serif: "Noto Serif", Georgia, serif;
+  --cif-font-mono: "JetBrains Mono", monospace;
+  --cif-lh-display: 1.25;
+}

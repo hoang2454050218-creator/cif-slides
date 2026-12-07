@@ -1,0 +1,121 @@
+<section class="cif-scene is-bleed" data-scene-id="scn-03-stillness-overlaps-assets" data-still-scene="true" data-transition="crossfade">
+  <style>
+    .s3-root {
+      position: relative;
+      width: 1600px;
+      height: 900px;
+      background: #0F172A;
+      color: #F1F5F9;
+    }
+    #s3StillCanvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1600px;
+      height: 900px;
+      z-index: 1;
+    }
+    .s3-title {
+      position: absolute;
+      left: 84px;
+      top: 64px;
+      width: 1080px;
+      margin: 0;
+      font-family: var(--cif-font-display);
+      font-size: 44px;
+      line-height: 1.24;
+      color: #F8FAFC;
+      z-index: 3;
+    }
+    /* Seeded Defect (6): colliding sibling text/callout boxes */
+    .s3-callout-a {
+      position: absolute;
+      left: 96px;
+      top: 260px;
+      width: 440px;
+      height: 150px;
+      padding: 20px 24px;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid #38BDF8;
+      border-radius: 8px;
+      font-size: 24px;
+      line-height: 1.4;
+      z-index: 4;
+    }
+    .s3-callout-b {
+      position: absolute;
+      left: 340px;
+      top: 320px;
+      width: 440px;
+      height: 150px;
+      padding: 20px 24px;
+      background: rgba(15, 118, 110, 0.92);
+      border: 1px solid #5EEAD4;
+      border-radius: 8px;
+      font-size: 24px;
+      line-height: 1.4;
+      z-index: 5;
+    }
+    /* Seeded Defect (7): broken / missing local image asset */
+    .s3-broken-img {
+      position: absolute;
+      right: 100px;
+      top: 260px;
+      width: 360px;
+      height: 220px;
+      border: 1px dashed #F87171;
+      z-index: 4;
+    }
+  </style>
+
+  <div class="s3-root">
+    <canvas id="s3StillCanvas" width="1600" height="900"></canvas>
+    <h2 class="s3-title">Cảnh tĩnh vi phạm vòng lặp blur rAF, chồng lấn thẻ và thiếu tệp ảnh</h2>
+
+    <div class="cif-callout s3-callout-a">Hộp chú thích A: chồng lấn trực tiếp với hộp B trên cùng không gian.</div>
+    <div class="cif-callout s3-callout-b">Hộp chú thích B: vi phạm bố cục không gian khi đè lên hộp A.</div>
+
+    <img class="s3-broken-img" src="assets/missing-evidence.png" alt="Tệp minh chứng bị thiếu trên đĩa" />
+  </div>
+
+  <script>
+    (function () {
+      const scn = document.querySelector('[data-scene-id="scn-03-stillness-overlaps-assets"]');
+      const canvas = document.getElementById("s3StillCanvas");
+      if (!scn || !canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      let phase = 0;
+      let rafId = null;
+
+      /* Seeded Defect (5): per-frame ctx.filter = 'blur(8px)' + active rAF mutation on data-still-scene="true" */
+      function drawStillViolation() {
+        phase += 0.08;
+        ctx.clearRect(0, 0, 1600, 900);
+        ctx.fillStyle = "#0F172A";
+        ctx.fillRect(0, 0, 1600, 900);
+        ctx.save();
+        ctx.filter = "blur(8px)";
+        ctx.fillStyle = "rgba(56, 189, 248, 0.35)";
+        const x = 180 + Math.round(Math.sin(phase) * 140);
+        ctx.fillRect(x, 580, 420, 80);
+        ctx.restore();
+        if (scn.classList.contains("is-active")) {
+          rafId = requestAnimationFrame(drawStillViolation);
+        } else {
+          rafId = null;
+        }
+      }
+
+      const observer = new MutationObserver(() => {
+        if (scn.classList.contains("is-active") && rafId === null) {
+          rafId = requestAnimationFrame(drawStillViolation);
+        }
+      });
+      observer.observe(scn, { attributes: true, attributeFilter: ["class"] });
+      if (scn.classList.contains("is-active")) {
+        rafId = requestAnimationFrame(drawStillViolation);
+      }
+    })();
+  </script>
+</section>

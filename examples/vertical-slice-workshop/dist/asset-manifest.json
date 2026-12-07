@@ -1,0 +1,229 @@
+{
+  "schema_version": "cif-asset-manifest/v0.1",
+  "project_id": "cif-vs-library-247",
+  "built_at": "2026-11-25T06:07:00.460Z",
+  "outputs": {
+    "web_entry": "index.html",
+    "web_sha256": "049641026e9632f008ade923dd25bb1944b00fdc2fe023dc4bac756774cefc8f",
+    "offline_bundle": "dist/library-247-pilot-offline.html",
+    "offline_size_kb": 1007.5,
+    "offline_sha256": "fd36c418e2d0979264f73f5aa28a79df284e1ad06a8a9da4846f6601e9fcb38c",
+    "speaker_notes": "dist/library-247-pilot-speaker-notes.md"
+  },
+  "embedded_fonts": [
+    {
+      "family": "noto-serif",
+      "file": "noto-serif-vietnamese-400-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "noto-serif",
+      "file": "noto-serif-latin-ext-400-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "noto-serif",
+      "file": "noto-serif-latin-400-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "noto-serif",
+      "file": "noto-serif-vietnamese-400-italic.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "noto-serif",
+      "file": "noto-serif-latin-ext-400-italic.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "noto-serif",
+      "file": "noto-serif-latin-400-italic.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "noto-serif",
+      "file": "noto-serif-vietnamese-600-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "noto-serif",
+      "file": "noto-serif-latin-ext-600-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "noto-serif",
+      "file": "noto-serif-latin-600-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "noto-serif",
+      "file": "noto-serif-vietnamese-700-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "noto-serif",
+      "file": "noto-serif-latin-ext-700-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "noto-serif",
+      "file": "noto-serif-latin-700-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-vietnamese-400-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-ext-400-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-400-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-vietnamese-400-italic.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-ext-400-italic.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-400-italic.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-vietnamese-500-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-ext-500-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-500-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-vietnamese-600-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-ext-600-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-600-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-vietnamese-700-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-ext-700-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-700-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-vietnamese-800-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-ext-800-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "file": "be-vietnam-pro-latin-800-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "jetbrains-mono",
+      "file": "jetbrains-mono-vietnamese-400-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "jetbrains-mono",
+      "file": "jetbrains-mono-latin-ext-400-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "jetbrains-mono",
+      "file": "jetbrains-mono-latin-400-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "jetbrains-mono",
+      "file": "jetbrains-mono-vietnamese-500-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "jetbrains-mono",
+      "file": "jetbrains-mono-latin-ext-500-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "jetbrains-mono",
+      "file": "jetbrains-mono-latin-500-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "jetbrains-mono",
+      "file": "jetbrains-mono-vietnamese-700-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "jetbrains-mono",
+      "file": "jetbrains-mono-latin-ext-700-normal.woff2",
+      "license": "SIL OFL-1.1"
+    },
+    {
+      "family": "jetbrains-mono",
+      "file": "jetbrains-mono-latin-700-normal.woff2",
+      "license": "SIL OFL-1.1"
+    }
+  ],
+  "embedded_media_assets": [],
+  "asset_provenance_file": null,
+  "scene_hashes": [
+    {
+      "scene_id": "scn-01-demand",
+      "locked": true,
+      "sha256": "95de7e7d27f263da1dfa5fa36fde29678dc88f9c52c953531b31e273307a28cc"
+    },
+    {
+      "scene_id": "scn-02-cost-safety",
+      "locked": false,
+      "sha256": "54d5c15711f00d8e177eb6b03b79fd78340b61e4364e87425fb308d532c3c4e2"
+    },
+    {
+      "scene_id": "scn-03-pilot-rules",
+      "locked": true,
+      "sha256": "c35b0023749988d5849101b64ebe31009f7b3a224250cd2639b016bbf6851748"
+    }
+  ]
+}

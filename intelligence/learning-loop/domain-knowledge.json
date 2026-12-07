@@ -1,0 +1,54 @@
+{
+  "schema_version": "cif-domain-knowledge/rc12",
+  "scope": "DOMAIN_KNOWLEDGE",
+  "domains": [
+    {
+      "domain_id": "acoustics_music",
+      "keywords_vi": ["âm học", "sóng dừng", "hòa âm", "đàn bầu", "tần số", "cung bậc", "nhạc cụ"],
+      "keywords_en": ["acoustics", "harmonic", "standing wave", "overtone", "pitch", "frequency"],
+      "preferred_representations": ["modal_standing_wave_string", "harmonic_overtone_spectrum", "pitch_cent_trajectory_plot"],
+      "required_physical_axes": ["string_length_fraction_x", "frequency_hz_or_cents_y"],
+      "avoid_misrepresentations": ["decorative_oscilloscope_without_node_ratios"]
+    },
+    {
+      "domain_id": "electrochemistry_energy",
+      "keywords_vi": ["điện hóa", "pin", "lưu trữ điện", "quang hợp nhân tạo", "điện áp", "dòng điện", "phân cực"],
+      "keywords_en": ["electrochemistry", "battery", "sodium-ion", "lithium", "photocurrent", "voltage", "polarization"],
+      "preferred_representations": ["jv_polarization_intersection_curve", "faradaic_selectivity_balance", "cell_cross_section_ion_transport", "temperature_capacity_retention_curve"],
+      "required_physical_axes": ["voltage_V_or_temp_C_x", "current_density_mA_cm2_or_capacity_pct_y"],
+      "avoid_misrepresentations": ["sine_wave_wallpaper_for_dc_photocurrent", "english_dot_decimal_in_vietnamese_charts"]
+    },
+    {
+      "domain_id": "cold_chain_thermodynamics",
+      "keywords_vi": ["chuỗi lạnh", "vaccine", "bảo quản lạnh", "chuyển pha", "ẩn nhiệt", "nhiệt độ"],
+      "keywords_en": ["cold chain", "vaccine", "thermodynamics", "phase change", "pcm", "vvm", "holdover"],
+      "preferred_representations": ["temperature_time_excursion_integral", "vvm_arrhenius_potency_decay", "causal_handoff_pipeline"],
+      "required_physical_axes": ["elapsed_hours_x", "core_temp_C_and_potency_pct_y"],
+      "avoid_misrepresentations": ["pulsing_decorative_arrows_without_thermal_state", "extrapolating_thermal_model_to_100pct_biological_potency"]
+    },
+    {
+      "domain_id": "hydraulic_archaeology_spatial",
+      "keywords_vi": ["khảo cổ", "địa tầng", "thành cổ", "pháo đài", "cửa cống", "di tích"],
+      "keywords_en": ["archaeology", "stratigraphy", "fortress", "citadel", "heritage", "topographic"],
+      "preferred_representations": ["persistent_topographic_world_zoom", "hydraulic_head_sluice_cross_section", "world_anchored_caliper_annotations"],
+      "required_physical_axes": ["spatial_world_coordinates_xy", "water_head_m_or_elevation_m"],
+      "avoid_misrepresentations": ["flat_date_timeline_for_spatial_fortress", "neon_scifi_wireframe_for_heritage"]
+    },
+    {
+      "domain_id": "ocean_desalination_fluid",
+      "keywords_vi": ["khử mặn", "thẩm thấu ngược", "nước biển", "áp suất thẩm thấu", "rãnh gốm", "bộ trao đổi áp suất", "solar ro"],
+      "keywords_en": ["desalination", "reverse osmosis", "swro", "pressure exchanger", "brine", "osmotic", "hydrostatic"],
+      "preferred_representations": ["osmotic_pressure_sec_recovery_curve", "isobaric_energy_recovery_flow_balance", "longitudinal_duct_fluid_interface"],
+      "required_physical_axes": ["recovery_pct_or_pressure_bar_x", "specific_energy_kwh_m3_or_depth_m_y"],
+      "avoid_misrepresentations": ["categorical_uneven_depth_axis_bending_linear_pressure", "flat_text_cards_for_fluid_interface"]
+    },
+    {
+      "domain_id": "personal_finance_civic_fast",
+      "keywords_vi": ["tài chính cá nhân", "chi tiêu", "mua trước trả sau", "lãi suất", "ngân sách", "dịch vụ công"],
+      "keywords_en": ["personal finance", "bnpl", "apr", "cashflow", "civic", "budget"],
+      "preferred_representations": ["proportional_cashflow_stack", "effective_apr_cascade_comparison", "editorial_poster_number_contrast"],
+      "required_physical_axes": ["month_or_paycheck_x", "vnd_or_pct_budget_y"],
+      "avoid_misrepresentations": ["half_empty_3card_row_with_40pct_bottom_void"]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CIF Slides Opt-In Learning Loop Lesson Record (v0.8)",
+  "type": "object",
+  "required": [
+    "lesson_id",
+    "recorded_at",
+    "classification",
+    "context",
+    "observed_issue",
+    "initial_approach",
+    "human_feedback",
+    "applied_change",
+    "before_after_evidence",
+    "applicability_scope",
+    "confidence",
+    "promotion_status"
+  ],
+  "properties": {
+    "lesson_id": { "type": "string", "minLength": 3 },
+    "recorded_at": { "type": "string" },
+    "classification": {
+      "type": "string",
+      "enum": [
+        "USER_PREFERENCE",
+        "PROJECT_SPECIFIC_DECISION",
+        "BRAND_CONSTRAINT",
+        "GENERALIZABLE_DESIGN_RULE",
+        "EXPERIMENTAL_HYPOTHESIS",
+        "VERIFIED_IMPROVEMENT"
+      ]
+    },
+    "disposition": {
+      "type": "string",
+      "enum": ["KEEP", "STRENGTHEN", "ENFORCE", "MERGE", "REPLACE", "REMOVE", "ADD", "DEFER"]
+    },
+    "target_layer": {
+      "type": "string",
+      "enum": ["Skill", "Harness", "Runtime", "Studio", "Exemplars", "Regression Tests", "Creative Critic", "Knowledge Only", "Project Local"]
+    },
+    "context": { "type": "string" },
+    "observed_issue": { "type": "string" },
+    "initial_approach": { "type": "string" },
+    "human_feedback": { "type": "string" },
+    "applied_change": { "type": "string" },
+    "before_after_evidence": { "type": "string" },
+    "regression_test_ref": { "type": "string" },
+    "applicability_scope": { "type": "string" },
+    "confidence": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+    "promotion_status": {
+      "type": "string",
+      "enum": ["LOGGED_LOCAL_ONLY", "CANDIDATE_FOR_BENCHMARK", "PROMOTED_TO_KNOWLEDGE_BASE"]
+    }
+  }
+}

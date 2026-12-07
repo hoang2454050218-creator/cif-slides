@@ -1,0 +1,42 @@
+{
+  "schema_version": "cif-vi-corpus/v0.1",
+  "purpose": "Empirical stress-test corpus for Vietnamese diacritics, stacked tones, compound line wraps, numerals, currency, and bilingual typesetting",
+  "cases": [
+    {
+      "id": "vi-c01-stacked-tones",
+      "category": "Stacked Vowel Modifiers + Tones",
+      "sample": "Ẫ ẫ · Ệ ệ · Ử ử · Ỗ ỗ · Ắ ắ · Ặ ặ · Ể ể · Ữ ữ · Ợ ợ · Đ đ",
+      "stress_goal": "Verify ascender hooks/tildes and under-dots never collide or fallback."
+    },
+    {
+      "id": "vi-c02-uppercase-headline",
+      "category": "All-Caps Eyebrow & Display Stress",
+      "sample": "CHUYỂN ĐỔI CHUỖI CUNG ỨNG LẠNH ĐỒNG BẰNG SÔNG CỬU LONG",
+      "stress_goal": "Test uppercase stacked diacritics across 2 lines without top clipping."
+    },
+    {
+      "id": "vi-c03-multiline-editorial-title",
+      "category": "Multi-line Editorial Serif Title",
+      "sample": "Nghệ thuật Sơn mài Truyền thống: Sự thẩm thấu giữa nhựa cây sơn Phú Thọ, vàng quỳ Kiêu Kỵ và thẩm mỹ đương đại",
+      "stress_goal": "Test long multi-clause Vietnamese sentence case title with dense accents."
+    },
+    {
+      "id": "vi-c04-numbers-currency-units",
+      "category": "Vietnamese Financial & Scientific Numerals",
+      "sample": "18.500.000 ₫ · 24,65 tỷ ₫ · +49,2 điểm % · -1,85 °C (95% CI: -2,10 đến -1,60 °C) · n = 1.420",
+      "stress_goal": "Verify U+20AB (₫), degree symbol, minus sign, comma decimals, and tabular alignment."
+    },
+    {
+      "id": "vi-c05-bilingual-technical",
+      "category": "Mixed Vietnamese–English Technical Prose",
+      "sample": "Hệ thống IoT Telemetry ghi nhận phụ tải đỉnh (Peak Load) giảm 14,8% tại 36 nhà máy dệt nhuộm, rút ngắn thời gian hoàn vốn (Payback Period) từ 28 tháng xuống còn 16,5 tháng.",
+      "stress_goal": "Verify smooth rhythm between English technical terms, numerals, and Vietnamese prose."
+    },
+    {
+      "id": "vi-c06-dense-diacritic-pangram",
+      "category": "High-Density Vietnamese Pangram",
+      "sample": "Buổi trưa nắng gắt ở ngưỡng 38,4 °C, những dãy hành lang cây xanh đô thị vẫn giữ độ ẩm ổn định và giảm bức xạ nhiệt bề mặt nhựa đường.",
+      "stress_goal": "Test body copy comfortable reading rhythm at 18–20px over 55–65 characters per line."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "cif-deck/v0.1",
+  "project_id": "jv-bad-sine",
+  "slug": "jv-bad-sine",
+  "title": "Đường cong phân cực pin nhiên liệu",
+  "language": "vi",
+  "profile": "FAST",
+  "quality_contract": "rc12",
+  "workflow_gate": "GATE_4_PRODUCTION",
+  "status": "AWAITING_OWNER_ACCEPTANCE",
+  "tokens_file": "tokens.css",
+  "fonts": {
+    "display": "Be Vietnam Pro",
+    "body": "Be Vietnam Pro",
+    "mono": "JetBrains Mono"
+  },
+  "addons": [],
+  "scenes": [
+    {
+      "scene_id": "scn-01-main",
+      "title": "Đường cong phân cực pin nhiên liệu",
+      "file": "scenes/scn-01-main.html",
+      "narrative_role": "evidence",
+      "pattern": "editorial-data",
+      "modality": "Data",
+      "speaker_notes": "Ghi chú trình bày rõ phạm vi dữ liệu và ý chính của cảnh này cho người nghe trong buổi trình bày.",
+      "locked": false
+    }
+  ]
+}

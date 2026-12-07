@@ -1,0 +1,43 @@
+{
+  "schema_version": "cif-experience-qa/v0.2",
+  "project_id": "cif-starter-001",
+  "inspected_at": "2026-11-26T15:26:59Z",
+  "duration_sec": 4.73,
+  "hard_gates_passed": true,
+  "issues_count": 0,
+  "issues": [],
+  "scenes": [
+    {
+      "scene_id": "scn-01-opening",
+      "max_step": 0,
+      "step_progression_ok": true,
+      "interactive_controls": 0,
+      "interaction_failures": 0
+    },
+    {
+      "scene_id": "scn-02-evidence",
+      "max_step": 2,
+      "step_progression_ok": true,
+      "interactive_controls": 1,
+      "interaction_failures": 0
+    },
+    {
+      "scene_id": "scn-03-decision",
+      "max_step": 0,
+      "step_progression_ok": true,
+      "interactive_controls": 0,
+      "interaction_failures": 0
+    }
+  ],
+  "quality_layers_v2": {
+    "layer_a_functional": "PASS",
+    "layer_b_readability": "SEE_TECHNICAL_REPORT",
+    "layer_c_visual_craft": "PENDING_INDEPENDENT_CRITIC",
+    "layer_d_temporal_craft": "PASS",
+    "layer_e_web_native_experience": "PASS",
+    "layer_f_human_acceptance": "AWAITING_OWNER_ACCEPTANCE",
+    "ai_review_tag": "AI_ESTIMATED_REVIEW",
+    "human_validation": "UNVALIDATED_BY_HUMANS",
+    "physical_5m_verified": false
+  }
+}

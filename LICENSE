@@ -1,0 +1,37 @@
+CIF SLIDES — LICENCE STATUS: UNLICENSED (PENDING OWNER DECISION)
+
+Copyright (c) 2026 CIF Slides Project Owner. All rights reserved.
+
+NOTICE:
+No open-source or commercial redistribution licence has been granted for the
+CIF Slides framework source code at this release candidate stage (v0.2.0-rc.4).
+Until the Project Owner explicitly approves and commits a final licence
+(e.g., proprietary private licence, MIT, or Apache-2.0):
+
+  1. This repository is intended for PRIVATE distribution and evaluation only.
+  2. Do NOT publish to public Git repositories or public package registries.
+  3. Do NOT redistribute commercial, customer (e.g., NexQuote / VYLT), or
+     Owner-private materials alongside the framework.
+
+-------------------------------------------------------------------------------
+THIRD-PARTY OPEN-SOURCE SOFTWARE & FONT ASSETS NOTICE
+-------------------------------------------------------------------------------
+
+CIF Slides bundles and integrates verified third-party open-source packages and
+typefaces governed strictly by their respective upstream licences (NOT altered
+by the pending licence status above):
+
+  * Bundled Font Subsets (`runtime/fonts/*`):
+    All 11 bundled Vietnamese/Latin typeface families (Be Vietnam Pro, IBM Plex
+    Sans, Inter, JetBrains Mono, Lora, Manrope, Newsreader, Noto Sans, Noto
+    Serif, Source Serif 4, Space Grotesk) are licensed under the SIL Open Font
+    License, Version 1.1 (OFL-1.1). Each directory preserves its original
+    upstream `LICENSE` file.
+
+  * Optional Runtime Addons & Tooling (`third_party/NOTICES.md`):
+    Apache ECharts (Apache-2.0), Anime.js (MIT), Three.js (MIT), Open 3D Skills
+    (MIT), PptxGenJS (MIT), and Playwright (Apache-2.0) retain their original
+    upstream licences and copyright notices in `third_party/`.
+
+See `third_party/NOTICES.md` for the complete verified dependency and
+redistribution inventory.

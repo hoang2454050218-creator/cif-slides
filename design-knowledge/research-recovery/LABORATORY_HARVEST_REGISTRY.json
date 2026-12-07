@@ -1,0 +1,267 @@
+{
+  "schema_version": "1.0.0",
+  "program": "CIF Grand Capability Fusion (v0.2.0-rc.1)",
+  "generated_at": "2026-12-06T16:05:00+07:00",
+  "epistemic_tags": ["OBSERVED", "VERIFIED", "REPORTED", "AI_ESTIMATED_REVIEW", "UNVALIDATED_BY_HUMANS"],
+  "coverage_summary": {
+    "total_laboratories": 7,
+    "recovered_laboratories": 7,
+    "coverage_pct": 100.0,
+    "promoted_to_stable_core": ["LAB-01", "LAB-02"],
+    "promoted_to_optional_or_knowledge": ["LAB-03", "LAB-04", "LAB-05", "LAB-06"],
+    "retained_as_research_only": ["LAB-07"]
+  },
+  "laboratories": [
+    {
+      "lab_id": "LAB-01",
+      "name": "CIF Interactive Intelligence R&D",
+      "branch": "research/cif-interactive-intelligence",
+      "worktree": ".worktrees/cif-interactive-intelligence",
+      "commit": "1de6b4e74228ad69e0bb89b64c26e236582708b7",
+      "primary_report": "CIF_INTERACTIVE_INTELLIGENCE_RND_REPORT.md",
+      "objective": "Determine how CIF Slides can evolve from passive cinematic web storytelling into directly interactive, physically credible, presenter-controlled living environments without degrading keyboard fluency, offline reliability, or zero-cost passive decks.",
+      "verified_capabilities": [
+        "Option B+ layered architecture (runtime/cif-interact.js + optional adapter.interaction bridge in runtime/cif-runtime.js)",
+        "0.0 ms runtime overhead and 0 KB bundle cost on non-interactive FAST/STANDARD decks",
+        "Deterministic createStateController with guarded preconditions, Canonical Exit on Smart Next, and Dual-Screen Console semantic command forwarding",
+        "Pointer capture stage coordinate mapping (1600x900), spring dynamics (createSpringBank), foreground occlusion guards, and ?interactive=0 fallback",
+        "6 working prototypes (Exp 01-06) + 1 intentional stillness control (Control 07) verified offline (9,845.4 KB)"
+      ],
+      "successful_methods": [
+        "Option B+ thin shared utility layer + optional scene contract over universal DSL",
+        "Single authoritative narrative state machine separated from transient interaction state",
+        "Intentional non-interaction stillness control (Control 07) preventing forced interactivity"
+      ],
+      "rejected_methods": [
+        "Option A (ad-hoc scene-local listeners): duplicated scaling math, dropped pointer captures, failed Dual-Screen Console mirror, leaked dirty state on navigation",
+        "Option C (universal declarative JSON interaction DSL): over-engineered and unable to express custom Canvas2D/WebGL kinematics without fighting the runtime"
+      ],
+      "limitations": [
+        "Requires explicit adapter.interaction discipline and clean disposal hooks per interactive scene",
+        "Live human presenter ergonomics remain UNVALIDATED_BY_HUMANS"
+      ],
+      "maturity_class": "STABLE_CORE",
+      "fusion_disposition": "PROMOTED_TO_CORE_WITH_GENERALIZATION",
+      "required_validations": [
+        "tests/cif-interactive-intelligence.test.mjs (P0-1..P0-8 + hybrid driver)",
+        "Non-Maersk Interaction Transfer Proof (Grid Frequency Dispatch) + post-freeze B2B decision pitch transfer",
+        "0 KB injection verified on FAST/STANDARD decks (Test I / Test Q)"
+      ]
+    },
+    {
+      "lab_id": "LAB-02",
+      "name": "Project Transcendence & Final Production Remediation",
+      "branch": "experimental/maersk-project-transcendence",
+      "worktree": ".worktrees/maersk-project-transcendence",
+      "commit": "bc487965039aee9926d14384d72b49edd14a066f",
+      "primary_report": "MAERSK_FINAL_PRODUCTION_REMEDIATION_HANDOFF.md",
+      "objective": "Prove production-scale interactive cinematic mastering across an 18-scene flagship presentation, including fullscreen presenter ergonomics, hybrid auto+manual ownership, WebGL/Canvas2D forensic remediation, offline parity, and live deployment.",
+      "verified_capabilities": [
+        "Hardened runtime/cif-interact.js (v0.9.1-flagship, 994 lines) with spatial focus proxy layer (.cif-spatial-focus-proxy) and drag-locked camera continuity",
+        "Fullscreen Auto-Hide Presenter UX (F/F11 wasScreenMatch detection, bottom-center reveal pill, audience hide toggle)",
+        "Unified Dual-Depth Hybrid Ownership (AUTO_READY -> AUTO_RUNNING <-> MANUAL_CONTROL -> HOLD | COMPLETED -> CANONICAL_EXIT) on one authoritative state controller",
+        "Method C hybrid synthesis (high-craft photographic/editorial plates + camera-matched WebGL/Canvas2D interactive layers + foreground occlusion mattes)",
+        "Offline air-gap bundle verified (86,087.6 KB) and live HTTPS deploy verified (0 errors / 0 404s)"
+      ],
+      "successful_methods": [
+        "Single authoritative controller unifying hands-off automatic walkthrough (Path A) and manual direct manipulation takeover (Path B)",
+        "Full-resolution 1600x900 native canvases (eliminating 1280x720 + CSS scale softening)",
+        "Zero-hint blind visual forensics at 200% nearest-neighbor magnification before release"
+      ],
+      "rejected_methods": [
+        "Conservative click-trigger overlays bolted onto passive scenes (Owner rejected V1 as predictable/ordinary)",
+        "Decorative circular holographic blueprint HUDs decoupled from real subject geometry",
+        "Hardcoding Maersk navy (#060D16) in tools/cif.mjs HTML shell (must be token-derived for light B2B decks)",
+        "Using 1280x720 canvases stretched by CSS transform scale() or per-frame ctx.filter='blur()'"
+      ],
+      "limitations": [
+        "Maersk 18-scene narrative, palette, star geometry, and 1880s steamship rigging are strictly PROJECT_SPECIFIC_IMPLEMENTATION and excluded from CIF Core",
+        "Bespoke hybrid mechanical registration carries high per-scene authoring cost"
+      ],
+      "maturity_class": "STABLE_CORE",
+      "fusion_disposition": "RUNTIME_AND_UX_SURGICALLY_GRAFTED_MAERSK_EXCLUDED",
+      "required_validations": [
+        "Token-derived cold-start canvas background (light & dark themes)",
+        "Bilingual vi/en Presenter Cockpit chrome localization",
+        "Zero regression on all 30 RC12.1 tests + clean Windows clone verification"
+      ]
+    },
+    {
+      "lab_id": "LAB-03",
+      "name": "Project Genesis I — AI + Blender + Cycles + GLB Hybrid Lab",
+      "branch": "research/cif-genesis-cinematic-worlds",
+      "worktree": ".worktrees/cif-genesis-cinematic-worlds",
+      "commit": "28039791d313db6f9e9b2b4bfaddeebfe6817c71",
+      "primary_report": "research/genesis-scene16/GENESIS_RESEARCH_DOSSIER.md",
+      "objective": "Break past browser-primitive BoxGeometry ceiling by orchestrating deterministic PBR synthesis, Blender 4.5 Python bmesh/Cycles OptiX baking, and zero-dependency Khronos GLB 2.0 + Radiance HDR browser playback.",
+      "verified_capabilities": [
+        "Executable 4-way Production Method Comparison harness (SSIM vs Cycles GT: 0.4409 -> 0.7215 -> 0.7432)",
+        "Method C (Spatial Light-Baked + Planar Puddle Reflection Hybrid) running at 4.2 ms median on RTX 5060 and 4.7 ms median on Intel UHD (205 draw calls)",
+        "Zero-dependency browser Khronos GLB 2.0 and Radiance .hdr loaders supporting air-gap file:// offline execution (16.45 MB bundle)",
+        "5/5 physical interlocks and 0.0000 drag camera drift across 5 curated cameras (28mm-68mm)"
+      ],
+      "successful_methods": [
+        "Code-driven parametric Blender bmesh + Cycles multi-bounce static AO bake + real-time WebGL2 planar reflections",
+        "Executable method studies comparing offline, real-time, and hybrid approaches before committing production budgets"
+      ],
+      "rejected_methods": [
+        "Direct browser primitive Three.js BoxGeometry pretending to be photorealistic industrial machinery",
+        "WebGPU over file:// for offline bundles (blocked by browser security / missing offline parity)"
+      ],
+      "limitations": [
+        "Requires local Blender 4.5+ and OptiX/GPU toolchain (never mandatory for standard CIF installs)",
+        "Cycles offline render latency (~9.39 s/frame) and 16.45 MB offline HTML footprint",
+        "Phase I geometry still showed blocky silhouette/mirror-floor artifacts exposed by Genesis II"
+      ],
+      "maturity_class": "OPTIONAL_PRODUCTION_MODULE",
+      "fusion_disposition": "KNOWLEDGE_AND_METHOD_SELECTION_GATE_ONLY_DCC_OPTIONAL",
+      "required_validations": [
+        "Capability Selection Decision Tree requires explicit justification before commissioning DCC/3D",
+        "Never imported into core runtime or required by npm test"
+      ]
+    },
+    {
+      "lab_id": "LAB-04",
+      "name": "Project Genesis II — Cinematic Atelier",
+      "branch": "research/cif-genesis-ii-cinematic-atelier",
+      "worktree": ".worktrees/cif-genesis-ii-cinematic-atelier",
+      "commit": "19b07030b6be9a89a90fb74fec947b51ef3adaf5",
+      "primary_report": "research/genesis-ii-atelier/GENESIS_II_CINEMATIC_ATELIER_REPORT.md",
+      "objective": "Test a 3-gate virtual CGI studio workflow: Still Image Excellence (Gate A) -> Offline Raytraced Motion from exact locked .blend (Gate B) -> Interactive Real-Time WebGL2 & file:// Fidelity (Gate C).",
+      "verified_capabilities": [
+        "3-Gate staged studio quality workflow (Gate A still beauty -> Gate B raytraced motion -> Gate C real-time interactive)",
+        "46-map deterministic procedural PBR Texture Atelier & 14-material look-dev comparison matrix across 6 lighting conditions",
+        "Causal Mastering Iteration (v1 -> v2) resolving 7 root-cause defects via 1:1 macro crop audits",
+        "RTX 5060 0.820 ms GPU / 4.2 ms rAF (~238 fps) and 23.22 MB air-gap offline bundle with KHR_texture_transform loader"
+      ],
+      "successful_methods": [
+        "Zero-Motion Still Beauty Gate (Gate A) locked before motion or real-time export",
+        "1.0 - dot(Geometry.Normal, Bevel.Normal) curvature delta for thin-wall edge wear",
+        "Independent 6-specialist panel + unlabelled blind A/B comparison reporting candid NEEDS_WORK findings"
+      ],
+      "rejected_methods": [
+        "ShaderNodeAmbientOcclusion(inside=True) edge-wear strategy: caused severe thin-wall bleed across 6 mm corrugated panels and I-beam webs",
+        "Naive pre-simplify Cycles AO baking: stalled in OptiX shader compile (replaced with post-simplify 2.64 s bake)",
+        "Every opaque mesh casting real-time dynamic shadows every frame (638,404 rendered tris): dropped Intel UHD iGPU to 11.4 fps"
+      ],
+      "limitations": [
+        "Intel UHD integrated GPU throughput collapsed to 11.4 fps (87.4 ms rAF) under BALANCED_INTERACTIVE",
+        "Independent Specialist Reviewer B issued NEEDS_WORK on 1:1 macro look-dev items (spreader UV seam, thick-IOR glass rings, tiled side-rail seams)",
+        "Heavy 23.22 MB offline HTML footprint unsuitable for standard lightweight B2B/classroom decks"
+      ],
+      "maturity_class": "EXPERIMENTAL_CAPABILITY",
+      "fusion_disposition": "DISTILLED_INTO_GATES_AND_NEGATIVE_KNOWLEDGE_NOT_CORE_RUNTIME",
+      "required_validations": [
+        "Dual-GPU profiling (discrete GPU vs Intel UHD iGPU) required for any high-poly WebGL2 deck",
+        "1:1 macro crop review before claiming photorealistic look-dev quality"
+      ]
+    },
+    {
+      "lab_id": "LAB-05",
+      "name": "Project AETHER — Computational Art, Generative Worlds & Reliability",
+      "branch": "research/cif-aether-computational-art",
+      "worktree": ".worktrees/cif-aether-computational-art",
+      "commit": "4ffc82f94ad9f3c5a7bbf8c83a4d30a534c9951b",
+      "primary_report": "research/aether/PROJECT_AETHER_COMPUTATIONAL_ART_REPORT.md",
+      "objective": "Break the photorealism diminishing-returns curve by combining code, mathematics, semantic modeling, adaptive cinematography, and Track R Intel UHD reliability engineering.",
+      "verified_capabilities": [
+        "Sculptural Metamorphosis artistic language: 18.1x smaller offline HTML (1.281 MB vs 23.22 MB) running at 53.2 fps on Intel UHD 720p and 120.5 fps on RTX 5060 1080p",
+        "Blind 4-way evaluation ranked AETHER Flagship #1 on Distinctive Creative Identity and #1 on Explanatory Clarity (while Cycles ranked #1 on documentary polish)",
+        "Semantic Generative Model (single source of truth across 3 visual lenses, honest out-of-gauge 2.92 m rejection, O(N+M) topology compilation)",
+        "Adaptive Cinematography sacred reference-frame lock during Class-C drag (350 ms post-release settle)",
+        "True WEBGL_lose_context visual recovery (retaining hdrArrayBuf + regenerating PMREM on webglcontextrestored)",
+        "Track R empirical Intel UHD profiling proving SAFE_FALLBACK (0.78x scale, no practical lights/shadows) hits 59.9 fps (12.754 ms GPU)"
+      ],
+      "successful_methods": [
+        "Computational elegance & semantic precision over heavy PBR asset bloat for explanatory decks",
+        "SIL OFL glyph contour extraction (Eberly hole-bridging / fontTools Bézier paths) for crisp vector/3D typography",
+        "Controlled Track R ablation isolating exact GPU bottlenecks instead of guessing",
+        "Single bounded post-review remediation pass preserving original 7-specialist NEEDS_WORK verdicts verbatim"
+      ],
+      "rejected_methods": [
+        "Hypothesis H1 (REFUTED): Assuming Intel UHD bottleneck was idle shadow passes. Ablation proved disabling 45/45 idle shadow passes cut GPU time by only -8.9% (38.937 -> 35.458 ms), whereas 0.78x resolution scale + removing practical lights cut GPU time -60.3% (32.088 -> 12.754 ms). Intel UHD is fragment/fillrate & PBR-light bound, NOT idle-shadow bound.",
+        "Dark-tech neon glow / particle explosion / glass-card clichés",
+        "Unflushed cold D3D11 shader compile measurements (6,508.6 ms frame-0 spike contaminated naive GPU query averages)"
+      ],
+      "limitations": [
+        "Track R BALANCED_INTERACTIVE on 320k-tri GLB remained 26.7 fps (<30 fps) on Intel UHD",
+        "Holdout proved bipartite-hub transfer, NOT arbitrary cyclic hydraulic networks",
+        "WebGPU WGSL compute requires modern GPU/HTTPS and lacks file:// offline parity"
+      ],
+      "maturity_class": "EXPERIMENTAL_CAPABILITY",
+      "fusion_disposition": "CREATIVE_PATTERNS_AND_GPU_DIAGNOSTICS_DISTILLED_WEBGPU_RESEARCH_ONLY",
+      "required_validations": [
+        "Non-Maersk Creative Transfer Proofs (Quantum Photonics + Vietnamese Son Mai Lacquer)",
+        "Hardware vs SwiftShader renderer tagging in harness/visual_forensics.py"
+      ]
+    },
+    {
+      "lab_id": "LAB-06",
+      "name": "Project TITAN — Living Industrial World & Multi-Agent Terminal OS",
+      "branch": "research/cif-titan-industrial-intelligence",
+      "worktree": ".worktrees/cif-titan-industrial-intelligence",
+      "commit": "bea4a56b603fca336a019152c8d53d85059178f2",
+      "primary_report": "research/titan/TITAN_RESEARCH_REPORT.md",
+      "objective": "Unite photorealistic Blender/WebGL2 multi-pass rendering with one authoritative 12-entity discrete-event + continuous operational world model (TitanTerminalOS) having zero independent keyframe timelines.",
+      "verified_capabilities": [
+        "One Authoritative Multi-Entity World Model (12 entity classes) driving rendering directly with zero decoupled keyframe timelines",
+        "Headless deterministic simulation verification: 20,677 ticks (dt = 0.05 s), 8/8 suites PASS, 0 invariant violations",
+        "Lossless WEBGL_lose_context recovery on RTX 5060 (Delta Lum = 0.032%) and 80.6 FPS median at 1080p CINEMATIC_HIGH",
+        "Emergent multi-agent queueing, fault bypass, zero-truck diversion, priority reorder, and mid-air manual-to-AUTO handback"
+      ],
+      "successful_methods": [
+        "Decoupling authoritative simulation/logic invariants from visual rendering and testing 20k+ headless ticks before visual polish",
+        "Dual-GPU verification logging exact FPS trade-offs honestly (RTX 5060 80.6 FPS vs Intel UHD 18.5 FPS at 21mm / 34.2 FPS at 26mm)"
+      ],
+      "rejected_methods": [
+        "Dual parallel timelines (independent animation tracks drifting away from operational state)",
+        "Unauthorized Unreal Engine / Godot installation without Owner disk/cost approval"
+      ],
+      "limitations": [
+        "23.97 MB GLB and 375 draw calls drop Intel UHD to 18.5 FPS at wide 21mm frustum",
+        "Domain model (Berth 04 STS crane, container yard, trucks) is strictly domain-specific and SYNTHETIC_REPRESENTATIVE_SIMULATION"
+      ],
+      "maturity_class": "EXPERIMENTAL_CAPABILITY",
+      "fusion_disposition": "AUTHORITATIVE_STATE_AND_HEADLESS_INVARIANT_PRINCIPLES_DISTILLED",
+      "required_validations": [
+        "Authoritative single-source-of-truth statechart pattern applied to Interaction Transfer Proof & post-freeze B2B decision workflows"
+      ]
+    },
+    {
+      "lab_id": "LAB-07",
+      "name": "Project TITAN II — APEX (Native Engine Architecture & SimCore v2)",
+      "branch": "research/cif-titan-ii-apex-native",
+      "worktree": ".worktrees/cif-titan-ii-apex-native",
+      "commit": "400d3e14aea1def5ed494647bdf72159b55dd725",
+      "primary_report": "research/titan-ii-apex/TITAN_II_APEX_RESEARCH_REPORT.md",
+      "objective": "Establish renderer-independent authoritative simulation architecture (APEX-WST/1.0), Decision Explainability, Single-Controller Authority, Event-Sourced Replay, C++20 native bridge probes, and strict Phase 0 governance prior to any UE5 install.",
+      "verified_capabilities": [
+        "TitanApexSimCore v2 verified across 32,838 ticks with 100.0% per-tick verifyInvariants() and 0 violations (14 adversarial/chaos suites + 8/8 exact legacy equivalence delta = 0.0000 m)",
+        "Provenance-backed Decision Explainability (ruleId, chosenOption, rejectedAlternatives, observedFacts, UNKNOWN_OUTSIDE_MODEL)",
+        "Single-Controller Authority state machine (AUTO | MANUAL | HOLD | FAULTED | RECOVERY | COMPLETED) preventing authority bypass during HOLD/FAULT",
+        "Compiled Win64 MSVC C++20 probes verifying Strategy A (127.0.0.1 TCP NDJSON APEX-WST/1.0) and Strategy C (Win32 anonymous pipe subprocess, 0 open ports, 50.0 ms cold start)",
+        "Pure thin-client 4-Mode Research Workbench preserving live world ticks across reloads and mode/camera switches"
+      ],
+      "successful_methods": [
+        "Strict Phase 0 hardware/disk/cost governance preventing destructive mid-unpack installation failure",
+        "Strategy A (loopback NDJSON) for multi-view supervision and Strategy C (Win32 pipe) for zero-port offline packaging",
+        "Provenance-backed explainability recording rejected alternatives and explicit UNKNOWN_OUTSIDE_MODEL boundaries"
+      ],
+      "rejected_methods": [
+        "Strategy B (Full Native C++20 Simulation Port): REJECTED as primary architecture despite 20.9 us raw kernel speed because duplicating 1,800+ lines of discrete-event scheduling, explainability, scenario lab, and replay creates severe dual-codebase drift when JS already runs 20 Hz in < 0.1 ms/tick",
+        "Proceeding with UE 5.5/5.6 install on C: drive with only 61.62 GB free vs 125-175 GB required peak free space (hard physical disk boundary)"
+      ],
+      "limitations": [
+        "Physical disk blocker on host C: drive (61.62 GB free vs 125-175 GB peak required for UE5 install + DDC)",
+        "Native UE5 Phases 1-6 remain unexecuted pending Owner storage/budget approval",
+        "Entire C++/UE5/SimCore stack is RESEARCH_ONLY and strictly excluded from canonical CIF Slides Core"
+      ],
+      "maturity_class": "RESEARCH_ONLY",
+      "fusion_disposition": "EXPLAINABILITY_AND_AUTHORITY_PATTERNS_DOCUMENTED_NATIVE_STACK_ISOLATED",
+      "required_validations": [
+        "Zero native C++/UE5/SimCore files merged into canonical CIF runtime",
+        "Explainability contract (ruleId + rejectedAlternatives + UNKNOWN_OUTSIDE_MODEL) informs commercial B2B decision honesty"
+      ]
+    }
+  ]
+}

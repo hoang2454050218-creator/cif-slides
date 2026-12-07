@@ -1,0 +1,25 @@
+{
+  "schema_version": "cif-feedback/v0.1",
+  "packet_id": "fb-001-slide2-clarity",
+  "created_at": "2026-11-25T11:17:30+07:00",
+  "project_id": "cif-vs-library-247",
+  "scene_id": "scn-02-cost-safety",
+  "element_id": ".cif-panel prose block",
+  "screenshot_reference": "qa/before/scn-02-cost-safety-v1.png",
+  "issue_description": "Slide 2 bản v1 đang trình bày thành 2 đoạn văn xuôi dài giống báo cáo Word, Ban Giám hiệu nhìn lên máy chiếu sẽ mất hơn 30 giây mới thấy được mức tiết kiệm từ 62,0 triệu xuống 14,7 triệu ₫.",
+  "expected_change": "Chuyển Slide 2 thành bố cục đối chiếu trực quan: bên trái là biểu đồ thanh ngang so sánh Mở cả tòa 5 tầng (62,0 triệu ₫) với Khoanh vùng Sảnh Tầng 1 (14,7 triệu ₫, giảm 76%); bên phải là 3 gạch đầu dòng ngắn gọn về vách kính, dàn lạnh cục bộ và thẻ từ. Tuyệt đối giữ nguyên Slide 1 và Slide 3 đã duyệt.",
+  "priority": "HIGH",
+  "preserve_constraints": [
+    "Tuyệt đối không chỉnh sửa scn-01-demand và scn-03-pilot-rules đang ở trạng thái LOCKED",
+    "Bảo toàn chính xác số liệu 62,0 triệu ₫, 14,7 triệu ₫, 140 chỗ và ~3.500 ₫/lượt"
+  ],
+  "locked_scenes": [
+    "scn-01-demand",
+    "scn-03-pilot-rules"
+  ],
+  "acceptance_criteria": [
+    "verify-locks báo OK (SHA-256 của Slide 1 và Slide 3 không đổi)",
+    "browser_qa.py đạt 50/50 không tràn khung, không cắt chữ SVG, độ tương phản đạt WCAG AA"
+  ],
+  "approval_status": "REVISION_REQUESTED"
+}

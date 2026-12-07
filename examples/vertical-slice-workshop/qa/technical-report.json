@@ -1,0 +1,138 @@
+{
+  "schema_version": "cif-technical-qa/v0.1",
+  "project_id": "cif-vs-library-247",
+  "slug": "library-247-pilot",
+  "inspected_at": "2026-11-25T06:07:04Z",
+  "duration_sec": 4.05,
+  "hard_gates_passed": true,
+  "hard_gates": {
+    "zero_console_and_page_errors": true,
+    "zero_network_asset_failures": true,
+    "zero_scene_overflow": true,
+    "zero_vietnamese_diacritic_clipping": true,
+    "wcag_contrast_passed": true,
+    "multi_viewport_scaling_passed": true,
+    "runtime_controls_verified": true,
+    "interactive_controls_verified": true,
+    "offline_bundle_self_contained": true,
+    "zero_locked_visual_regressions": true
+  },
+  "technical_score_50": 50,
+  "score_breakdown": {
+    "build_and_offline_10": 10,
+    "multi_viewport_layout_10": 10,
+    "vietnamese_typography_10": 10,
+    "contrast_and_accessibility_10": 10,
+    "runtime_and_interaction_10": 10
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "network_failures": [],
+  "viewport_checks": [
+    {
+      "viewport": "1920x1080_FHD",
+      "stage_rendered_box": {
+        "x": 14.2239990234375,
+        "y": 8.00103759765625,
+        "width": 1891.552001953125,
+        "height": 1063.9979858398438
+      },
+      "fits_cleanly": true
+    },
+    {
+      "viewport": "1366x768_Projector",
+      "stage_rendered_box": {
+        "x": 14.552001953125,
+        "y": 7.99798583984375,
+        "width": 1336.89599609375,
+        "height": 752.0040283203125
+      },
+      "fits_cleanly": true
+    },
+    {
+      "viewport": "1280x720_HD",
+      "stage_rendered_box": {
+        "x": 14.2239990234375,
+        "y": 8.001007080078125,
+        "width": 1251.552001953125,
+        "height": 703.9980163574219
+      },
+      "fits_cleanly": true
+    }
+  ],
+  "mobile_reader_mode_verified": true,
+  "offline_bundle_verified": true,
+  "locked_visual_regressions": [],
+  "interactions_summary": {
+    "tested": 0,
+    "passed": 0
+  },
+  "scenes": [
+    {
+      "scene_id": "scn-01-demand",
+      "overflow_px": {
+        "x": 0,
+        "y": 0
+      },
+      "has_overflow": false,
+      "heading_issues": [],
+      "min_wcag_ratio": 5.17,
+      "min_abs_apca_lc": 70.5,
+      "contrast_failures": [],
+      "interactions": {
+        "tested": 0,
+        "passed": 0,
+        "details": []
+      },
+      "visual_lock_drift_pct": 0.0,
+      "visual_lock_failed": false
+    },
+    {
+      "scene_id": "scn-02-cost-safety",
+      "overflow_px": {
+        "x": 0,
+        "y": 0
+      },
+      "has_overflow": false,
+      "heading_issues": [],
+      "min_wcag_ratio": 5.17,
+      "min_abs_apca_lc": 72,
+      "contrast_failures": [],
+      "interactions": {
+        "tested": 0,
+        "passed": 0,
+        "details": []
+      },
+      "visual_lock_drift_pct": 0.0,
+      "visual_lock_failed": false
+    },
+    {
+      "scene_id": "scn-03-pilot-rules",
+      "overflow_px": {
+        "x": 0,
+        "y": 0
+      },
+      "has_overflow": false,
+      "heading_issues": [],
+      "min_wcag_ratio": 5.17,
+      "min_abs_apca_lc": 70.1,
+      "contrast_failures": [],
+      "interactions": {
+        "tested": 0,
+        "passed": 0,
+        "details": []
+      },
+      "visual_lock_drift_pct": 0.0,
+      "visual_lock_failed": false
+    }
+  ],
+  "artifacts": {
+    "contact_sheet": "qa/contact-sheet.png",
+    "runtime_overview_shot": "qa/screenshots/runtime-ui-overview.png",
+    "scene_screenshots": [
+      "qa/screenshots/scn-01-demand.png",
+      "qa/screenshots/scn-02-cost-safety.png",
+      "qa/screenshots/scn-03-pilot-rules.png"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "pattern": "Before–After–Bridge",
+  "arc_summary": "Từ thực trạng 81% sinh viên phải học đêm ngoài quán cà phê tốn kém và thiếu an toàn (Before), đến mô hình khóa vùng Tầng 1 chi phí chỉ 14,7 triệu ₫ cho cả mùa thi (Bridge), và chốt quy chế vận hành 3 lớp an ninh để phê duyệt ngay (After).",
+  "scenes": [
+    {
+      "scene_id": "scn-01-demand",
+      "role": "Before — Urgent Student Reality",
+      "viewer_takeaway": "81% sinh viên đang phải tự tìm chỗ học đêm ngoài cổng trường với chi phí 55.000 ₫/đêm và rủi ro đi lại khuya.",
+      "slide_vs_notes_split": "Slide nhấn mạnh 81% và 55.000 ₫/đêm; chi tiết cơ cấu mẫu khảo sát n = 680 đưa xuống Speaker Notes."
+    },
+    {
+      "scene_id": "scn-02-cost-safety",
+      "role": "Bridge — Zoned Cost & Security Architecture",
+      "viewer_takeaway": "Khoanh vùng riêng Tầng 1 (140 chỗ) giảm 76% điện năng so với mở cả tòa nhà — chỉ tốn 14,7 triệu ₫ cho trọn 21 đêm.",
+      "slide_vs_notes_split": "Slide đối chiếu chi phí khoanh vùng Tầng 1 với mở toàn tòa nhà + cơ chế thẻ từ; công thức tính điện chi tiết nằm ở Notes."
+    },
+    {
+      "scene_id": "scn-03-pilot-rules",
+      "role": "After — 21-Night Governance & Approval Ask",
+      "viewer_takeaway": "Vận hành an toàn với 3 chốt kiểm soát và tự động đánh giá nghiệm thu sau 21 đêm thi Học kỳ I.",
+      "slide_vs_notes_split": "Slide hiển thị bảng 3 quy tắc vận hành + mốc nghiệm thu; phương án phân ca bảo vệ nằm ở Notes."
+    }
+  ]
+}

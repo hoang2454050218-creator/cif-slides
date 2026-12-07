@@ -1,0 +1,62 @@
+{
+  "schema_version": "cif-failure-memory/rc12",
+  "scope": "FAILURE_MEMORY",
+  "records": [
+    {
+      "failure_id": "FAIL-REP-WAVE-CARGOCULT",
+      "observed_in": "rc10-competitive-benchmark/cond-c-cif-rc10 (Artificial Leaf Act III)",
+      "failure_class": "DECISION_AND_LEARNING_FAILURE",
+      "symptom": "Copied WebGL sine-ribbon code from acoustic Đàn Bầu onto DC photoelectrochemistry where sine oscillation has no physical meaning; lost Dim 5 (3.5 vs 4.5) to Strong-Prompt J–V curve.",
+      "prevention_rule": "REP-SEM-001/002: Every canvas/chart/simulation must declare x_domain and y_domain physical meanings AND actually render matching domain axes/data rather than decorative Math.sin waves.",
+      "status": "ACTIVE_GUARD"
+    },
+    {
+      "failure_id": "FAIL-WORLD-STATIC-001",
+      "observed_in": "rc10-holdouts/holdout-flagship-hadal & cond-c-cif-rc10",
+      "failure_class": "EXECUTION_FAILURE",
+      "symptom": "Locked data-world-camera at 0,0,1 across scenes to avoid SVG callout drift, causing Flagship decks to regress into left-text / right-image 2-column slides.",
+      "prevention_rule": "Use cif-runtime.js [data-world-pin] and [data-world-target] world-space anchor projection so real camera pan/zoom never drifts callouts.",
+      "status": "ACTIVE_GUARD"
+    },
+    {
+      "failure_id": "FAIL-VOID-BOTTOM-40PCT",
+      "observed_in": "rc10-holdouts/holdout-fast-circadian scn-04 & scn-05",
+      "failure_class": "EVALUATION_FAILURE",
+      "symptom": "Three-column row ended around y=520px leaving ~40% unintentional empty lower stage while still passing 50/50 automated QA.",
+      "prevention_rule": "COMP-VOID-001: Measure foreground bounding mass; require purposeful visual grounding or explicit data-intentional-stillness='true'.",
+      "status": "ACTIVE_GUARD"
+    },
+    {
+      "failure_id": "FAIL-VI-ECHARTS-DOT-DECIMAL",
+      "observed_in": "rc10-competitive-benchmark/cond-c-cif-rc10 Act IV & holdout-standard-gis Round 1",
+      "failure_class": "EXECUTION_FAILURE",
+      "symptom": "ECharts default formatter printed English '10.2%' / '1,800 m²' next to Vietnamese '10,2%' / '3.400 m²' prose.",
+      "prevention_rule": "NUM-VI-001: Always pass explicit Vietnamese vi-VN formatter functions to ECharts axes/labels; browser_qa.py blocks English decimals on vi rc11/rc12 decks.",
+      "status": "ACTIVE_GUARD"
+    },
+    {
+      "failure_id": "FAIL-HEADLINE-CLONE-84PX",
+      "observed_in": "rc10-holdouts across 15 scenes & rc11 chart-left/KPI-right scns",
+      "failure_class": "DECISION_FAILURE",
+      "symptom": "Repeated top-left (76,44) header + (76,210,980) left chart + (1084,210) right KPI table or 3-card closings across unrelated topics.",
+      "prevention_rule": "COMP-CLONE-001/002: Vary headline and composition structure across scenes and decks; use cards only when comparing genuine groups.",
+      "status": "ACTIVE_GUARD"
+    },
+    {
+      "failure_id": "FAIL-BEAT-TEXT-ACCUMULATION",
+      "observed_in": "exp/rc11-vis-02 @ ff31db6 -> resolved in 049b6cc",
+      "failure_class": "COMMUNICATION_AND_TYPOGRAPHY_FAILURE",
+      "symptom": "Accumulating 8 -> 15 -> 31 text clusters (23/31 in ALL-CAPS JetBrains Mono rendering at ~11 px on 1024x576) plus builder meta-notes forced four competing jobs onto one screen.",
+      "prevention_rule": "Separate immediate audience anchor, speaker_notes, and reference data; retire prior-beat labels with [data-retire-on-step] once their communicative job is done; use readable sentence-case Vietnamese typography chosen per subject (no fixed cluster count or single-font dogma).",
+      "status": "ACTIVE_GUARD"
+    },
+    {
+      "failure_id": "FAIL-MODEL-OVERCLAIM-SCOPE",
+      "observed_in": "rc11-revolution/product-labs/lab-b-standard-chuoi-lanh-vaccine scn-03",
+      "failure_class": "SOURCE_INTEGRITY_FAILURE",
+      "symptom": "Extrapolated a parametric thermal holdover model (2-8 C) into an absolute biological efficacy guarantee ('bảo toàn 100% hiệu lực vaccine') without empirical clinical potency data.",
+      "prevention_rule": "CLAIM-SCOPE-001: Keep claims strictly within the model's measured variable and validity status; move caveats and secondary derivations to speaker_notes.",
+      "status": "ACTIVE_GUARD"
+    }
+  ]
+}

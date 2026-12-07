@@ -1,0 +1,55 @@
+<section class="cif-scene is-bleed" data-scene-id="scn-02-bleed-and-leak" data-transition="crossfade">
+  <style>
+    .s2-root {
+      position: relative;
+      width: 1600px;
+      height: 900px;
+      background: #10192B;
+      color: #F1F5F9;
+    }
+    .s2-title {
+      position: absolute;
+      left: 84px;
+      top: 72px;
+      width: 900px;
+      margin: 0;
+      font-family: var(--cif-font-display);
+      font-size: 46px;
+      line-height: 1.24;
+      color: #F8FAFC;
+    }
+    /* Seeded Defect (3): label bleeding outside x > 1600 stage boundary */
+    .s2-bleed-label {
+      position: absolute;
+      left: 1470px;
+      top: 280px;
+      width: 310px;
+      white-space: nowrap;
+      padding: 10px 16px;
+      background: #1E3A5F;
+      border: 1px solid #38BDF8;
+      color: #F8FAFC;
+      font-size: 24px;
+      line-height: 1.3;
+    }
+    /* Seeded Defect (4): unscoped visibility: visible !important leaking inactive scene overlay */
+    .s2-leaked-overlay {
+      position: absolute;
+      left: 84px;
+      bottom: 120px;
+      padding: 12px 20px;
+      background: rgba(185, 28, 28, 0.9);
+      color: #FFFFFF;
+      font-size: 20px;
+      border-radius: 6px;
+      visibility: visible !important;
+      z-index: 20;
+    }
+  </style>
+
+  <div class="s2-root">
+    <h2 class="s2-title">Kiểm định ranh giới khung hình và rò rỉ lớp ẩn</h2>
+    <div class="cif-label s2-bleed-label">Nhãn tràn khỏi biên phải 1600px</div>
+    <div class="s2-leaked-overlay">Lớp dự phòng rò rỉ xuyên slide (unscoped visibility: visible !important)</div>
+  </div>
+</section>

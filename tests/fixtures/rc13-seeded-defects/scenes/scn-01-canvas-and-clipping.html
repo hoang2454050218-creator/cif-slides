@@ -1,0 +1,80 @@
+<section class="cif-scene is-bleed" data-scene-id="scn-01-canvas-and-clipping" data-transition="crossfade">
+  <style>
+    .s1-root {
+      position: relative;
+      width: 1600px;
+      height: 900px;
+      background: #0D1422;
+      color: #F1F5F9;
+      overflow: hidden;
+    }
+    /* Seeded Defect (1): sub-1600x900 hero canvas (1280x720) with CSS scale(1.25) */
+    #s1HeroCanvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1280px;
+      height: 720px;
+      transform: scale(1.25);
+      transform-origin: top left;
+      z-index: 1;
+    }
+    /* Seeded Defect (2): clipped display heading (scrollHeight > clientHeight with overflow: hidden) */
+    .s1-clipped-h1 {
+      position: absolute;
+      left: 84px;
+      top: 72px;
+      width: 680px;
+      height: 58px;
+      margin: 0;
+      overflow: hidden;
+      font-family: var(--cif-font-display);
+      font-size: 52px;
+      line-height: 1.24;
+      font-weight: 700;
+      color: #F8FAFC;
+      z-index: 3;
+    }
+    .s1-note {
+      position: absolute;
+      left: 84px;
+      top: 210px;
+      width: 560px;
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.5;
+      color: #CBD5E1;
+      z-index: 3;
+    }
+  </style>
+
+  <div class="s1-root">
+    <canvas id="s1HeroCanvas" data-hero-canvas="true" width="1280" height="720"></canvas>
+    <h1 class="s1-clipped-h1">Tiêu đề hiển thị quá dài bị cắt mất dòng thứ hai trong khung cố định</h1>
+    <p class="s1-note">Mẫu thử có chủ đích: canvas nền 1280×720 phóng CSS scale(1.25) và tiêu đề H1 tràn khung overflow hidden.</p>
+  </div>
+
+  <script>
+    (function () {
+      const c = document.getElementById("s1HeroCanvas");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      if (!ctx) return;
+      const grad = ctx.createLinearGradient(0, 0, 1280, 720);
+      grad.addColorStop(0, "#0F172A");
+      grad.addColorStop(1, "#1E293B");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1280, 720);
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.25)";
+      ctx.lineWidth = 2;
+      for (let x = 80; x < 1280; x += 120) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, 720);
+        ctx.stroke();
+      }
+      ctx.fillStyle = "#38BDF8";
+      ctx.fillRect(720, 260, 420, 240);
+    })();
+  </script>
+</section>

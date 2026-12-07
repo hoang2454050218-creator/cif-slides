@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cif-slides.local/schemas/experience-blueprint.schema.json",
+  "title": "CIF Slides Experience Blueprint (RC.7)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project_id",
+    "profile",
+    "central_creative_idea",
+    "narrative_map",
+    "scenes"
+  ],
+  "properties": {
+    "schema_version": { "const": "cif-experience-blueprint/v0.1" },
+    "project_id": { "type": "string", "minLength": 2 },
+    "profile": { "type": "string", "enum": ["FAST", "STANDARD", "FLAGSHIP"] },
+    "central_creative_idea": { "type": "string", "minLength": 10 },
+    "emotional_arc": { "type": "string" },
+    "narrative_map": {
+      "type": "object",
+      "required": ["opening_hook", "core_tension", "climax", "resolution"],
+      "properties": {
+        "opening_hook": { "type": "string" },
+        "core_tension": { "type": "string" },
+        "climax": { "type": "string" },
+        "resolution": { "type": "string" }
+      }
+    },
+    "visual_continuity_map": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["motif_id", "meaning", "scenes"],
+        "properties": {
+          "motif_id": { "type": "string" },
+          "meaning": { "type": "string" },
+          "scenes": { "type": "array", "items": { "type": "string" } },
+          "transformation_arc": { "type": "string" }
+        }
+      }
+    },
+    "state_persistence": {
+      "type": "object",
+      "properties": {
+        "shared_keys": { "type": "array", "items": { "type": "string" } },
+        "reset_on_deck_restart": { "type": "boolean", "default": true }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["scene_id", "composition_pattern", "temporal_contract"],
+        "properties": {
+          "scene_id": { "type": "string" },
+          "dramatic_role": { "type": "string" },
+          "header_grammar": {
+            "type": "string",
+            "enum": [
+              "full_bleed_overlay",
+              "editorial_split",
+              "side_rail_header",
+              "bottom_plinth",
+              "minimal_pause",
+              "chapter_divider",
+              "top_banner_metric",
+              "center_stage_object"
+            ]
+          },
+          "composition_pattern": { "type": "string" },
+          "speaker_beats": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "do_not_reveal_yet": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "motion_intent_register": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["element", "intent"],
+              "properties": {
+                "element": { "type": "string" },
+                "intent": {
+                  "type": "string",
+                  "enum": ["STILL_ABSOLUTE", "REVEAL_THEN_STILL", "AMBIENT_SUBTLE", "HERO_CHOREOGRAPHY"]
+                },
+                "rationale": { "type": "string" }
+              }
+            }
+          },
+          "handover_contract": {
+            "type": "object",
+            "properties": {
+              "to_scene_id": { "type": "string" },
+              "exit_asset": { "type": "string" },
+              "horizon_y_px": { "type": "number" },
+              "anchor_motif": { "type": "string" },
+              "provisional": { "type": "boolean", "default": false }
+            }
+          },
+          "temporal_contract": {
+            "type": "object",
+            "required": ["motion_mode", "transition_in", "reduced_motion_fallback"],
+            "properties": {
+              "motion_mode": {
+                "type": "string",
+                "enum": ["static_intentional", "progressive_beats", "continuous_morph", "interactive_simulation", "25d_cinematic", "real_time_3d"]
+              },
+              "purpose": { "type": "string" },
+              "trigger": { "type": "string" },
+              "transition_in": { "type": "string", "enum": ["crossfade", "cut", "chapter-wipe", "depth-zoom"] },
+              "duration_ms": { "type": "integer", "minimum": 0, "maximum": 12000 },
+              "easing": { "type": "string" },
+              "interruption_behavior": { "type": "string" },
+              "replay_behavior": { "type": "string" },
+              "reduced_motion_fallback": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

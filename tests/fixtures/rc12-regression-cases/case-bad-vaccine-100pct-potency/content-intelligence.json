@@ -1,0 +1,47 @@
+{
+  "schema_version": "cif-content-intelligence/rc12",
+  "layers": {
+    "main_thesis": "Luận điểm trọng tâm của bài kiểm chứng: Thùng lạnh PCM cho tuyến y tế cơ sở.",
+    "key_messages": [
+      "Thông điệp 1 về Thùng lạnh PCM cho tuyến y tế cơ sở",
+      "Thông điệp 2 nêu rõ giới hạn mô hình"
+    ],
+    "supporting_evidence": [
+      "Số liệu có đơn vị SI rõ ràng và ghi chú nguồn minh bạch"
+    ],
+    "causal_relationships": [
+      "Biến đầu vào thay đổi làm đổi đường đặc tính đầu ra theo cơ chế vật lý"
+    ],
+    "system_structure": [
+      "Hệ gồm đầu vào, vùng chuyển đổi trung tâm và ngưỡng đầu ra"
+    ],
+    "temporal_progression": [
+      "Trạng thái ban đầu -> biến đổi -> điểm kết luận"
+    ],
+    "spatial_relationships": [
+      "Sơ đồ đặt đối tượng trung tâm làm điểm nhìn, tách hẳn chú thích phụ"
+    ],
+    "quantitative_relationships": [
+      "Quan hệ đơn điệu có đơn vị SI rõ ràng trên hai trục"
+    ],
+    "human_relevance": "Giúp người học và kỹ sư không hiểu nhầm đồ thị minh họa thành dữ liệu thực nghiệm lâm sàng.",
+    "emotional_potential": "Tạo sự tin cậy bằng độ trung thực kỹ thuật thay vì khẩu hiệu phô trương.",
+    "audience_knowledge_gaps": [
+      "Dễ nhầm đồ thị trang trí với đường đặc tính thực tế"
+    ],
+    "expected_decisions_or_actions": [
+      "Đọc đúng đơn vị trục và kiểm tra phạm vi áp dụng trước khi kết luận"
+    ]
+  },
+  "audience_cognitive_targets": {
+    "know": "Hiểu đúng phạm vi mô hình của Thùng lạnh PCM cho tuyến y tế cơ sở",
+    "understand": "Phân biệt mô hình tham số minh họa và kết quả thực nghiệm lâm sàng",
+    "feel": "Tin tưởng vào số liệu và giới hạn trình bày minh bạch",
+    "remember": "Đọc đúng trục đo và ranh giới áp dụng trước khi tin vào kết luận",
+    "spoken_not_shown": "Chi tiết phương trình và bối cảnh giảng mở rộng do người nói diễn giải bằng lời"
+  },
+  "hidden_creative_opportunities": [
+    "So sánh trực tiếp đường đặc tính thực với đồ thị trang trí để phơi bày sai lệch thị giác",
+    "Đặt ranh giới áp dụng ngay cạnh đường cong để người xem đọc trung thực ngay trong một nhịp"
+  ]
+}

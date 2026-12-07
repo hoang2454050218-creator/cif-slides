@@ -1,0 +1,23 @@
+<section class="cif-scene" data-scene-id="scn-02-infinite-uncompleted" style="background:#0F172A;color:#F8FAFC;padding:84px;">
+  <h2 data-cif-role="standard-headline" style="font-size:48px;line-height:1.2;margin:0 0 24px;">Hệ quy chiếu bị trôi và nhịp treo</h2>
+  <div id="drifting-globe" data-cif-lock-hold="earth-base" style="width:260px;height:260px;border-radius:50%;background:#1E3A8A;display:flex;align-items:center;justify-content:center;font-size:26px;">Bản đồ gốc</div>
+  <script>
+    (function () {
+      var driftX = 0;
+      var tId = null;
+      window.CIFDeck.registerScene("scn-02-infinite-uncompleted", {
+        beats: [{ id: "hung-beat", mandatoryMs: 999999, settleMode: "still" }],
+        onEnter: function () {
+          var el = document.getElementById("drifting-globe");
+          tId = setInterval(function () {
+            driftX += 12;
+            if (el) el.style.transform = "translateX(" + driftX + "px)";
+          }, 40);
+        },
+        onExit: function () {
+          if (tId) clearInterval(tId);
+        }
+      });
+    })();
+  </script>
+</section>

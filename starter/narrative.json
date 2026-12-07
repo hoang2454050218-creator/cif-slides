@@ -1,0 +1,24 @@
+{
+  "pattern": "Problem–Solution–Impact",
+  "arc_summary": "Đi từ nghịch lý hành vi 1,8 giây tại hành lang giảng đường, đến giải pháp thiết kế trạm 2 ngăn theo thị giác tức thời, và kết thúc bằng kế hoạch thí điểm 8 tuần có chi phí thấp, đo lường rõ ràng.",
+  "scenes": [
+    {
+      "scene_id": "scn-01-opening",
+      "role": "Hook & Core Problem",
+      "viewer_takeaway": "Sinh viên không thiếu ý thức — hệ thống 5 nhãn chữ nhỏ thất bại trong khoảng dừng 1,8 giây.",
+      "slide_vs_notes_split": "Slide chỉ giữ con số 1,8 giây và câu luận điểm sắc gọn; chi tiết phương pháp quan sát đưa vào Speaker Notes."
+    },
+    {
+      "scene_id": "scn-02-evidence",
+      "role": "Mechanism & Evidence Comparison",
+      "viewer_takeaway": "Giảm từ 5 ngăn chữ nhỏ xuống 2 ngăn hình ảnh vật thật nâng tỷ lệ bỏ đúng thêm 49 điểm phần trăm.",
+      "slide_vs_notes_split": "Slide dùng biểu đồ thanh ngang trực quan so sánh Trước/Sau; giả định chi tiết đưa vào chú thích chân trang."
+    },
+    {
+      "scene_id": "scn-03-decision",
+      "role": "Actionable Pilot Plan",
+      "viewer_takeaway": "Đề xuất phê duyệt gói thí điểm 18 triệu đồng trong 8 tuần tại 3 giảng đường với ngưỡng nghiệm thu 65%.",
+      "slide_vs_notes_split": "Slide trình bày lộ trình 3 mốc và 1 quyết định cần duyệt; phân bổ ngân sách từng hạng mục nằm trong Speaker Notes."
+    }
+  ]
+}

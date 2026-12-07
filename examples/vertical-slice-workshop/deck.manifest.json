@@ -1,0 +1,97 @@
+{
+  "schema_version": "cif-deck/v0.1",
+  "project_id": "cif-vs-library-247",
+  "slug": "library-247-pilot",
+  "title": "Thí điểm Phòng Tự học Đêm 24/7 Mùa Thi tại Tầng 1 Thư viện",
+  "subtitle": "Giải pháp an toàn cho sinh viên với chi phí khoanh vùng 14,7 triệu ₫ / 21 đêm",
+  "author": "Hội Sinh viên · CIF Slides Vertical Slice",
+  "language": "vi",
+  "profile": "FAST",
+  "workflow_gate": "GATE_7_HUMAN_ACCEPTANCE",
+  "status": "AWAITING_OWNER_ACCEPTANCE",
+  "narrative_pattern": "Before–After–Bridge",
+  "active_direction_id": "dir-a-library-daylight",
+  "art_direction_archetype": "Warm Library Daylight Editorial",
+  "fonts": {
+    "display": "noto-serif",
+    "body": "be-vietnam-pro",
+    "serif": "noto-serif",
+    "mono": "jetbrains-mono"
+  },
+  "tokens_file": "tokens.css",
+  "scenes": [
+    {
+      "scene_id": "scn-01-demand",
+      "file": "scenes/scn-01-demand.html",
+      "chapter": "1. Thực trạng",
+      "title": "81% sinh viên phải rời trường ra quán cà phê đêm mùa thi",
+      "narrative_role": "Before — Urgent Student Reality",
+      "main_message": "81% sinh viên khảo sát đang phải học đêm ngoài cổng trường với chi phí 55.000 ₫/đêm.",
+      "attention_anchor": "81% mẫu khảo sát · 55.000 ₫/đêm",
+      "modality": "Typography + Dual Metric Callout",
+      "pattern": "Editorial spread",
+      "duration_sec": 95,
+      "locked": true,
+      "sha256": "95de7e7d27f263da1dfa5fa36fde29678dc88f9c52c953531b31e273307a28cc",
+      "speaker_notes": "Trình bày số liệu khảo sát thực tế 680 sinh viên tuần trước: sinh viên không đòi mở thư viện quanh năm, mà chỉ cần đúng 3 tuần cao điểm thi học kỳ để không phải ngồi quán nước vỉa hè/24h bên ngoài lúc nửa đêm.",
+      "sources": [
+        "Khảo sát trực tuyến Hội Sinh viên (n = 680 phản hồi)"
+      ]
+    },
+    {
+      "scene_id": "scn-02-cost-safety",
+      "file": "scenes/scn-02-cost-safety.html",
+      "chapter": "2. Giải pháp khoanh vùng",
+      "title": "Giải bài toán chi phí điện và an ninh bằng khoanh vùng Tầng 1",
+      "narrative_role": "Bridge — Cost & Security Architecture",
+      "main_message": "Khoanh vùng riêng Tầng 1 giảm 76% chi phí điện — chỉ tốn 14,7 triệu ₫ cho trọn 21 đêm.",
+      "attention_anchor": "14,7 triệu ₫ (−76%)",
+      "modality": "2D SVG Cost Comparison + Zoned Diagram",
+      "pattern": "Comparison",
+      "duration_sec": 110,
+      "locked": false,
+      "sha256": "",
+      "speaker_notes": "Giải tỏa ngay nỗi lo lớn nhất của Phòng Quản trị Thiết bị: chúng ta khóa hoàn toàn vách kính cầu thang lên tầng 2–5 nên không chạy điều hòa trung tâm và không cần thủ thư coi kho sách. Chỉ bật dàn lạnh cục bộ sảnh 140 chỗ tầng 1.",
+      "sources": [
+        "Dự toán sơ bộ cùng chuyên viên Phòng Quản trị Thiết bị (giả định 200 lượt học đêm)"
+      ]
+    },
+    {
+      "scene_id": "scn-03-pilot-rules",
+      "file": "scenes/scn-03-pilot-rules.html",
+      "chapter": "3. Quy chế & Nghiệm thu",
+      "title": "Quy chế vận hành 3 lớp và đề xuất phê duyệt thí điểm 21 đêm",
+      "narrative_role": "After — Governance & Approval Ask",
+      "main_message": "Vận hành an toàn bằng thẻ từ định danh + tự quản Hội Sinh viên, nghiệm thu minh bạch sau 21 đêm.",
+      "attention_anchor": "14,7 triệu ₫ · ~3.500 ₫/lượt",
+      "modality": "Structured Governance Table",
+      "pattern": "Conclusion",
+      "duration_sec": 95,
+      "locked": true,
+      "sha256": "c35b0023749988d5849101b64ebe31009f7b3a224250cd2639b016bbf6851748",
+      "speaker_notes": "Nhấn mạnh tính cam kết đồng hành của Hội Sinh viên: mỗi đêm đều có 2 tình nguyện viên trực tự quản phối hợp cùng ca trực bảo vệ sẵn có của trường, và trích xuất dữ liệu quẹt thẻ từ chính xác sau 21 ngày.",
+      "sources": [
+        "Quy chế phối hợp Hội Sinh viên – Tổ Bảo vệ – Thư viện Trung tâm"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "timestamp": "2026-11-25T11:12:00+07:00",
+      "action": "GATE_4_BUILD_V1",
+      "summary": "Dựng bản v1 gồm 3 slide theo Phương án A (Warm Library Daylight)"
+    },
+    {
+      "timestamp": "2026-11-25T04:17:08.789Z",
+      "action": "LOCK_SCENE",
+      "scene_id": "scn-01-demand",
+      "summary": "Slide 1 approved by reviewer; preserve during Slide 2 revision"
+    },
+    {
+      "timestamp": "2026-11-25T04:17:08.926Z",
+      "action": "LOCK_SCENE",
+      "scene_id": "scn-03-pilot-rules",
+      "summary": "Slide 3 approved by reviewer; preserve during Slide 2 revision"
+    }
+  ]
+}

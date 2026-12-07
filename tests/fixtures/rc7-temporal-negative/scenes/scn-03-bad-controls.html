@@ -1,0 +1,20 @@
+<section class="cif-scene" data-scene-id="scn-03-bad-controls" data-transition="crossfade">
+  <div class="cif-safe-frame" style="padding: 52px 72px; display:flex; flex-direction:column; justify-content:space-between;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+      <h2 style="font-size:46px; line-height:1.2; margin:0; max-width:720px;">Cảnh ba thanh kéo chết</h2>
+      <div data-cif-role="hero-metric" style="font-size:84px; line-height:1; font-weight:700; color:var(--cif-accent);">NaN</div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:20px;">
+      <input id="dead-slider" type="range" min="0" max="100" value="50" aria-label="Thanh kéo không hoạt động" />
+      <div data-animate="1" style="opacity:0.15 !important; font-size:24px; padding:18px; background:#FFFFFF;">Nội dung bị ẩn kể cả khi reducedMotion bật</div>
+      <div style="font-size:24px; color:#1E293B;">Biến CIFState lộ trên trang trình chiếu</div>
+      <svg viewBox="0 0 400 70" width="400" height="70" role="img" aria-label="SVG nhãn tràn hộp">
+        <rect x="40" y="10" width="120" height="46" rx="8" fill="#1E293B" />
+        <text x="100" y="40" text-anchor="middle" fill="#FFFFFF" font-family="Be Vietnam Pro, sans-serif" font-size="22">Nhãn chữ dài tràn khỏi hộp hẹp</text>
+      </svg>
+    </div>
+
+    <div style="font-size:20px; color:var(--cif-text-secondary);">Kiểm tra lỗi INT-STATE-001 và TMP-A11Y-001</div>
+  </div>
+</section>

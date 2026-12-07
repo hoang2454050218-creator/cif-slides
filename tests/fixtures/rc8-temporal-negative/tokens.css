@@ -1,0 +1,13 @@
+:root {
+  --cif-canvas: #0F172A;
+  --cif-surface: #1E293B;
+  --cif-surface-elevated: #334155;
+  --cif-text-primary: #F8FAFC;
+  --cif-text-secondary: #CBD5E1;
+  --cif-text-muted: #94A3B8;
+  --cif-accent: #38BDF8;
+  --cif-border: #334155;
+  --cif-font-display: 'Be Vietnam Pro', sans-serif;
+  --cif-font-body: 'Be Vietnam Pro', sans-serif;
+  --cif-lh-display: 1.2;
+}
